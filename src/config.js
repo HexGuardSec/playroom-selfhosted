@@ -62,9 +62,14 @@ export const config = {
     clientId: env('IGDB_CLIENT_ID'),
     clientSecret: env('IGDB_CLIENT_SECRET'),
   },
+  // RomM (https://romm.app): self-hosted ROM manager, read with a Client API Token
+  romm: {
+    url: env('ROMM_URL'),
+    token: env('ROMM_TOKEN'),
+  },
 };
 
 // Values that must never appear in a log or a response (recomputed when keys change)
 Object.defineProperty(config, 'secrets', {
-  get: () => [config.steam.apiKey, config.psn.npsso, config.xbox.openxblKey, config.igdb.clientSecret].filter((s) => s && s.length >= 8),
+  get: () => [config.steam.apiKey, config.psn.npsso, config.xbox.openxblKey, config.igdb.clientSecret, config.romm.token].filter((s) => s && s.length >= 8),
 });

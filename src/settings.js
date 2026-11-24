@@ -17,6 +17,10 @@ export const FIELDS = {
   openxblKey: { get: () => config.xbox.openxblKey, set: (v) => (config.xbox.openxblKey = v), type: 'secret', pattern: /^[\w-]{20,100}$/ },
   igdbClientId: { get: () => config.igdb.clientId, set: (v) => (config.igdb.clientId = v), type: 'text', max: 60, pattern: /^[a-z0-9]{20,40}$/i },
   igdbClientSecret: { get: () => config.igdb.clientSecret, set: (v) => (config.igdb.clientSecret = v), type: 'secret', pattern: /^[a-z0-9]{20,40}$/i },
+  // Address of the RomM server: http or https, no user name, password, query or fragment
+  rommUrl: { get: () => config.romm.url, set: (v) => (config.romm.url = v.replace(/\/+$/, '')), type: 'text', max: 200, pattern: /^https?:\/\/[^\s/@?#]+(\/[^\s?#@]*)?$/i },
+  // Client API Token (rmm_ + 64 hex characters); older RomM versions: any long bearer token
+  rommToken: { get: () => config.romm.token, set: (v) => (config.romm.token = v), type: 'secret', pattern: /^[A-Za-z0-9_.-]{20,600}$/ },
 };
 
 function readFile() {

@@ -6,6 +6,7 @@ const PLATFORMS = {
   playstation: { label: 'PlayStation', color: 'var(--playstation)' },
   xbox: { label: 'Xbox', color: 'var(--xbox)' },
   nintendo: { label: 'Nintendo', color: 'var(--nintendo)' },
+  romm: { label: 'RomM', color: 'var(--romm)' },
 };
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
@@ -459,7 +460,8 @@ function renderActivity() {
 }
 
 // ---------- Pile of shame ----------
-const inPile = (g) => !['ignored', 'done', 'dropped'].includes(noteOf(g)?.status) && !g.completed;
+// RomM has no playtime: its games never count as forgotten purchases
+const inPile = (g) => g.platform !== 'romm' && !['ignored', 'done', 'dropped'].includes(noteOf(g)?.status) && !g.completed;
 const neverPlayed = () => state.lib.games.filter((g) => g.hours === 0 && inPile(g));
 const forgotten = () => {
   const limit = new Date(Date.now() - 90 * 86400000).toISOString();
@@ -645,7 +647,7 @@ function renderList(key) {
         <div class="banner-stats">
           <div><div class="big">${n(base.length)}</div><div class="big-label">${t('home.games')}</div></div>
           <div><div class="big">${n(hours)}<small>${H()}</small></div><div class="big-label">${t('hero.played')}</div></div>
-          ${key !== 'nintendo' ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
+          ${!['nintendo', 'romm'].includes(key) ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
           ${!isDone ? `<div><div class="big" style="color:var(--xp)">${n(base.filter((g) => g.completed).length)}</div><div class="big-label">${t('list.at100')}</div></div>` : ''}
           ${key === 'en-ligne' ? `<div><div class="big" style="color:#3ddc84">${n((hours / totalHours) * 100)}<small>%</small></div><div class="big-label">${t('list.share')}</div></div>` : ''}
         </div>
@@ -1174,6 +1176,8 @@ const PLATFORM_FIELDS = [
     fields: [['openxblKey', 'set.xbl', true]] },
   { id: 'igdb', label: 'IGDB', color: 'var(--xp)', help: 'set.igdbHelp', link: 'https://dev.twitch.tv/console/apps',
     fields: [['igdbClientId', 'set.igdbId', false], ['igdbClientSecret', 'set.igdbSecret', true]] },
+  { id: 'romm', label: 'RomM', color: 'var(--romm)', help: 'set.rommHelp', link: 'https://docs.romm.app/4.9.2/developers/client-api-tokens/',
+    fields: [['rommUrl', 'set.rommUrl', false], ['rommToken', 'set.rommToken', true]] },
 ];
 
 /**

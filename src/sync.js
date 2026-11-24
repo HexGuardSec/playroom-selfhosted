@@ -7,6 +7,7 @@ import { syncSteam } from './connectors/steam.js';
 import { syncPlayStation } from './connectors/playstation.js';
 import { syncXbox } from './connectors/xbox.js';
 import { syncNintendo } from './connectors/nintendo.js';
+import { syncRomm } from './connectors/romm.js';
 import { enrichFromIgdb } from './connectors/igdb.js';
 import { recordSnapshot } from './history.js';
 import { readNotes } from './notes.js';
@@ -82,6 +83,7 @@ async function doSync() {
     playstation: config.psn.npsso ? () => syncPlayStation(config.psn) : null,
     xbox: config.xbox.openxblKey ? () => syncXbox(config.xbox, prevGames('xbox')) : null,
     nintendo: () => syncNintendo(config.dataDir),
+    romm: config.romm.url && config.romm.token ? () => syncRomm(config.romm) : null,
   };
 
   const platforms = {};
