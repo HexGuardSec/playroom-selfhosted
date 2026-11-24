@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': 'Sua pilha está vazia, parabéns', 'pile.tryFilter': 'Tente outro filtro.', 'pile.allLaunched': 'Todos os seus jogos já foram iniciados pelo menos uma vez.',
   'pile.forgot': 'Começados e esquecidos', 'pile.forgotSub': 'Menos de 2 h, sem abrir há 3 meses',
   'pile.tip': 'Um jogo que você nunca vai abrir? Abra a ficha, clique em “Avaliar este jogo” e escolha o status “Fora da pilha”.', 'pile.tipTtb': 'As durações vêm do IGDB e não são conhecidas para todos os jogos.',
-  'f.all': 'Todos', 'f.short': 'Menos de 10 h', 'f.mid': '10 a 30 h', 'f.long': 'Mais de 30 h', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Iniciados', 'f.unplayed': 'Nunca iniciados',
+  'store.other': 'Outras', 'store.filter': 'Loja', 'f.all': 'Todos', 'f.short': 'Menos de 10 h', 'f.mid': '10 a 30 h', 'f.long': 'Mais de 30 h', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Iniciados', 'f.unplayed': 'Nunca iniciados',
   'r.tonight': 'Hoje à noite vai ser', 'r.about': 'cerca de {d} para zerar', 'r.again': 'Sortear de novo',
   'notes.title': 'Minhas notas', 'notes.intro': 'Seu ranking pessoal. Para avaliar um jogo, abra a ficha e clique em “Avaliar este jogo”.', 'notes.tierlist': 'Tier list', 'notes.noGame': 'Nenhum jogo',
   'notes.reviews': 'Minhas análises', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Nenhum jogo avaliado ainda', 'notes.empty': 'Abra a ficha de um jogo e clique em “Avaliar este jogo”.',

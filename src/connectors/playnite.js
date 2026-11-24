@@ -114,7 +114,8 @@ export function mapRecords(records) {
     seen.add(id);
     games.push({
       id,
-      platform: 'playnite',
+      platform: 'pc',
+      store: storeOf(source),
       system: system || source || 'PC',
       source,
       title,
@@ -160,6 +161,18 @@ export function parsePlayniteFile(name, content) {
   return games;
 }
 
+// PC games share one platform ("pc"); the store is kept to filter inside that tab.
+// Other sources (emulators, rarer stores) are filed under "other".
+const STORE_PLATFORM = {
+  gog: 'gog', goggalaxy: 'gog',
+  epic: 'epic', epicgames: 'epic', epicgamesstore: 'epic',
+  ea: 'ea', eaapp: 'ea', origin: 'ea',
+  ubisoft: 'ubisoft', ubisoftconnect: 'ubisoft', uplay: 'ubisoft',
+  itch: 'itch', itchio: 'itch',
+};
+export const STORES = [...new Set(Object.values(STORE_PLATFORM)), 'other'];
+export const storeOf = (source) => STORE_PLATFORM[norm(source)] || 'other';
+
 // Sources already synced by Playroom: their games would appear twice
 const SOURCE_PLATFORM = { steam: 'steam', playstation: 'playstation', psn: 'playstation', xbox: 'xbox', microsoftstore: 'xbox', xboxgamepass: 'xbox' };
 export const duplicateOf = (g) => SOURCE_PLATFORM[norm(g.source)] || null;
@@ -190,5 +203,6 @@ export function removeImport(dataDir) {
 /** Sync step: the imported games, as they were saved */
 export function syncPlaynite(dataDir) {
   const data = readImport(dataDir);
-  return { games: (data?.games ?? []).map((g) => ({ ...g })), profile: { name: 'Playnite', importedAt: data?.importedAt ?? null } };
+  // Imports made before stores had their own tab are sorted again here
+  return { games: (data?.games ?? []).map((g) => ({ ...g, platform: 'pc', store: storeOf(g.source) })), profile: { name: 'Playnite', importedAt: data?.importedAt ?? null } };
 }

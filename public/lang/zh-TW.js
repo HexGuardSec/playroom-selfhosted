@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': '庫存清空了，太厲害了', 'pile.tryFilter': '換個篩選試試。', 'pile.allLaunched': '你的每款遊戲都至少啟動過一次。',
   'pile.forgot': '玩了一下就忘了', 'pile.forgotSub': '不到 2 小時，3 個月沒啟動',
   'pile.tip': '有永遠不會玩的遊戲？打開它，點「為這款遊戲評分」，將狀態設為「移出庫存」。', 'pile.tipTtb': '破關時數來自 IGDB，並非每款遊戲都有。',
-  'f.all': '全部', 'f.short': '少於 10 小時', 'f.mid': '10–30 小時', 'f.long': '超過 30 小時', 'f.solo': '單人', 'f.online': '線上', 'f.played': '已啟動', 'f.unplayed': '從未啟動',
+  'store.other': '其他', 'store.filter': '商店', 'f.all': '全部', 'f.short': '少於 10 小時', 'f.mid': '10–30 小時', 'f.long': '超過 30 小時', 'f.solo': '單人', 'f.online': '線上', 'f.played': '已啟動', 'f.unplayed': '從未啟動',
   'r.tonight': '今晚就玩', 'r.about': '破關約需 {d}', 'r.again': '再抽一次',
   'notes.title': '我的評分', 'notes.intro': '你的個人排行。要為遊戲評分，請打開遊戲並點「為這款遊戲評分」。', 'notes.tierlist': '梯隊榜', 'notes.noGame': '暫無',
   'notes.reviews': '我的評價', 'notes.tier': '{t} 級', 'notes.emptyT': '還沒有評分的遊戲', 'notes.empty': '打開一款遊戲，點「為這款遊戲評分」。',

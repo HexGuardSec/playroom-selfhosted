@@ -86,7 +86,7 @@ async function doSync() {
     xbox: config.xbox.openxblKey ? () => syncXbox(config.xbox, prevGames('xbox')) : null,
     nintendo: () => syncNintendo(config.dataDir),
     romm: config.romm.url && config.romm.token ? () => syncRomm(config.romm) : null,
-    playnite: readImport(config.dataDir) ? () => syncPlaynite(config.dataDir) : null,
+    pc: readImport(config.dataDir) ? () => syncPlaynite(config.dataDir) : null,
   };
 
   const platforms = {};

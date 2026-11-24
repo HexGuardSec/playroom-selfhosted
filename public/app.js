@@ -7,8 +7,20 @@ const PLATFORMS = {
   xbox: { label: 'Xbox', color: 'var(--xbox)' },
   nintendo: { label: 'Nintendo', color: 'var(--nintendo)' },
   romm: { label: 'RomM', color: 'var(--romm)' },
-  playnite: { label: 'Playnite', color: 'var(--playnite)' },
+  pc: { label: 'PC', color: 'var(--pc)' },
 };
+// PC stores (Playnite import): one "PC" tab, filtered by store inside it
+const STORES = {
+  gog: { label: 'GOG', color: 'var(--gog)' },
+  epic: { label: 'Epic Games', color: 'var(--epic)' },
+  ea: { label: 'EA app', color: 'var(--ea)' },
+  ubisoft: { label: 'Ubisoft Connect', color: 'var(--ubisoft)' },
+  itch: { label: 'itch.io', color: 'var(--itch)' },
+  other: { label: null, color: 'var(--pc)' },
+};
+// Platforms whose games come without achievements (manual list, RomM, PC games imported from Playnite)
+const storeLabel = (s) => STORES[s]?.label || t('store.other');
+const NO_ACHIEVEMENTS = new Set(['nintendo', 'romm', 'pc']);
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 const statusLabel = (k) => t(`status.${k}`);
@@ -109,7 +121,7 @@ const ICON = {
   dice: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/><circle cx="8" cy="16" r="1.6" fill="currentColor"/></svg>`,
 };
 
-const poster = (g) => `<div class="poster"><b>${esc(g.title)}</b><i>${esc(g.system || PLATFORMS[g.platform].label)}</i></div>`;
+const poster = (g) => `<div class="poster"><b>${esc(g.title)}</b><i>${esc(g.platform === 'pc' && g.store ? storeLabel(g.store) : g.system || PLATFORMS[g.platform].label)}</i></div>`;
 function caseArt(g, { eager = false, ttb = false } = {}) {
   const note = noteOf(g);
   const pct = pctOf(g);
@@ -143,6 +155,7 @@ function tile(g, opts = {}) {
   const sub = [];
   if (opts.ttb && g.timeToBeat) sub.push(`<span>${t('ttb.short', { d: durText(g.timeToBeat) })}</span>`);
   else {
+    if (g.platform === 'pc' && g.store) sub.push(`<span>${esc(storeLabel(g.store))}</span>`);
     const h = hoursText(g.hours);
     if (h) sub.push(`<span>${h}</span>`);
     if (g.achievements) sub.push(`<span>${n(g.achievements.unlocked)}${g.achievements.total ? `/${n(g.achievements.total)}` : ''} ${achWord(g)}</span>`);
@@ -653,7 +666,7 @@ function renderList(key) {
         <div class="banner-stats">
           <div><div class="big">${n(base.length)}</div><div class="big-label">${t('home.games')}</div></div>
           <div><div class="big">${n(hours)}<small>${H()}</small></div><div class="big-label">${t('hero.played')}</div></div>
-          ${!['nintendo', 'romm', 'playnite'].includes(key) ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
+          ${!NO_ACHIEVEMENTS.has(key) ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
           ${!isDone ? `<div><div class="big" style="color:var(--xp)">${n(base.filter((g) => g.completed).length)}</div><div class="big-label">${t('list.at100')}</div></div>` : ''}
           ${key === 'en-ligne' ? `<div><div class="big" style="color:#3ddc84">${n((hours / totalHours) * 100)}<small>%</small></div><div class="big-label">${t('list.share')}</div></div>` : ''}
         </div>
@@ -667,12 +680,14 @@ function renderList(key) {
         ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
         <span class="count" id="count"></span>
       </div>
+      ${key === 'pc' ? storeChips(base) : ''}
       <div id="list"></div>
     </div>`;
 
   const draw = () => {
     const q = state.view.q.trim().toLowerCase();
     let list = base.filter((g) => !q || g.title.toLowerCase().includes(q));
+    if (key === 'pc' && state.view.store) list = list.filter((g) => (g.store || 'other') === state.view.store);
     const f = isDone ? 'all' : state.view.filter;
     if (f === 'played') list = list.filter(played);
     if (f === 'completed') list = list.filter((g) => g.completed);
@@ -683,7 +698,7 @@ function renderList(key) {
     $('#count').textContent = t('list.count', { n: n(list.length) });
     $('#list').innerHTML = list.length
       ? `<div class="grid">${list.map((g) => tile(g)).join('')}</div>`
-      : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all')}</div>`;
+      : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all' || Boolean(state.view.store))}</div>`;
   };
   draw();
 
@@ -691,11 +706,28 @@ function renderList(key) {
   $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.view.q = e.target.value; draw(); }, 120); });
   $('#sort').addEventListener('change', (e) => { state.view.sort = e.target.value; draw(); });
   $('#addNintendo')?.addEventListener('click', () => openNintendoForm(null));
+  app.querySelectorAll('[data-store]').forEach((b) => b.addEventListener('click', () => {
+    state.view.store = b.dataset.store || null;
+    app.querySelectorAll('[data-store]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    draw();
+  }));
   app.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
     state.view.filter = b.dataset.filter;
     app.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', x === b));
     draw();
   }));
+}
+
+/** Store filter of the PC tab: only the stores that have games, with their count */
+function storeChips(games) {
+  const counts = {};
+  for (const g of games) counts[g.store || 'other'] = (counts[g.store || 'other'] || 0) + 1;
+  const present = Object.keys(STORES).filter((s) => counts[s]);
+  if (present.length < 2) return '';
+  const cur = state.view.store || '';
+  return `<div class="seg stores" role="group" aria-label="${esc(t('store.filter'))}">
+    <button data-store="" aria-pressed="${!cur}">${t('f.all')} <small>${n(games.length)}</small></button>
+    ${present.map((s) => `<button data-store="${s}" aria-pressed="${cur === s}" style="--c:${STORES[s].color}"><i></i>${esc(storeLabel(s))} <small>${n(counts[s])}</small></button>`).join('')}</div>`;
 }
 
 function emptyText(key, filtered) {
@@ -1418,7 +1450,7 @@ async function renderSettings() {
           <button class="btn ghost" type="button" id="widgetCopy">${t('set.copy')}</button>
           <button class="btn ghost" type="button" id="widgetNew">${t('set.widgetNew')}</button></div>
       </section>
-      <section class="panel set-block" id="playniteBlock" style="--c:var(--playnite)">
+      <section class="panel set-block" id="playniteBlock" style="--c:var(--pc)">
         <h2>${t('pn.title')}</h2>
         <p class="muted">${t('pn.hint')} <a href="https://github.com/darklinkpower/PlayniteExtensionsCollection" target="_blank" rel="noopener noreferrer">Library Exporter Advanced</a>.</p>
         <p class="pn-status" id="pnStatus" hidden></p>

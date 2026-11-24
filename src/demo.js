@@ -113,7 +113,7 @@ export function buildDemoLibrary(config) {
   const playnite = [[323190, 'Frostpunk', 'GOG', 31], [753640, 'Outer Wilds', 'Epic', 22], [1092790, 'Inscryption', 'GOG', 14], [1172620, 'Sea of Thieves', 'EA app', 0]];
   playnite.forEach(([appid, title, source, hours], i) => {
     games.push({
-      id: `playnite-demo-${i}`, platform: 'playnite', system: 'PC (Windows)', source, title, ...steamCover(appid), hours,
+      id: `playnite-demo-${i}`, platform: 'pc', store: { GOG: 'gog', Epic: 'epic', 'EA app': 'ea' }[source] || 'other', system: 'PC (Windows)', source, title, ...steamCover(appid), hours,
       lastPlayed: hours ? daysAgo(20 + i * 17) : null, achievements: null, completed: false, completedAt: null, url: null,
     });
   });
@@ -131,7 +131,7 @@ export function buildDemoLibrary(config) {
     museumName: config.museumName,
     demo: true,
     generatedAt: new Date().toISOString(),
-    platforms: { steam: ok('DemoPlayer'), playstation: ok('Demo_PSN'), xbox: ok('Demo Gamertag'), nintendo: ok('Nintendo'), romm: ok('RomM'), playnite: ok('Playnite') },
+    platforms: { steam: ok('DemoPlayer'), playstation: ok('Demo_PSN'), xbox: ok('Demo Gamertag'), nintendo: ok('Nintendo'), romm: ok('RomM'), pc: ok('Playnite') },
     games,
   };
 }

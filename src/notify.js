@@ -5,7 +5,7 @@ import { log, scrub } from './util.js';
 
 export const EVENTS = ['achievements', 'platinum', 'completed', 'syncError'];
 const MAX_LINES = 12;
-const PLATFORM_LABELS = { steam: 'Steam', playstation: 'PlayStation', xbox: 'Xbox', nintendo: 'Nintendo', romm: 'RomM', playnite: 'Playnite' };
+const PLATFORM_LABELS = { steam: 'Steam', playstation: 'PlayStation', xbox: 'Xbox', nintendo: 'Nintendo', romm: 'RomM', pc: 'PC' };
 
 /**
  * What changed between two libraries. Nothing is reported after the first sync

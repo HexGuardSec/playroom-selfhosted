@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': 'Dein Stapel ist leer, bravo', 'pile.tryFilter': 'Probier einen anderen Filter.', 'pile.allLaunched': 'Jedes deiner Spiele wurde mindestens einmal gestartet.',
   'pile.forgot': 'Angefangen und vergessen', 'pile.forgotSub': 'Unter 2 Std., seit 3 Monaten nicht gestartet',
   'pile.tip': 'Ein Spiel, das du nie starten wirst? Öffne es, klicke auf „Spiel bewerten“ und wähle den Status „Nicht mehr auf dem Stapel“.', 'pile.tipTtb': 'Die Spieldauern stammen von IGDB und sind nicht für jedes Spiel bekannt.',
-  'f.all': 'Alle', 'f.short': 'Unter 10 Std.', 'f.mid': '10 bis 30 Std.', 'f.long': 'Über 30 Std.', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Gestartet', 'f.unplayed': 'Nie gestartet',
+  'store.other': 'Andere', 'store.filter': 'Shop', 'f.all': 'Alle', 'f.short': 'Unter 10 Std.', 'f.mid': '10 bis 30 Std.', 'f.long': 'Über 30 Std.', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Gestartet', 'f.unplayed': 'Nie gestartet',
   'r.tonight': 'Heute Abend wird es', 'r.about': 'etwa {d} bis zum Ende', 'r.again': 'Nochmal',
   'notes.title': 'Meine Wertungen', 'notes.intro': 'Deine persönliche Rangliste. Um ein Spiel zu bewerten, öffne es und klicke auf „Spiel bewerten“.', 'notes.tierlist': 'Tier-Liste', 'notes.noGame': 'Kein Spiel',
   'notes.reviews': 'Meine Rezensionen', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Noch keine bewerteten Spiele', 'notes.empty': 'Öffne ein Spiel und klicke auf „Spiel bewerten“.',

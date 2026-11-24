@@ -6,7 +6,7 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ### Added
 - **RomM**: shows the games of your RomM server, with their covers and platforms, through a read-only Client API Token ([#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6)).
-- **Playnite import**: brings in GOG, Epic, EA, Ubisoft and emulator games from a CSV or JSON export (Library Exporter Advanced), with playtime. Games already synced from Steam, PlayStation or Xbox can be left out.
+- **Playnite import**: brings in GOG, Epic, EA, Ubisoft and emulator games from a CSV or JSON export (Library Exporter Advanced), with playtime. They land in a new **PC** tab, filtered by store (GOG, Epic Games, EA app, Ubisoft Connect, itch.io, other). Games already synced from Steam, PlayStation or Xbox can be left out.
 - **Notifications** after each sync to Discord, ntfy, Gotify or any JSON webhook: new achievements and trophies, platinum trophies, 100% completions and sync failures. A test button checks the address.
 - **Export** of the collection to JSON or CSV, with ratings and notes and without any API key.
 - **Backup and restore** from Settings: one `.json.gz` file with the account, keys, notes, Nintendo games, Playnite import and history. Restoring asks for the current password and signs every device out.

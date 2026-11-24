@@ -22,7 +22,12 @@
   --xbox: #4cc44c;
   --nintendo: #ff4b4b;
   --romm: #b18cff;
-  --playnite: #ff8a3d;
+  --gog: #d946ef;
+  --epic: #d4d4d8;
+  --ea: #ff6b35;
+  --ubisoft: #22d3ee;
+  --itch: #fb7185;
+  --pc: #2dd4bf;
   --display: 'Chakra Petch', 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Microsoft YaHei', 'PingFang SC', 'Malgun Gothic', 'Noto Sans', 'Noto Sans CJK JP', Tahoma, system-ui, sans-serif;
   --body: 'Barlow', 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Microsoft YaHei', 'PingFang SC', 'Malgun Gothic', 'Noto Sans', 'Noto Sans CJK JP', Tahoma, system-ui, sans-serif;
   --radius: 6px;
@@ -412,6 +417,10 @@ i.l1 { background: #5c4a14; } i.l2 { background: #9a7614; } i.l3 { background: #
 .field > span { font-size: 14px; color: var(--muted); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .note-form textarea { resize: vertical; font: inherit; }
+.seg.stores { width: fit-content; max-width: 100%; flex-wrap: wrap; margin: -14px 0 26px; }
+.seg.stores button { display: inline-flex; align-items: center; gap: 7px; }
+.seg.stores button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.seg.stores button small { color: var(--muted); font-weight: 500; }
 .seg.tiers { width: fit-content; }
 .seg.tiers button { min-width: 42px; }
 .seg.tiers button[aria-pressed='true'].t-S { background: var(--tS); color: #1a1205; }

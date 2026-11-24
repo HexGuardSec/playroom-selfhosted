@@ -88,9 +88,9 @@ test('Playnite import: owner only, imported, shown, removed', async () => {
   for (let i = 0; i < 50; i++) {
     await new Promise((r) => setTimeout(r, 100));
     lib = await (await req('GET', '/api/library')).json();
-    if (lib.games?.some((g) => g.platform === 'playnite')) break;
+    if (lib.games?.some((g) => g.id.startsWith('playnite-'))) break;
   }
-  assert.deepEqual(lib.games.filter((g) => g.platform === 'playnite').map((g) => [g.title, g.hours]).sort(), [['Celeste', 1], ['Hades', 2]]);
+  assert.deepEqual(lib.games.filter((g) => g.id.startsWith('playnite-')).map((g) => [g.title, g.store, g.hours]).sort(), [['Celeste', 'itch', 1], ['Hades', 'epic', 2]]);
   assert.equal((await req('DELETE', '/api/playnite')).status, 200);
   assert.equal((await (await req('GET', '/api/playnite')).json()).importedAt, null);
 });

@@ -228,3 +228,14 @@ test('RomM games carry no playtime (null, not 0)', () => {
   const g = romm.mapRom({ id: 1, name: 'A', platform_id: 1 }, new Map([[1, 'SNES']]));
   assert.equal(g.hours, null);
 });
+
+test('Playnite: PC games keep their store, the rest is "other"', () => {
+  const games = playnite.parsePlayniteFile('a.csv', 'Name,Sources\nA,GOG\nB,Epic\nC,EA app\nD,Ubisoft Connect\nE,itch.io\nF,Origin\nG,Emulator\nH,\n');
+  assert.ok(games.every((g) => g.platform === 'pc'));
+  assert.deepEqual(games.map((g) => g.store), ['gog', 'epic', 'ea', 'ubisoft', 'itch', 'ea', 'other', 'other']);
+  // An import saved before this change is sorted again at sync time
+  playnite.saveImport(config.dataDir, 'old.csv', [{ ...games[0], platform: 'playnite', store: undefined }]);
+  const [old] = playnite.syncPlaynite(config.dataDir).games;
+  assert.deepEqual([old.platform, old.store], ['pc', 'gog']);
+  playnite.removeImport(config.dataDir);
+});

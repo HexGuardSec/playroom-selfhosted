@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': '積みゲーはゼロ、お見事！', 'pile.tryFilter': '別のフィルターを試してください。', 'pile.allLaunched': 'すべてのゲームを一度は起動しています。',
   'pile.forgot': '始めたけど放置中', 'pile.forgotSub': '2時間未満、3か月起動なし',
   'pile.tip': '絶対に遊ばないゲームは？詳細を開いて「このゲームを評価」から、ステータスを「積みゲーから除外」にしてください。', 'pile.tipTtb': 'クリア時間はIGDBのデータで、すべてのゲームにあるわけではありません。',
-  'f.all': 'すべて', 'f.short': '10時間未満', 'f.mid': '10〜30時間', 'f.long': '30時間以上', 'f.solo': 'ソロ', 'f.online': 'オンライン', 'f.played': '起動済み', 'f.unplayed': '未起動',
+  'store.other': 'その他', 'store.filter': 'ストア', 'f.all': 'すべて', 'f.short': '10時間未満', 'f.mid': '10〜30時間', 'f.long': '30時間以上', 'f.solo': 'ソロ', 'f.online': 'オンライン', 'f.played': '起動済み', 'f.unplayed': '未起動',
   'r.tonight': '今夜のゲームは', 'r.about': 'クリアまで約{d}', 'r.again': 'もう一度',
   'notes.title': 'マイ評価', 'notes.intro': 'あなただけのランキング。評価するには、ゲームの詳細を開いて「このゲームを評価」を押してください。', 'notes.tierlist': 'ティアリスト', 'notes.noGame': 'なし',
   'notes.reviews': 'マイレビュー', 'notes.tier': 'ティア {t}', 'notes.emptyT': 'まだ評価したゲームはありません', 'notes.empty': 'ゲームの詳細を開いて「このゲームを評価」を押してください。',
