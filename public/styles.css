@@ -574,6 +574,15 @@ body::before {
   :root { --page: calc(100% - 32px); }
 
   .hero { min-height: auto; padding-top: 180px; }
+  /* Phones: the wide game art is shown whole at the top (it was cut to a thin middle slice), the text goes below */
+  .hero:has(> .hero-art > img:not(.from-cover)) { flex-direction: column; align-items: stretch; padding-top: 0; }
+  .hero > .hero-art:has(> img:not(.from-cover)) { position: relative; inset: auto; }
+  .hero > .hero-art > img:not(.from-cover) {
+    height: auto; max-height: 60vh; object-fit: contain;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+  }
+  .hero:has(> .hero-art > img:not(.from-cover)) .hero-inner { margin-top: -36px; }
+  .hero::after { background: linear-gradient(0deg, var(--night) 0%, rgba(15,20,32,0) 55%); }
   .hero-logo { max-height: 110px; }
   .hero-numbers { gap: 24px; }
   .hero-numbers .big { font-size: 30px; }
