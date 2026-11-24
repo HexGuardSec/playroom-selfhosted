@@ -164,6 +164,7 @@ export function parsePlayniteFile(name, content) {
 // PC games share one platform ("pc"); the store is kept to filter inside that tab.
 // Other sources (emulators, rarer stores) are filed under "other".
 const STORE_PLATFORM = {
+  steam: 'steam',
   gog: 'gog', goggalaxy: 'gog',
   epic: 'epic', epicgames: 'epic', epicgamesstore: 'epic',
   ea: 'ea', eaapp: 'ea', origin: 'ea',

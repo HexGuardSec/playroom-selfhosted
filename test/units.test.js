@@ -230,9 +230,9 @@ test('RomM games carry no playtime (null, not 0)', () => {
 });
 
 test('Playnite: PC games keep their store, the rest is "other"', () => {
-  const games = playnite.parsePlayniteFile('a.csv', 'Name,Sources\nA,GOG\nB,Epic\nC,EA app\nD,Ubisoft Connect\nE,itch.io\nF,Origin\nG,Emulator\nH,\n');
+  const games = playnite.parsePlayniteFile('a.csv', 'Name,Sources\nA,GOG\nB,Epic\nC,EA app\nD,Ubisoft Connect\nE,itch.io\nF,Origin\nG,Emulator\nH,\nI,Steam\n');
   assert.ok(games.every((g) => g.platform === 'pc'));
-  assert.deepEqual(games.map((g) => g.store), ['gog', 'epic', 'ea', 'ubisoft', 'itch', 'ea', 'other', 'other']);
+  assert.deepEqual(games.map((g) => g.store), ['gog', 'epic', 'ea', 'ubisoft', 'itch', 'ea', 'other', 'other', 'steam']);
   // An import saved before this change is sorted again at sync time
   playnite.saveImport(config.dataDir, 'old.csv', [{ ...games[0], platform: 'playnite', store: undefined }]);
   const [old] = playnite.syncPlaynite(config.dataDir).games;
