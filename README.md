@@ -43,6 +43,10 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/game.jpg" alt="Game page" width="380"> | <img src="docs/screenshots/activity.jpg" alt="Activity calendar" width="380"> | <img src="docs/screenshots/mobile.jpg" alt="Phone" width="170"> |
 
+| Consoles | PC | Emulators |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/consoles.jpg" alt="Consoles category" width="300"> | <img src="docs/screenshots/pc.jpg" alt="PC category with store filter" width="300"> | <img src="docs/screenshots/emulators.jpg" alt="Emulators category with RomM" width="300"> |
+
 ## A Nillume project
 
 Playroom is part of [**Nillume**](https://nillume.com/en/), my collection of open source self-hosting tools designed with security first. **[nillume.com](https://nillume.com/en/) is the place to:**

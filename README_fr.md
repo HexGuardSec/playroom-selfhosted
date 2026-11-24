@@ -35,6 +35,10 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/game.jpg" alt="Fiche d'un jeu" width="380"> | <img src="docs/screenshots/activity.jpg" alt="Calendrier d'activité" width="380"> | <img src="docs/screenshots/mobile.jpg" alt="Téléphone" width="170"> |
 
+| Consoles | PC | Émulateur |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/consoles.jpg" alt="Catégorie Consoles" width="300"> | <img src="docs/screenshots/pc.jpg" alt="Catégorie PC avec le filtre par boutique" width="300"> | <img src="docs/screenshots/emulators.jpg" alt="Catégorie Émulateur avec RomM" width="300"> |
+
 ## Un projet Nillume
 
 Playroom fait partie de [**Nillume**](https://nillume.com/), ma collection d'outils open source pour l'auto-hébergement, conçus avec la sécurité comme priorité. **[nillume.com](https://nillume.com/) est l'endroit pour :**
