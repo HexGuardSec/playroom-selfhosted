@@ -15,6 +15,7 @@ import { readNotes, saveNote, splitHidden, validGameId } from './src/notes.js';
 import { getPresence, pollPresence, setPresence } from './src/presence.js';
 import { demoNotes, demoPresence } from './src/demo.js';
 import { buildJsonExport, buildCsvExport, buildBackup, restoreBackup } from './src/portability.js';
+import { send as sendWebhook } from './src/notify.js';
 import { parsePlayniteFile, saveImport, readImport, removeImport, MAX_FILE as PLAYNITE_MAX } from './src/connectors/playnite.js';
 
 const APP_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
@@ -299,6 +300,13 @@ async function handle(req, res) {
         if (invalid.length) return json(res, 400, { error: 'fields', fields: invalid });
       }
       return json(res, 200, publicSettings());
+    }
+    // Sends a test message with the saved webhook settings
+    if (m === 'POST' && pathname === '/api/webhook/test') {
+      if (!requireOwner(req, res)) return;
+      if (config.webhook.type === 'off' || !config.webhook.url) return fail(res, 400, 'webhookOff', 'Notifications are not set up');
+      const r = await sendWebhook({ title: config.museumName, text: 'Test from Playroom: notifications work.' }, []);
+      return r.ok ? json(res, 200, { ok: true }) : fail(res, 502, 'webhook', r.error);
     }
     if (m === 'POST' && pathname === '/api/settings/widget-key') {
       if (!requireOwner(req, res)) return;

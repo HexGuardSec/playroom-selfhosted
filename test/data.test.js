@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import http from 'node:http';
 
 const PORT = 19000 + Math.floor(Math.random() * 1000);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -92,6 +93,41 @@ test('Playnite import: owner only, imported, shown, removed', async () => {
   assert.deepEqual(lib.games.filter((g) => g.platform === 'playnite').map((g) => [g.title, g.hours]).sort(), [['Celeste', 1], ['Hades', 2]]);
   assert.equal((await req('DELETE', '/api/playnite')).status, 200);
   assert.equal((await (await req('GET', '/api/playnite')).json()).importedAt, null);
+});
+
+test('webhook: saved as a secret, test message delivered', async () => {
+  const received = [];
+  const hook = http.createServer((rq, rs) => {
+    let body = '';
+    rq.on('data', (c) => (body += c));
+    rq.on('end', () => {
+      received.push({ url: rq.url, body });
+      rs.writeHead(204).end();
+    });
+  });
+  await new Promise((r) => hook.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${hook.address().port}/hook/SECRET-TOKEN-123`;
+  try {
+    assert.equal((await req('POST', '/api/webhook/test')).status, 400, 'not set up yet');
+    assert.equal((await req('PUT', '/api/settings', { webhookType: 'json', webhookUrl: 'not a url' })).status, 400);
+    assert.equal((await req('PUT', '/api/settings', { webhookEvents: 'achievements,hack' })).status, 400);
+    const ok = await req('PUT', '/api/settings', { webhookType: 'discord', webhookUrl: url, webhookEvents: 'platinum,completed' });
+    assert.equal(ok.status, 200);
+    const s = await ok.json();
+    assert.equal(s.webhookUrl.set, true);
+    assert.ok(!JSON.stringify(s).includes('SECRET-TOKEN-123'), 'the address is never sent back');
+    assert.equal((await req('POST', '/api/webhook/test')).status, 200);
+    assert.equal(received.length, 1);
+    assert.equal(received[0].url, '/hook/SECRET-TOKEN-123');
+    assert.match(JSON.parse(received[0].body).content, /Test from Playroom/);
+  } finally {
+    hook.close();
+  }
+  // Endpoint down: a clear error, without the address
+  const down = await req('POST', '/api/webhook/test');
+  assert.equal(down.status, 502);
+  assert.ok(!(await down.text()).includes('SECRET-TOKEN-123'));
+  assert.equal((await req('PUT', '/api/settings', { webhookType: 'off', webhookUrl: '' })).status, 200);
 });
 
 let archive;

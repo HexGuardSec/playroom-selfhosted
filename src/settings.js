@@ -21,6 +21,9 @@ export const FIELDS = {
   rommUrl: { get: () => config.romm.url, set: (v) => (config.romm.url = v.replace(/\/+$/, '')), type: 'text', max: 200, pattern: /^https?:\/\/[^\s/@?#]+(\/[^\s?#@]*)?$/i },
   // Client API Token (rmm_ + 64 hex characters); older RomM versions: any long bearer token
   rommToken: { get: () => config.romm.token, set: (v) => (config.romm.token = v), type: 'secret', pattern: /^[A-Za-z0-9_.-]{20,600}$/ },
+  webhookType: { get: () => config.webhook.type, set: (v) => (config.webhook.type = v), type: 'enum', values: ['off', 'discord', 'ntfy', 'gotify', 'json'] },
+  webhookUrl: { get: () => config.webhook.url, set: (v) => (config.webhook.url = v), type: 'secret', pattern: /^https?:\/\/[^\s"'<>@]{4,500}$/i },
+  webhookEvents: { get: () => config.webhook.events, set: (v) => (config.webhook.events = v), type: 'text', max: 80, pattern: /^((achievements|platinum|completed|syncError)(,(achievements|platinum|completed|syncError))*)?$/ },
 };
 
 function readFile() {

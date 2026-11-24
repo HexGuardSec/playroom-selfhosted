@@ -11,6 +11,7 @@ import { syncRomm } from './connectors/romm.js';
 import { syncPlaynite, readImport } from './connectors/playnite.js';
 import { enrichFromIgdb } from './connectors/igdb.js';
 import { recordSnapshot } from './history.js';
+import { notifyChanges } from './notify.js';
 import { readNotes } from './notes.js';
 import { buildDemoLibrary, buildDemoHistory } from './demo.js';
 
@@ -137,6 +138,8 @@ async function doSync() {
   };
   writeAtomic(libraryFile(), lib);
   log('sync', `Done: ${games.length} games, ${lib.stats.hours} h, ${lib.stats.achievements} achievements`);
+  // Webhook: in the background, a slow or broken endpoint never delays the sync
+  notifyChanges(previous, lib).catch((e) => log('notify', e.message));
   return lib;
 }
 

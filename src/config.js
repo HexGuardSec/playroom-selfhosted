@@ -67,9 +67,16 @@ export const config = {
     url: env('ROMM_URL'),
     token: env('ROMM_TOKEN'),
   },
+  // Notifications after a sync: off, discord, ntfy, gotify or json (any webhook)
+  webhook: {
+    type: ['discord', 'ntfy', 'gotify', 'json'].includes(env('WEBHOOK_TYPE')) ? env('WEBHOOK_TYPE') : 'off',
+    // The address holds a token (Discord, Gotify): treated as a secret
+    url: env('WEBHOOK_URL'),
+    events: env('WEBHOOK_EVENTS', 'achievements,platinum,completed,syncError'),
+  },
 };
 
 // Values that must never appear in a log or a response (recomputed when keys change)
 Object.defineProperty(config, 'secrets', {
-  get: () => [config.steam.apiKey, config.psn.npsso, config.xbox.openxblKey, config.igdb.clientSecret, config.romm.token].filter((s) => s && s.length >= 8),
+  get: () => [config.steam.apiKey, config.psn.npsso, config.xbox.openxblKey, config.igdb.clientSecret, config.romm.token, config.webhook.url].filter((s) => s && s.length >= 8),
 });

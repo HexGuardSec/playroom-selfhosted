@@ -1084,7 +1084,7 @@ document.addEventListener('click', (e) => {
 /** Translated API error: the server returns a stable code (auth, rate, exists…) */
 const ERR_KEYS = { auth: 'err.auth', login: 'err.login', setupCode: 'err.setupCode', username: 'err.username', password: 'err.password', origin: 'err.origin', private: 'err.auth', rate: 'err.rate', demo: 'err.demo', exists: 'err.exists', igdb: 'err.igdb', igdbOff: 'err.igdbOff', server: 'err.server', invalid: 'err.invalid',
   'backup.format': 'err.backup.format', 'backup.version': 'err.backup.version', 'backup.account': 'err.backup.account', 'backup.content': 'err.backup.content',
-  'playnite.format': 'err.pn.format', 'playnite.columns': 'err.pn.columns', 'playnite.empty': 'err.pn.empty' };
+  'playnite.format': 'err.pn.format', 'playnite.columns': 'err.pn.columns', 'playnite.empty': 'err.pn.empty', webhookOff: 'err.whOff' };
 function apiError(status, data) {
   const key = ERR_KEYS[data?.error];
   return new Error(key ? t(key) : t('err.http', { n: status }));
@@ -1425,6 +1425,22 @@ async function renderSettings() {
             <button class="btn ghost danger" type="button" id="pnRemove" hidden>${t('pn.remove')}</button></div>
         </form>
       </section>
+      <form class="panel set-block" id="notifForm">
+        <h2>${t('wh.title')}</h2>
+        <p class="muted">${t('wh.hint')}</p>
+        <label class="field"><span>${t('wh.service')}</span><select class="select" name="webhookType">
+          ${['off', 'discord', 'ntfy', 'gotify', 'json'].map((v) => `<option value="${v}" ${cur.webhookType === v ? 'selected' : ''}>${t(`wh.${v}`)}</option>`).join('')}</select></label>
+        <label class="field"><span>${t('wh.url')}</span>
+          <div class="key-row"><input class="select" name="webhookUrl" type="password" autocomplete="off" spellcheck="false"
+            placeholder="${esc(cur.webhookUrl.set ? `${t('set.configured', { hint: cur.webhookUrl.hint }).trim()} · ${t('set.keep')}` : 'https://…')}">
+          ${cur.webhookUrl.set ? `<label class="key-clear"><input type="checkbox" name="clear-webhookUrl"> ${t('set.remove')}</label>` : ''}</div>
+          <small class="muted">${t('wh.urlHint')}</small></label>
+        <fieldset class="field radio-group"><legend>${t('wh.events')}</legend>
+          ${['achievements', 'platinum', 'completed', 'syncError'].map((ev) => `<label><input type="checkbox" name="ev" value="${ev}" ${String(cur.webhookEvents).split(',').includes(ev) ? 'checked' : ''}> ${t(`wh.ev.${ev}`)}</label>`).join('')}</fieldset>
+        <p class="form-error" hidden></p><p class="form-ok" hidden></p>
+        <div class="reel-actions start"><button class="btn" type="submit">${t('set.save')}</button>
+          <button class="btn ghost" type="button" id="whTest">${t('wh.test')}</button></div>
+      </form>
       <section class="panel set-block" id="dataBlock">
         <h2>${t('data.title')}</h2>
         <h3>${t('data.export')}</h3>
@@ -1507,6 +1523,41 @@ async function renderSettings() {
       err.textContent = ex.message;
     }
   });
+  // Notifications
+  const nf2 = $('#notifForm');
+  const nfMsg = (kind, text) => {
+    const err = nf2.querySelector('.form-error');
+    const ok = nf2.querySelector('.form-ok');
+    err.hidden = kind !== 'err';
+    ok.hidden = kind !== 'ok';
+    (kind === 'err' ? err : ok).textContent = text;
+  };
+  nf2.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = {
+      webhookType: nf2.elements.webhookType.value,
+      webhookEvents: [...nf2.querySelectorAll('input[name=ev]:checked')].map((x) => x.value).join(','),
+    };
+    const url = nf2.elements.webhookUrl.value.trim();
+    if (nf2.elements['clear-webhookUrl']?.checked) body.webhookUrl = '';
+    else if (url) body.webhookUrl = url;
+    try {
+      await api('PUT', 'api/settings', body);
+      nf2.elements.webhookUrl.value = '';
+      nfMsg('ok', t('set.saved'));
+    } catch (ex) {
+      nfMsg('err', ex.data?.error === 'fields' ? t('wh.badUrl') : ex.message);
+    }
+  });
+  $('#whTest').addEventListener('click', async () => {
+    try {
+      await api('POST', 'api/webhook/test');
+      nfMsg('ok', t('wh.testOk'));
+    } catch (ex) {
+      nfMsg('err', ex.data?.error === 'webhook' ? t('wh.testFail', { d: ex.data.message }) : ex.message);
+    }
+  });
+
   // Playnite import
   const pf2 = $('#pnForm');
   const pnStatus = async () => {

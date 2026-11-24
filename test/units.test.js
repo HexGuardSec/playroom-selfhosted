@@ -16,6 +16,7 @@ const nintendo = await import('../src/connectors/nintendo.js');
 const { config } = await import('../src/config.js');
 const playnite = await import('../src/connectors/playnite.js');
 const romm = await import('../src/connectors/romm.js');
+const notify = await import('../src/notify.js');
 
 test('URLs lose their query string (API keys) in messages', () => {
   assert.equal(safeUrl('https://api.example.com/v1/x?key=SECRET&id=1'), 'https://api.example.com/v1/x');
@@ -197,4 +198,28 @@ test('RomM: completion and platform names', () => {
   assert.equal(g.title, 'Zelda.sfc');
   assert.equal(g.system, 'snes');
   assert.equal(g.cover, null);
+});
+
+test('notifications: only real changes, mentions off, readable headers', () => {
+  const prev = { games: [
+    { id: 'a', title: 'God of War', platform: 'playstation', achievements: { unlocked: 30, total: 37 }, trophies: { hasPlatinum: false } },
+    { id: 'b', title: '@everyone Zelda', platform: 'steam', achievements: { unlocked: 1, total: 10 }, completed: false },
+  ], platforms: { xbox: { enabled: true, ok: true } } };
+  const next = { games: [
+    { id: 'a', title: 'God of War', platform: 'playstation', achievements: { unlocked: 37, total: 37 }, trophies: { hasPlatinum: true }, completed: true },
+    { id: 'b', title: '@everyone Zelda', platform: 'steam', achievements: { unlocked: 1, total: 10 }, completed: false },
+    { id: 'c', title: 'New game', platform: 'steam', achievements: { unlocked: 5, total: 5 }, completed: true },
+  ], platforms: { xbox: { enabled: true, ok: false, error: 'Token expired' } } };
+  const ev = notify.diffLibraries(prev, next);
+  assert.deepEqual(ev.map((e) => e.type), ['platinum', 'achievements', 'syncError'], 'a platinum replaces the 100 % line, new games are ignored');
+  assert.deepEqual(notify.diffLibraries(null, next), [], 'nothing after the first sync');
+  const msg = notify.buildMessage(ev, 'Museum');
+  assert.match(msg.text, /^Platinum trophy: God of War \(PlayStation\)/);
+  assert.match(msg.text, /\+7 achievements: God of War \(37\/37, PlayStation\)/);
+  const d = notify.buildRequest('discord', 'https://discord.com/api/webhooks/1/x', { title: 'T', text: '@everyone Zelda' });
+  assert.deepEqual(JSON.parse(d.init.body).allowed_mentions, { parse: [] });
+  const n = notify.buildRequest('ntfy', 'https://ntfy.sh/topic', { title: 'Musée', text: 'x' });
+  assert.equal(n.init.headers.Title, `=?UTF-8?B?${Buffer.from('Musée').toString('base64')}?=`);
+  const many = Array.from({ length: 20 }, (_, i) => ({ type: 'achievements', game: `G${i}`, platform: 'steam', count: 1, unlocked: 1, total: 2 }));
+  assert.match(notify.buildMessage(many).text, /…and 8 more$/);
 });
