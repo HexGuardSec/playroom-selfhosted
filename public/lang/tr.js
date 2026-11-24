@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': 'Yığının boş, tebrikler', 'pile.tryFilter': 'Başka bir filtre dene.', 'pile.allLaunched': 'Tüm oyunların en az bir kez açıldı.',
   'pile.forgot': 'Başlanıp unutulanlar', 'pile.forgotSub': '2 saatten az, 3 aydır açılmadı',
   'pile.tip': 'Hiç açmayacağın bir oyun mu? Oyunu aç, “Bu oyunu puanla”ya tıkla ve “Yığından çıkarıldı” durumunu seç.', 'pile.tipTtb': 'Süreler IGDB’den gelir ve her oyun için bilinmez.',
-  'store.other': 'Diğer', 'store.filter': 'Mağaza', 'f.all': 'Tümü', 'f.short': '10 saatten az', 'f.mid': '10–30 sa', 'f.long': '30 saatten fazla', 'f.solo': 'Tek oyunculu', 'f.online': 'Çevrim içi', 'f.played': 'Açılanlar', 'f.unplayed': 'Hiç açılmayanlar',
+  'nav.emu': 'Emülatörler', 'store.other': 'Diğer', 'store.filter': 'Mağaza', 'f.all': 'Tümü', 'f.short': '10 saatten az', 'f.mid': '10–30 sa', 'f.long': '30 saatten fazla', 'f.solo': 'Tek oyunculu', 'f.online': 'Çevrim içi', 'f.played': 'Açılanlar', 'f.unplayed': 'Hiç açılmayanlar',
   'r.tonight': 'Bu akşamın oyunu', 'r.about': 'bitirmek için yaklaşık {d}', 'r.again': 'Tekrar çevir',
   'notes.title': 'Puanlarım', 'notes.intro': 'Kişisel sıralaman. Bir oyunu puanlamak için oyunu aç ve “Bu oyunu puanla”ya tıkla.', 'notes.tierlist': 'Tier listesi', 'notes.noGame': 'Oyun yok',
   'notes.reviews': 'İncelemelerim', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Henüz puanlanmış oyun yok', 'notes.empty': 'Bir oyunu aç ve “Bu oyunu puanla”ya tıkla.',

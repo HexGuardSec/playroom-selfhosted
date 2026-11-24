@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': '쌓아둔 게임이 없어요, 대단해요', 'pile.tryFilter': '다른 필터를 시도해 보세요.', 'pile.allLaunched': '모든 게임을 한 번 이상 실행했습니다.',
   'pile.forgot': '시작했다가 잊은 게임', 'pile.forgotSub': '2시간 미만, 3개월간 실행 안 함',
   'pile.tip': '절대 하지 않을 게임인가요? 게임을 열고 “이 게임 평가”를 눌러 상태를 “목록에서 제외”로 바꾸세요.', 'pile.tipTtb': '완료 시간은 IGDB 데이터이며 모든 게임에 있지는 않습니다.',
-  'store.other': '기타', 'store.filter': '스토어', 'f.all': '전체', 'f.short': '10시간 미만', 'f.mid': '10~30시간', 'f.long': '30시간 이상', 'f.solo': '싱글', 'f.online': '온라인', 'f.played': '실행함', 'f.unplayed': '실행 안 함',
+  'nav.emu': '에뮬레이터', 'store.other': '기타', 'store.filter': '스토어', 'f.all': '전체', 'f.short': '10시간 미만', 'f.mid': '10~30시간', 'f.long': '30시간 이상', 'f.solo': '싱글', 'f.online': '온라인', 'f.played': '실행함', 'f.unplayed': '실행 안 함',
   'r.tonight': '오늘 밤의 게임은', 'r.about': '완료까지 약 {d}', 'r.again': '다시 돌리기',
   'notes.title': '내 평가', 'notes.intro': '나만의 순위입니다. 게임을 평가하려면 게임을 열고 “이 게임 평가”를 누르세요.', 'notes.tierlist': '티어 리스트', 'notes.noGame': '게임 없음',
   'notes.reviews': '내 리뷰', 'notes.tier': '{t} 티어', 'notes.emptyT': '아직 평가한 게임이 없습니다', 'notes.empty': '게임을 열고 “이 게임 평가”를 누르세요.',

@@ -7,8 +7,12 @@ const PLATFORMS = {
   xbox: { label: 'Xbox', color: 'var(--xbox)' },
   nintendo: { label: 'Nintendo', color: 'var(--nintendo)' },
   romm: { label: 'RomM', color: 'var(--romm)' },
+  // Emulation sources (RomM today, others later) share one tab
+  emu: { get label() { return t('nav.emu'); }, color: 'var(--romm)' },
   pc: { label: 'PC', color: 'var(--pc)' },
 };
+// Group tabs: a tab that gathers several sources and filters by source inside it
+const EMU_SOURCES = { romm: { label: 'RomM', color: 'var(--romm)' } };
 // PC tab: Steam games plus the games imported from Playnite, filtered by store inside the tab
 const STORES = {
   steam: { label: 'Steam', color: 'var(--steam)' },
@@ -22,8 +26,12 @@ const STORES = {
 // Platforms whose games come without achievements (manual list, RomM, PC games imported from Playnite)
 const storeLabel = (s) => STORES[s]?.label || t('store.other');
 const storeOfGame = (g) => (g.platform === 'steam' ? 'steam' : g.store || 'other');
-const isPcGame = (g) => g.platform === 'pc' || g.platform === 'steam';
-const NO_ACHIEVEMENTS = new Set(['nintendo', 'romm', 'pc']);
+const NO_ACHIEVEMENTS = new Set(['nintendo', 'romm', 'pc', 'emu']);
+const GROUPS = {
+  pc: { members: ['pc', 'steam'], sources: STORES, sourceOf: (g) => storeOfGame(g), labelOf: (s) => storeLabel(s) },
+  emu: { members: Object.keys(EMU_SOURCES), sources: EMU_SOURCES, sourceOf: (g) => g.platform, labelOf: (s) => EMU_SOURCES[s]?.label || s },
+};
+const groupOf = (g) => Object.keys(GROUPS).find((k) => GROUPS[k].members.includes(g.platform)) || null;
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 const statusLabel = (k) => t(`status.${k}`);
@@ -158,7 +166,7 @@ function tile(g, opts = {}) {
   const sub = [];
   if (opts.ttb && g.timeToBeat) sub.push(`<span>${t('ttb.short', { d: durText(g.timeToBeat) })}</span>`);
   else {
-    if (g.platform === 'pc' || opts.store) sub.push(`<span>${esc(storeLabel(storeOfGame(g)))}</span>`);
+    if (g.platform === 'pc' || opts.store) sub.push(`<span>${esc(GROUPS[groupOf(g)]?.labelOf(GROUPS[groupOf(g)].sourceOf(g)) || storeLabel(storeOfGame(g)))}</span>`);
     const h = hoursText(g.hours);
     if (h) sub.push(`<span>${h}</span>`);
     if (g.achievements) sub.push(`<span>${n(g.achievements.unlocked)}${g.achievements.total ? `/${n(g.achievements.total)}` : ''} ${achWord(g)}</span>`);
@@ -180,11 +188,14 @@ const SCORE_ICONS = {
 const score = (value, label, gold = false, icon = null) =>
   `<div class="score ${gold ? 'gold' : ''}">${icon ? `<svg class="score-icon" viewBox="0 0 24 24" aria-hidden="true">${SCORE_ICONS[icon]}</svg>` : ''}<div class="big">${value}</div><div class="big-label">${label}</div></div>`;
 
-// The PC tab also lists Steam games (they keep their own Steam tab)
-const gamesOf = (p) => state.lib.games.filter((g) => (p === 'pc' ? isPcGame(g) : g.platform === p));
+// Group tabs (PC, Emulators) list the games of all their sources
+const gamesOf = (p) => state.lib.games.filter((g) => (GROUPS[p] ? GROUPS[p].members.includes(g.platform) : g.platform === p));
 const activePlatforms = () => Object.keys(PLATFORMS).filter((p) => state.lib.platforms?.[p]?.enabled || gamesOf(p).length);
-// Tabs and home shelves: Steam lives inside the PC tab (its own store filter), not next to it
-const shownPlatforms = () => activePlatforms().filter((p) => p !== 'steam' || !activePlatforms().includes('pc'));
+// Tabs and home shelves: a source that belongs to a group tab (Steam in PC, RomM in Emulators) is not shown on its own
+const shownPlatforms = () => {
+  const active = activePlatforms();
+  return active.filter((p) => !Object.entries(GROUPS).some(([k, gr]) => k !== p && active.includes(k) && gr.members.includes(p)));
+};
 const byRecent = (a, b) => (b.lastPlayed || '').localeCompare(a.lastPlayed || '');
 const played = (g) => (g.hours || 0) > 0 || g.achievements?.unlocked;
 
@@ -668,10 +679,10 @@ function renderList(key) {
       <div class="banner-inner">
         <div><h1>${page ? t(page.title) : PLATFORMS[key].label}</h1>
           ${page?.who ? `<div class="who">${t(page.who)}</div>` : ''}
-          ${!page && key !== 'pc' && info?.profile?.name && info.profile.name !== PLATFORMS[key].label ? `<div class="who">${esc(info.profile.name)}</div>` : ''}</div>
+          ${!page && !GROUPS[key] && info?.profile?.name && info.profile.name !== PLATFORMS[key].label ? `<div class="who">${esc(info.profile.name)}</div>` : ''}</div>
         <div class="banner-stats">
           <div><div class="big">${n(base.length)}</div><div class="big-label">${t('home.games')}</div></div>
-          <div><div class="big">${n(hours)}<small>${H()}</small></div><div class="big-label">${t('hero.played')}</div></div>
+          ${base.some((g) => typeof g.hours === 'number') ? `<div><div class="big">${n(hours)}<small>${H()}</small></div><div class="big-label">${t('hero.played')}</div></div>` : ''}
           ${!NO_ACHIEVEMENTS.has(key) || ach > 0 ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
           ${!isDone ? `<div><div class="big" style="color:var(--xp)">${n(base.filter((g) => g.completed).length)}</div><div class="big-label">${t('list.at100')}</div></div>` : ''}
           ${key === 'en-ligne' ? `<div><div class="big" style="color:#3ddc84">${n((hours / totalHours) * 100)}<small>%</small></div><div class="big-label">${t('list.share')}</div></div>` : ''}
@@ -686,14 +697,14 @@ function renderList(key) {
         ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
         <span class="count" id="count"></span>
       </div>
-      ${key === 'pc' ? storeChips(base) : ''}
+      ${GROUPS[key] ? storeChips(base, GROUPS[key]) : ''}
       <div id="list"></div>
     </div>`;
 
   const draw = () => {
     const q = state.view.q.trim().toLowerCase();
     let list = base.filter((g) => !q || g.title.toLowerCase().includes(q));
-    if (key === 'pc' && state.view.store) list = list.filter((g) => storeOfGame(g) === state.view.store);
+    if (GROUPS[key] && state.view.store) list = list.filter((g) => GROUPS[key].sourceOf(g) === state.view.store);
     const f = isDone ? 'all' : state.view.filter;
     if (f === 'played') list = list.filter(played);
     if (f === 'completed') list = list.filter((g) => g.completed);
@@ -703,7 +714,7 @@ function renderList(key) {
     list.sort(SORTS[state.view.sort][1]);
     $('#count').textContent = t('list.count', { n: n(list.length) });
     $('#list').innerHTML = list.length
-      ? `<div class="grid">${list.map((g) => tile(g, { store: key === 'pc' })).join('')}</div>`
+      ? `<div class="grid">${list.map((g) => tile(g, { store: Boolean(GROUPS[key]) })).join('')}</div>`
       : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all' || Boolean(state.view.store))}</div>`;
   };
   draw();
@@ -724,20 +735,20 @@ function renderList(key) {
   }));
 }
 
-/** Store filter of the PC tab: only the stores that have games, with their count */
-function storeChips(games) {
+/** Source filter of a group tab (stores in PC, sources in Emulators): the sources that have games, with their count */
+function storeChips(games, group) {
   const counts = {};
-  for (const g of games) counts[storeOfGame(g)] = (counts[storeOfGame(g)] || 0) + 1;
-  const present = Object.keys(STORES).filter((s) => counts[s]);
-  if (present.length < 2) return '';
+  for (const g of games) counts[group.sourceOf(g)] = (counts[group.sourceOf(g)] || 0) + 1;
+  const present = Object.keys(group.sources).filter((s) => counts[s]);
+  if (!present.length) return '';
   const cur = state.view.store || '';
   return `<div class="seg stores" role="group" aria-label="${esc(t('store.filter'))}">
     <button data-store="" aria-pressed="${!cur}">${t('f.all')} <small>${n(games.length)}</small></button>
-    ${present.map((s) => `<button data-store="${s}" aria-pressed="${cur === s}" style="--c:${STORES[s].color}"><i></i>${esc(storeLabel(s))} <small>${n(counts[s])}</small></button>`).join('')}</div>`;
+    ${present.map((s) => `<button data-store="${s}" aria-pressed="${cur === s}" style="--c:${group.sources[s].color}"><i></i>${esc(group.labelOf(s))} <small>${n(counts[s])}</small></button>`).join('')}</div>`;
 }
 
 function emptyText(key, filtered) {
-  const k = filtered ? 'match' : key === '100' ? 'done' : key === 'en-ligne' ? 'online' : key === 'nintendo' ? 'nin' : state.lib?.platforms?.[key]?.enabled ? 'synced' : 'none';
+  const k = filtered ? 'match' : key === '100' ? 'done' : key === 'en-ligne' ? 'online' : key === 'nintendo' ? 'nin' : (GROUPS[key]?.members || [key]).some((m) => state.lib?.platforms?.[m]?.enabled) ? 'synced' : 'none';
   return `<strong>${t(`empty.${k === 'synced' ? 'none' : k}T`)}</strong>${t(`empty.${k}`)}`;
 }
 
@@ -826,6 +837,7 @@ function drawGame(g) {
     const s = storeOfGame(g);
     tags.push(`<span class="tag p" style="--c:${STORES[s]?.color || 'var(--pc)'}">${esc(storeLabel(s))}</span>`);
   }
+  if (groupOf(g) === 'emu') tags.unshift(`<span class="tag p" style="--c:${PLATFORMS.emu.color}">${esc(PLATFORMS.emu.label)}</span>`);
   // "PC (Windows)" says nothing more next to the store; an emulated system (Nintendo 64…) does
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);
@@ -1195,9 +1207,10 @@ function chrome() {
 
 function renderPage() {
   const r = currentRoute();
-  if (r === 'steam' && !shownPlatforms().includes('steam')) {
-    state.view.store = 'steam';
-    renderList('pc');
+  const group = Object.keys(GROUPS).find((k) => GROUPS[k].members.includes(r) && k !== r);
+  if (group && !shownPlatforms().includes(r) && shownPlatforms().includes(group)) {
+    state.view.store = r;
+    renderList(group);
   } else if (PLATFORMS[r] || LIST_PAGES[r]) renderList(r);
   else if (r === 'activite') renderActivity();
   else if (r === 'pile') renderPile();

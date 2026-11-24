@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': '库存清空了，太棒了', 'pile.tryFilter': '换个筛选试试。', 'pile.allLaunched': '你的每款游戏都至少启动过一次。',
   'pile.forgot': '玩了一下就忘了', 'pile.forgotSub': '不到 2 小时，3 个月没启动',
   'pile.tip': '有永远不会玩的游戏？打开它，点击“为这款游戏评分”，将状态设为“移出库存”。', 'pile.tipTtb': '通关时长来自 IGDB，并非每款游戏都有。',
-  'store.other': '其他', 'store.filter': '商店', 'f.all': '全部', 'f.short': '少于 10 小时', 'f.mid': '10–30 小时', 'f.long': '超过 30 小时', 'f.solo': '单人', 'f.online': '在线', 'f.played': '已启动', 'f.unplayed': '从未启动',
+  'nav.emu': '模拟器', 'store.other': '其他', 'store.filter': '商店', 'f.all': '全部', 'f.short': '少于 10 小时', 'f.mid': '10–30 小时', 'f.long': '超过 30 小时', 'f.solo': '单人', 'f.online': '在线', 'f.played': '已启动', 'f.unplayed': '从未启动',
   'r.tonight': '今晚就玩', 'r.about': '通关约需 {d}', 'r.again': '再抽一次',
   'notes.title': '我的评分', 'notes.intro': '你的个人排行。要给游戏评分，请打开游戏并点击“为这款游戏评分”。', 'notes.tierlist': '梯队榜', 'notes.noGame': '暂无',
   'notes.reviews': '我的评价', 'notes.tier': '{t} 级', 'notes.emptyT': '还没有评分的游戏', 'notes.empty': '打开一款游戏，点击“为这款游戏评分”。',

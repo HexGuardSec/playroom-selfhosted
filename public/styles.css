@@ -446,8 +446,8 @@ i.l1 { background: #5c4a14; } i.l2 { background: #9a7614; } i.l3 { background: #
 /* Top bar on two rows: brand and actions, then tabs */
 .topbar { flex-wrap: wrap; height: auto; row-gap: 4px; padding-top: 12px; padding-bottom: 6px; }
 .topbar .tabs { order: 3; flex-basis: 100%; margin: 0 -14px; }
-/* Wide screens: tabs go to a second line instead of hiding off screen (no mouse scroll) */
-@media (min-width: 861px) { .topbar .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; } }
+/* With a mouse (any width): tabs go to a second line instead of hiding off screen; touch screens keep the swipe */
+@media (hover: hover) and (pointer: fine) { .topbar .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; } }
 .topbar-end { margin-left: auto; }
 .review .poster b { font-size: 13px; }
 .review .poster i { font-size: 10px; }
