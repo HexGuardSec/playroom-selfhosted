@@ -97,6 +97,27 @@ export function buildDemoLibrary(config) {
     });
   });
 
+  // RomM: retro games read from a ROM manager (no playtime, completion set in RomM)
+  const romm = [
+    ['Super Metroid', 'Super Nintendo', true, 40], ['Chrono Trigger', 'Super Nintendo', false, 12], ['Pokémon Emerald', 'Game Boy Advance', false, 75],
+    ['Castlevania: Symphony of the Night', 'PlayStation', true, 160], ['Sonic the Hedgehog 2', 'Mega Drive', false, null],
+  ];
+  romm.forEach(([title, system, completed, days], i) => {
+    games.push({
+      id: `romm-demo-${i}`, platform: 'romm', system, title, cover: null, coverFallback: null, hero: null, hours: 0,
+      lastPlayed: days === null ? null : daysAgo(days), achievements: null, completed, completedAt: null, url: null,
+    });
+  });
+
+  // Playnite: games from other stores, imported from a Playnite export
+  const playnite = [[323190, 'Frostpunk', 'GOG', 31], [753640, 'Outer Wilds', 'Epic', 22], [1092790, 'Inscryption', 'GOG', 14], [1172620, 'Sea of Thieves', 'EA app', 0]];
+  playnite.forEach(([appid, title, source, hours], i) => {
+    games.push({
+      id: `playnite-demo-${i}`, platform: 'playnite', system: 'PC (Windows)', source, title, ...steamCover(appid), hours,
+      lastPlayed: hours ? daysAgo(20 + i * 17) : null, achievements: null, completed: false, completedAt: null, url: null,
+    });
+  });
+
   for (const g of games) {
     const t = DEMO_TTB[g.title];
     if (t) {
@@ -110,7 +131,7 @@ export function buildDemoLibrary(config) {
     museumName: config.museumName,
     demo: true,
     generatedAt: new Date().toISOString(),
-    platforms: { steam: ok('DemoPlayer'), playstation: ok('Demo_PSN'), xbox: ok('Demo Gamertag'), nintendo: ok('Nintendo') },
+    platforms: { steam: ok('DemoPlayer'), playstation: ok('Demo_PSN'), xbox: ok('Demo Gamertag'), nintendo: ok('Nintendo'), romm: ok('RomM'), playnite: ok('Playnite') },
     games,
   };
 }

@@ -1415,7 +1415,7 @@ async function renderSettings() {
       </section>
       <section class="panel set-block" id="playniteBlock" style="--c:var(--playnite)">
         <h2>${t('pn.title')}</h2>
-        <p class="muted">${t('pn.hint')} <a href="https://github.com/darklinkpower/PlayniteExtensionsCollection" target="_blank" rel="noopener noreferrer">Library Exporter Advanced</a></p>
+        <p class="muted">${t('pn.hint')} <a href="https://github.com/darklinkpower/PlayniteExtensionsCollection" target="_blank" rel="noopener noreferrer">Library Exporter Advanced</a>.</p>
         <p class="pn-status" id="pnStatus" hidden></p>
         <form id="pnForm">
           <label class="field"><span>${t('pn.file')}</span><input class="select" type="file" name="file" required accept=".csv,.json,text/csv,application/json"></label>
