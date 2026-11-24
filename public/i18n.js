@@ -222,7 +222,7 @@ D.fr = {
   'pile.emptyT': 'Ta pile est vide, bravo', 'pile.tryFilter': 'Essaie un autre filtre.', 'pile.allLaunched': 'Tous tes jeux ont été lancés au moins une fois.',
   'pile.forgot': 'Commencés puis oubliés', 'pile.forgotSub': 'Moins de 2 h, pas lancés depuis 3 mois',
   'pile.tip': 'Un jeu que tu ne comptes jamais lancer ? Ouvre sa fiche, puis « Noter ce jeu » et choisis le statut « Sorti de la pile ».', 'pile.tipTtb': 'Les durées viennent d’IGDB et ne sont pas connues pour tous les jeux.',
-  'nav.emu': 'Émulateurs', 'store.other': 'Autres', 'store.filter': 'Boutique', 'f.all': 'Tous', 'f.short': 'Moins de 10 h', 'f.mid': '10 à 30 h', 'f.long': 'Plus de 30 h', 'f.solo': 'Solo', 'f.online': 'En ligne', 'f.played': 'Lancés', 'f.unplayed': 'Jamais lancés',
+  'nav.emu': 'Émulateur', 'store.other': 'Autres', 'store.filter': 'Boutique', 'f.all': 'Tous', 'f.short': 'Moins de 10 h', 'f.mid': '10 à 30 h', 'f.long': 'Plus de 30 h', 'f.solo': 'Solo', 'f.online': 'En ligne', 'f.played': 'Lancés', 'f.unplayed': 'Jamais lancés',
   'r.tonight': 'Ce soir, ce sera', 'r.about': 'environ {d} pour finir', 'r.again': 'Relancer',
   'notes.title': 'Mes notes', 'notes.intro': 'Ton classement perso. Pour noter un jeu, ouvre sa fiche puis « Noter ce jeu ».', 'notes.tierlist': 'Tier list', 'notes.noGame': 'Aucun jeu',
   'notes.reviews': 'Mes avis', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Aucun jeu noté pour l’instant', 'notes.empty': 'Ouvre la fiche d’un jeu et clique sur « Noter ce jeu ».',

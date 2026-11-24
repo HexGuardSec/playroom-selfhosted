@@ -72,7 +72,22 @@ img { display: block; }
 }
 .tab:hover { color: var(--text); background: rgba(255,255,255,.05); }
 .tab[aria-current='page'] { color: var(--night); background: var(--text); }
-.tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--xp)); }
+.tab .dot, .tab-menu .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--xp)); }
+/* Categories of the top bar (PC, Emulators): a menu of their platforms */
+.tab-group { position: relative; display: flex; }
+.tab .caret { width: 12px; height: 12px; margin-left: -2px; opacity: .7; }
+.tab-menu {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 40; min-width: 210px;
+  padding: 6px; margin-top: 2px; background: var(--deck); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.45);
+}
+.tab-menu::before { content: ''; position: absolute; inset: -8px 0 auto; height: 8px; }
+.tab-menu a { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 6px; color: var(--muted); font: 600 14px/1 var(--display); white-space: nowrap; }
+.tab-menu a:hover, .tab-menu a[aria-current='page'] { color: var(--text); background: rgba(255,255,255,.06); }
+.tab-menu .n { margin-left: auto; font: 500 13px/1 var(--body); opacity: .7; }
+@media (hover: hover) and (pointer: fine) {
+  .tab-group:hover .tab-menu, .tab-group:focus-within .tab-menu { display: grid; }
+}
 .tab .n { font: 500 13px/1 var(--body); opacity: .7; }
 .topbar-end { display: flex; align-items: center; gap: 12px; }
 .sync {

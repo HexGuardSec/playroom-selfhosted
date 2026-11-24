@@ -726,6 +726,8 @@ function renderList(key) {
   app.querySelectorAll('[data-store]').forEach((b) => b.addEventListener('click', () => {
     state.view.store = b.dataset.store || null;
     app.querySelectorAll('[data-store]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    history.replaceState(null, '', `#/${key}${state.view.store ? `/${state.view.store}` : ''}`);
+    chrome();
     draw();
   }));
   app.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
@@ -1187,8 +1189,9 @@ function chrome() {
     .concat([['100', t('pct100'), 'var(--xp)', lib.stats.completed]])
     .concat(lib.games.some(isOnline) ? [['en-ligne', t('nav.online'), '#3ddc84', lib.games.filter(isOnline).length]] : []);
   const extras = Object.entries(EXTRA_PAGES).map(([k, l]) => [k, t(l)]);
+  const tabLink = ([href, label, c, count]) => `<a class="tab" href="#/${href}" ${route === href || route.startsWith(`${href}/`) && href ? 'aria-current="page"' : ''} ${c ? `style="--c:${c}"` : ''}>${c ? '<span class="dot"></span>' : ''}${label}${count !== null ? `<span class="n">${n(count)}</span>` : ''}</a>`;
   $('#tabs').innerHTML =
-    tabs.map(([href, label, c, count]) => `<a class="tab" href="#/${href}" ${route === href ? 'aria-current="page"' : ''} ${c ? `style="--c:${c}"` : ''}>${c ? '<span class="dot"></span>' : ''}${label}${count !== null ? `<span class="n">${n(count)}</span>` : ''}</a>`).join('') +
+    tabs.map((tab) => (GROUPS[tab[0]] ? groupTab(tab, route) : tabLink(tab))).join('') +
     '<span class="tab-sep" aria-hidden="true"></span>' +
     extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route === href ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
     ((lib.hiddenGames || []).length ? `<a class="tab" href="#/masques" ${route === 'masques' ? 'aria-current="page"' : ''}>${t('nav.hidden')}<span class="n">${n(lib.hiddenGames.length)}</span></a>` : '');
@@ -1205,8 +1208,26 @@ function chrome() {
   renderLivePill();
 }
 
+/** Category of the top bar (PC, Emulators): the tab, plus a menu of its platforms on hover or keyboard focus */
+function groupTab([key, label, c, count], route) {
+  const group = GROUPS[key];
+  const counts = {};
+  for (const g of gamesOf(key)) counts[group.sourceOf(g)] = (counts[group.sourceOf(g)] || 0) + 1;
+  const sources = Object.keys(group.sources).filter((s) => counts[s]);
+  const current = route === key || route.startsWith(`${key}/`);
+  return `<div class="tab-group">
+    <a class="tab" href="#/${key}" ${current ? 'aria-current="page"' : ''} style="--c:${c}" aria-haspopup="true"><span class="dot"></span>${label}<span class="n">${n(count)}</span><svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+    ${sources.length ? `<div class="tab-menu">${sources.map((s) => `<a href="#/${key}/${s}" style="--c:${group.sources[s].color}" ${route === `${key}/${s}` ? 'aria-current="page"' : ''}><span class="dot"></span>${esc(group.labelOf(s))}<span class="n">${n(counts[s])}</span></a>`).join('')}</div>` : ''}
+  </div>`;
+}
+
 function renderPage() {
   const r = currentRoute();
+  const [base, sub] = r.split('/');
+  if (GROUPS[base] && sub) {
+    state.view.store = sub;
+    return renderList(base);
+  }
   const group = Object.keys(GROUPS).find((k) => GROUPS[k].members.includes(r) && k !== r);
   if (group && !shownPlatforms().includes(r) && shownPlatforms().includes(group)) {
     state.view.store = r;
