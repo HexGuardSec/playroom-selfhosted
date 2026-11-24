@@ -102,9 +102,14 @@ export function buildDemoLibrary(config) {
     ['Super Metroid', 'Super Nintendo', true, 40], ['Chrono Trigger', 'Super Nintendo', false, 12], ['Pokémon Emerald', 'Game Boy Advance', false, 75],
     ['Castlevania: Symphony of the Night', 'PlayStation', true, 160], ['Sonic the Hedgehog 2', 'Mega Drive', false, null],
   ];
+  const ROMM_COVERS = {
+    'Super Metroid': 'co5osy', 'Chrono Trigger': 'co3plw', 'Pokémon Emerald': 'co1zhr',
+    'Castlevania: Symphony of the Night': 'co53m8', 'Sonic the Hedgehog 2': 'co5kkj',
+  };
   romm.forEach(([title, system, completed, days], i) => {
+    const cover = ROMM_COVERS[title] ? `https://images.igdb.com/igdb/image/upload/t_cover_big_2x/${ROMM_COVERS[title]}.jpg` : null;
     games.push({
-      id: `romm-demo-${i}`, platform: 'romm', system, title, cover: null, coverFallback: null, hero: null, hours: null,
+      id: `romm-demo-${i}`, platform: 'romm', system, title, cover, coverFallback: null, hero: null, hours: null,
       lastPlayed: days === null ? null : daysAgo(days), achievements: null, completed, completedAt: null, url: null,
     });
   });
