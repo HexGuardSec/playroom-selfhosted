@@ -25,12 +25,14 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 
 ## Features
 
-- **Every platform together**: Steam, PlayStation (PS4, PS5 and older trophy lists), Xbox, and Nintendo games you add by hand. PS4 and PS5 versions of the same game are merged automatically.
+- **Every platform together**: Steam, PlayStation (PS4, PS5 and older trophy lists), Xbox, your retro games from [RomM](https://romm.app), GOG, Epic and the rest through a [Playnite](https://playnite.link) import, and Nintendo games you add by hand. PS4 and PS5 versions of the same game are merged automatically.
 - **Real covers**: official Steam artwork, with IGDB filling in for the other platforms. A wrong cover can be fixed in two clicks.
 - **Stats that matter**: hours played, achievements and trophies, 100% completions, platinum trophies and Gamerscore.
 - **Activity**: GitHub-style calendar, hours per week, streaks and the games of the month.
 - **Pile of shame**: games you bought and never launched, how long they take to beat, and a roulette for when you cannot decide.
 - **Ratings**: S-to-D tier list, score out of 10 and short reviews.
+- **Notifications**: new achievements, platinum trophies, 100% completions and sync failures sent to Discord, ntfy, Gotify or any webhook.
+- **Your data stays yours**: export to JSON or CSV, and a one-file backup you can restore on a new server.
 - **Now playing**: a live badge when you are in game on Steam, PlayStation or Xbox.
 - **Online games** (MMOs, competitive games) kept apart from the solo ones, detected automatically.
 - **15 languages**: English, French, Spanish, German, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Turkish, Arabic, Japanese, Korean, Simplified and Traditional Chinese.
@@ -107,6 +109,8 @@ journalctl -u playroom | grep -i "setup code"
 | **Xbox** | [xbl.io](https://xbl.io) | Free OpenXBL key tied to your Microsoft account. Playtime costs one request per game, so it fills in over a few syncs. |
 | **IGDB** | [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) | Optional but recommended: covers, time to beat and online game detection. Use `http://localhost` as the OAuth redirect. |
 | **Nintendo** | No API | Add your games with **+ Add a game** on the Nintendo page. Playtime is shown on the console. |
+| **RomM** | Your RomM server ([how to create a token](https://docs.romm.app/4.9.2/developers/client-api-tokens/)) | Create a token with `roms.read` and `platforms.read`, then enter the server address and the token in **Settings**. Covers come from RomM; playtime is not available. |
+| **Playnite** | Playnite on your PC | Install the [Library Exporter Advanced](https://github.com/darklinkpower/PlayniteExtensionsCollection) extension, export your library to CSV, then import the file in **Settings**. Import it again whenever you want to refresh. |
 
 > PlayStation has no public API. Playroom uses the same endpoints as the official mobile app, like the open source [psn-api](https://github.com/achievements-app/psn-api) project. They may change without notice.
 
@@ -123,7 +127,20 @@ Everything you need is set from the website. The optional `.env` file only holds
 | `TRUST_PROXY` | `false` | Set to `true` behind a reverse proxy that handles HTTPS |
 | `DEMO` | `false` | Fake read-only collection |
 
-API keys can also be set there (`STEAM_API_KEY`, `PSN_NPSSO`…). Values saved from the website take precedence.
+API keys can also be set there (`STEAM_API_KEY`, `PSN_NPSSO`, `ROMM_URL`, `ROMM_TOKEN`, `WEBHOOK_TYPE`, `WEBHOOK_URL`, `WEBHOOK_EVENTS`…). Values saved from the website take precedence.
+
+### Notifications
+
+In **Settings › Notifications**, pick a service and paste its address:
+
+| Service | Address |
+|---|---|
+| Discord | Channel settings › Integrations › Webhooks › Copy webhook URL |
+| ntfy | The topic address, for example `https://ntfy.sh/my-playroom-topic` |
+| Gotify | `https://gotify.example.com/message?token=<app token>` |
+| JSON | Any URL that accepts a `POST` with a JSON body (`app`, `title`, `text`, `events`) |
+
+Messages are sent after a sync, only for changes: new achievements and trophies, platinum trophies, games reaching 100%, and platforms that failed to sync. The first sync never sends anything. **Send a test** checks the address right away.
 
 ## Security
 
@@ -171,7 +188,9 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 ## Backups and maintenance
 
-- **Back up the `data/` folder.** It holds your account, keys, ratings, Nintendo games and history. History cannot be rebuilt.
+- **Back up from Settings › Your data.** **Download a backup** saves everything needed to rebuild the installation (account, keys, ratings, Nintendo games, Playnite import, history) in one `.json.gz` file. **Restore** loads it on a new server and asks for the current password first. The file contains your API keys: keep it somewhere safe.
+- **Export**: **Download JSON** or **Download CSV** gives your collection with ratings and notes, without any key, to keep or open in a spreadsheet.
+- **Or back up the `data/` folder** directly. History cannot be rebuilt, so keep a copy.
 - **Update**: `docker compose pull && docker compose up -d` (or `git pull && docker compose up -d --build` if you build it yourself).
 - **Forgot your password?** Stop the server, delete `data/account.json` and `data/sessions.json`, then start it again. A new setup code appears in the logs. Your collection and keys are kept.
 
@@ -182,7 +201,9 @@ server.js                 HTTP server, API, security, scheduled sync
 src/auth.js               account, password hashing, sessions, setup code
 src/settings.js           settings and API keys saved from the website
 src/sync.js               platform sync, writes data/library.json
-src/connectors/           steam, playstation, xbox, nintendo, igdb
+src/connectors/           steam, playstation, xbox, nintendo, romm, playnite, igdb
+src/notify.js             notifications after each sync
+src/portability.js        export, backup and restore
 src/history.js            activity history (playtime per day)
 src/notes.js              ratings, picked covers, hidden games
 src/presence.js           "now playing"

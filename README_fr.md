@@ -17,12 +17,14 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 
 ## Fonctionnalités
 
-- **Toutes tes plateformes** : Steam, PlayStation (PS4, PS5 et anciennes listes de trophées), Xbox, et les jeux Nintendo que tu ajoutes à la main. Les versions PS4 et PS5 d'un même jeu sont fusionnées automatiquement.
+- **Toutes tes plateformes** : Steam, PlayStation (PS4, PS5 et anciennes listes de trophées), Xbox, tes jeux rétro depuis [RomM](https://romm.app), GOG, Epic et les autres grâce à un import [Playnite](https://playnite.link), et les jeux Nintendo que tu ajoutes à la main. Les versions PS4 et PS5 d'un même jeu sont fusionnées automatiquement.
 - **De vraies jaquettes** : visuels officiels Steam, complétés par IGDB pour les autres plateformes. Une mauvaise jaquette se corrige en deux clics.
 - **Statistiques** : heures jouées, succès et trophées, jeux à 100 %, platines et Gamerscore.
 - **Activité** : calendrier façon GitHub, heures par semaine, séries et jeux du mois.
 - **Pile de la honte** : les jeux achetés jamais lancés, leur durée pour les finir, et une roue pour choisir quoi lancer ce soir.
 - **Notes** : tier list de S à D, note sur 10 et avis.
+- **Notifications** : nouveaux succès, platines, jeux à 100 % et échecs de synchronisation envoyés sur Discord, ntfy, Gotify ou n'importe quel webhook.
+- **Tes données restent à toi** : export JSON ou CSV, et une sauvegarde en un seul fichier à restaurer sur un nouveau serveur.
 - **En train de jouer** : un badge en direct quand tu joues sur Steam, PlayStation ou Xbox.
 - **Jeux en ligne** (MMO, compétitifs) séparés des jeux solo, détectés automatiquement.
 - **15 langues**, anglais par défaut.
@@ -83,6 +85,8 @@ Sans Docker, Node.js 22 ou plus suffit. Sur Debian ou Ubuntu : `sudo ./deploy/in
 | **Xbox** | [xbl.io](https://xbl.io) | Clé OpenXBL gratuite liée à ton compte Microsoft. |
 | **IGDB** | [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) | Facultatif mais recommandé : jaquettes, durée pour finir, détection des jeux en ligne. Redirection OAuth : `http://localhost`. |
 | **Nintendo** | Pas d'API | Ajoute tes jeux avec **+ Ajouter un jeu** sur la page Nintendo. |
+| **RomM** | Ton serveur RomM ([créer un jeton](https://docs.romm.app/4.9.2/developers/client-api-tokens/)) | Crée un jeton avec `roms.read` et `platforms.read`, puis saisis l'adresse du serveur et le jeton dans **Paramètres**. Les jaquettes viennent de RomM ; le temps de jeu n'est pas disponible. |
+| **Playnite** | Playnite sur ton PC | Installe l'extension [Library Exporter Advanced](https://github.com/darklinkpower/PlayniteExtensionsCollection), exporte ta bibliothèque en CSV, puis importe le fichier dans **Paramètres**. Réimporte-le quand tu veux mettre à jour. |
 
 > PlayStation n'a pas d'API publique. Playroom utilise celle de l'appli mobile officielle, comme le projet open source psn-api. Elle peut changer sans préavis.
 
@@ -96,9 +100,15 @@ Sans Docker, Node.js 22 ou plus suffit. Sur Debian ou Ubuntu : `sudo ./deploy/in
 - **Données au repos** : les fichiers de `data/` sont lisibles par le seul utilisateur du serveur, mais pas chiffrés. Protège l'accès au serveur et à ses sauvegardes.
 - **Accès depuis Internet** : passe obligatoirement par un proxy inverse en HTTPS (Caddy, Nginx Proxy Manager, Traefik) et mets `TRUST_PROXY=true` dans `.env`.
 
+## Notifications
+
+Dans **Paramètres › Notifications**, choisis un service et colle son adresse : un webhook Discord, un sujet ntfy (`https://ntfy.sh/mon-sujet`), Gotify (`…/message?token=<jeton de l'appli>`) ou n'importe quelle URL qui accepte du JSON. Un message part après chaque synchronisation, seulement s'il y a du nouveau. **Envoyer un test** vérifie l'adresse tout de suite.
+
 ## Entretien
 
-- **Sauvegarde le dossier `data/`** : compte, clés, notes, jeux Nintendo et historique (l'historique ne peut pas être reconstruit).
+- **Sauvegarde depuis Paramètres › Tes données** : **Télécharger une sauvegarde** enregistre tout ce qu'il faut pour reconstruire l'installation (compte, clés, notes, jeux Nintendo, import Playnite, historique) dans un seul fichier `.json.gz`. **Restaurer** le recharge sur un nouveau serveur, après avoir redemandé le mot de passe. Le fichier contient tes clés d'API : garde-le en lieu sûr.
+- **Export** : **Télécharger en JSON** ou **en CSV** donne ta collection avec tes notes, sans aucune clé.
+- **Ou sauvegarde directement le dossier `data/`** : l'historique ne peut pas être reconstruit.
 - **Mise à jour** : `docker compose pull && docker compose up -d` (ou `git pull && docker compose up -d --build` si tu construis l'image toi-même).
 - **Mot de passe oublié** : arrête le serveur, supprime `data/account.json` et `data/sessions.json`, puis redémarre. Un nouveau code d'installation apparaît dans les logs, et ta collection est conservée.
 

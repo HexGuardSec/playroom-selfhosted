@@ -2,6 +2,21 @@
 
 All notable changes to Playroom are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-15
+
+### Added
+- **RomM**: shows the games of your RomM server, with their covers and platforms, through a read-only Client API Token ([#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6)).
+- **Playnite import**: brings in GOG, Epic, EA, Ubisoft and emulator games from a CSV or JSON export (Library Exporter Advanced), with playtime. Games already synced from Steam, PlayStation or Xbox can be left out.
+- **Notifications** after each sync to Discord, ntfy, Gotify or any JSON webhook: new achievements and trophies, platinum trophies, 100% completions and sync failures. A test button checks the address.
+- **Export** of the collection to JSON or CSV, with ratings and notes and without any API key.
+- **Backup and restore** from Settings: one `.json.gz` file with the account, keys, notes, Nintendo games, Playnite import and history. Restoring asks for the current password and signs every device out.
+- New `.env` variables: `ROMM_URL`, `ROMM_TOKEN`, `WEBHOOK_TYPE`, `WEBHOOK_URL`, `WEBHOOK_EVENTS`.
+
+### Security
+- CSV export neutralises cells that a spreadsheet would read as formulas.
+- Discord messages cannot mention `@everyone` or roles; webhook requests do not follow redirects and time out after 10 seconds.
+- RomM and webhook errors never include the server address or the token.
+
 ## [2.0.2] - 2026-11-20
 
 ### Privacy

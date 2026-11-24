@@ -7,11 +7,12 @@ Playroom is software you run on your own server. The project has no servers, no 
 Everything lives in the `data/` folder on your server:
 
 - the owner account: user name, scrypt password hash, session hashes;
-- the API keys and tokens you enter in **Settings** (Steam, OpenXBL, PlayStation NPSSO, IGDB);
+- the API keys and tokens you enter in **Settings** (Steam, OpenXBL, PlayStation NPSSO, IGDB, RomM, webhook address);
 - your game library, playtime, achievements and trophies, ratings, notes, hidden games and manual Nintendo games;
-- the activity history built from each sync.
+- the activity history built from each sync;
+- the games of your last Playnite import, if you made one.
 
-Nothing is sent anywhere else by Playroom itself. Back up and protect this folder: it contains secrets.
+Nothing is sent anywhere else by Playroom itself. Back up and protect this folder: it contains secrets. The same goes for the backup file downloaded from **Settings › Your data**: it contains your API keys. The JSON and CSV exports do not.
 
 ## Who your installation talks to
 
@@ -23,8 +24,10 @@ Your server contacts these services only to fetch **your own** data, with the ke
 | PlayStation Network (Sony) | trophies and profile, through the NPSSO token | `ca.account.sony.com`, `m.np.playstation.com`, `us-prof.np.community.playstation.net` |
 | OpenXBL | Xbox history and achievements | `xbl.io` |
 | IGDB (Twitch) | covers and time to beat | `api.igdb.com`, `id.twitch.tv`, `images.igdb.com` |
+| RomM (your own server) | your ROM list and covers, only if you set it up | the address you enter |
+| Notification service | the messages you turned on (Discord, ntfy, Gotify or your own webhook), only if you set it up | the address you enter |
 
-Each of these services applies its own privacy policy to those requests.
+Each of these services applies its own privacy policy to those requests. A notification contains game names, achievement counts and the name of a platform that failed to sync, never a key.
 
 ## What visitors' browsers load
 
@@ -44,4 +47,4 @@ The demo at `hexguardsec.github.io/playroom-selfhosted` is a static snapshot wit
 
 ## You are the data controller
 
-When you host Playroom for other people (family, friends), you are responsible for their data under the laws that apply to you, such as the GDPR. The project gives you the tools: private mode, export (planned for 2.1) and deletion of the `data/` folder.
+When you host Playroom for other people (family, friends), you are responsible for their data under the laws that apply to you, such as the GDPR. The project gives you the tools: private mode, export to JSON or CSV, and deletion of the `data/` folder.
