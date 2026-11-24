@@ -42,7 +42,7 @@ export default {
   'empty.doneT': '還沒有 100% 完成的遊戲', 'empty.done': '解鎖全部成就後就會顯示在這裡。',
   'empty.onlineT': '未偵測到線上遊戲', 'empty.online': '要把遊戲放到這裡，請打開它，點「為這款遊戲評分」，再把類型設為「線上」。',
   'empty.ninT': '沒有任天堂遊戲', 'empty.nin': '點「+ 新增遊戲」開始你的收藏。',
-  'empty.noneT': '沒有遊戲', 'empty.none': '請在「設定」中新增此平台的金鑰。',
+  'empty.noneT': '沒有遊戲', 'empty.none': '請在「設定」中新增此平台的金鑰。', 'empty.synced': '上次同步成功，但在此平台上找不到遊戲。',
   'ttb.title': '破關時數', 'ttb.unknown': '尚無資料', 'ttb.avg': '玩家平均',
   'ttb.noData': 'IGDB 沒有這款遊戲的平均時數。如果封面也不對，請透過「封面不對？」修正，下次同步時時數也會跟著更新。',
   'ttb.needKeys': '平均時數來自 IGDB：填寫 IGDB 金鑰後，下次同步就會顯示。',

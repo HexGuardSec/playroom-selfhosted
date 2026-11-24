@@ -42,7 +42,7 @@ export default {
   'empty.doneT': 'Aún no hay juegos al 100 %', 'empty.done': 'Aparecerán aquí en cuanto desbloquees todos sus logros.',
   'empty.onlineT': 'No se ha detectado ningún juego en línea', 'empty.online': 'Para incluir un juego aquí, abre su ficha, «Puntuar este juego» y elige el tipo «En línea».',
   'empty.ninT': 'Ningún juego de Nintendo', 'empty.nin': 'Pulsa «+ Añadir un juego» para empezar tu colección.',
-  'empty.noneT': 'Ningún juego', 'empty.none': 'Añade las claves de esta plataforma en Ajustes.',
+  'empty.noneT': 'Ningún juego', 'empty.none': 'Añade las claves de esta plataforma en Ajustes.', 'empty.synced': 'La última sincronización funcionó, pero no encontró ningún juego en esta plataforma.',
   'ttb.title': 'Tiempo para terminarlo', 'ttb.unknown': 'Aún desconocido', 'ttb.avg': 'media de los jugadores',
   'ttb.noData': 'IGDB no tiene duración media para este juego. Si la portada también es incorrecta, corrígela con «¿Portada incorrecta?»: la duración se actualizará en la próxima sincronización.',
   'ttb.needKeys': 'La duración media viene de IGDB: aparece tras la próxima sincronización, una vez configuradas las claves de IGDB.',

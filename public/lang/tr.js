@@ -42,7 +42,7 @@ export default {
   'empty.doneT': 'Henüz %100 bitirilen oyun yok', 'empty.done': 'Tüm başarımları açıldığında burada görünecekler.',
   'empty.onlineT': 'Çevrim içi oyun bulunamadı', 'empty.online': 'Bir oyunu buraya eklemek için oyunu aç, “Bu oyunu puanla”, ardından türü “Çevrim içi” yap.',
   'empty.ninT': 'Nintendo oyunu yok', 'empty.nin': 'Koleksiyonuna başlamak için “+ Oyun ekle”ye tıkla.',
-  'empty.noneT': 'Oyun yok', 'empty.none': 'Bu platformun anahtarlarını Ayarlar’dan ekle.',
+  'empty.noneT': 'Oyun yok', 'empty.none': 'Bu platformun anahtarlarını Ayarlar’dan ekle.', 'empty.synced': 'Son senkronizasyon başarılı oldu ancak bu platformda hiç oyun bulamadı.',
   'ttb.title': 'Bitirme süresi', 'ttb.unknown': 'Henüz bilinmiyor', 'ttb.avg': 'oyuncu ortalaması',
   'ttb.noData': 'IGDB’de bu oyun için ortalama süre yok. Kapak da yanlışsa “Yanlış kapak mı?” ile düzelt: süre bir sonraki eşitlemede gelir.',
   'ttb.needKeys': 'Ortalama süre IGDB’den gelir: IGDB anahtarları girildikten sonra bir sonraki eşitlemede görünür.',

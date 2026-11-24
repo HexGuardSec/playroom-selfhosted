@@ -42,7 +42,7 @@ export default {
   'empty.doneT': '아직 100% 완료한 게임이 없습니다', 'empty.done': '모든 도전 과제를 달성하면 여기에 표시됩니다.',
   'empty.onlineT': '온라인 게임이 감지되지 않았습니다', 'empty.online': '여기에 넣으려면 게임을 열고 “이 게임 평가”에서 유형을 “온라인”으로 선택하세요.',
   'empty.ninT': 'Nintendo 게임이 없습니다', 'empty.nin': '“+ 게임 추가”를 눌러 컬렉션을 시작하세요.',
-  'empty.noneT': '게임 없음', 'empty.none': '설정에서 이 플랫폼의 키를 추가하세요.',
+  'empty.noneT': '게임 없음', 'empty.none': '설정에서 이 플랫폼의 키를 추가하세요.', 'empty.synced': '마지막 동기화는 성공했지만 이 플랫폼에서 게임을 찾지 못했습니다.',
   'ttb.title': '완료 시간', 'ttb.unknown': '아직 알 수 없음', 'ttb.avg': '플레이어 평균',
   'ttb.noData': 'IGDB에 이 게임의 평균 시간이 없습니다. 표지도 틀렸다면 “표지가 틀렸나요?”로 고치세요. 다음 동기화 때 시간도 반영됩니다.',
   'ttb.needKeys': '평균 시간은 IGDB에서 가져옵니다. IGDB 키를 설정하면 다음 동기화 후에 표시됩니다.',

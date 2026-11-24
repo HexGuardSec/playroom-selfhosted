@@ -47,7 +47,8 @@ export function mapRom(r, platforms) {
     cover,
     coverFallback: null,
     hero: null,
-    hours: 0,
+    // RomM tracks no playtime: null shows "no data" rather than "never launched"
+    hours: null,
     lastPlayed,
     achievements: null,
     completed,

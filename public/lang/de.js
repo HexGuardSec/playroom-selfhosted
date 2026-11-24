@@ -42,7 +42,7 @@ export default {
   'empty.doneT': 'Noch kein Spiel zu 100 % abgeschlossen', 'empty.done': 'Sie erscheinen hier, sobald alle Erfolge freigeschaltet sind.',
   'empty.onlineT': 'Kein Onlinespiel erkannt', 'empty.online': 'Um ein Spiel hier einzuordnen, öffne es, „Spiel bewerten“ und wähle den Typ „Online“.',
   'empty.ninT': 'Keine Nintendo-Spiele', 'empty.nin': 'Klicke auf „+ Spiel hinzufügen“, um deine Sammlung zu beginnen.',
-  'empty.noneT': 'Keine Spiele', 'empty.none': 'Trag die Schlüssel dieser Plattform in den Einstellungen ein.',
+  'empty.noneT': 'Keine Spiele', 'empty.none': 'Trag die Schlüssel dieser Plattform in den Einstellungen ein.', 'empty.synced': 'Die letzte Synchronisierung hat funktioniert, aber auf dieser Plattform keine Spiele gefunden.',
   'ttb.title': 'Spieldauer', 'ttb.unknown': 'Noch unbekannt', 'ttb.avg': 'Durchschnitt der Spieler',
   'ttb.noData': 'IGDB hat keine Durchschnittsdauer für dieses Spiel. Ist auch das Cover falsch, korrigiere es über „Falsches Cover?“: Die Dauer folgt bei der nächsten Synchronisierung.',
   'ttb.needKeys': 'Die Durchschnittsdauer stammt von IGDB: Sie erscheint nach der nächsten Synchronisierung, sobald die IGDB-Schlüssel eingetragen sind.',

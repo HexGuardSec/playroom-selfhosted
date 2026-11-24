@@ -40,7 +40,7 @@ export function exportRecords(games, notes = readNotes()) {
       title: g.title,
       platform: g.platform,
       system: g.system || '',
-      hours: g.hours ?? 0,
+      hours: g.hours ?? null,
       lastPlayed: g.lastPlayed || '',
       achievementsUnlocked: g.achievements?.unlocked ?? null,
       achievementsTotal: g.achievements?.total ?? null,

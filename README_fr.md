@@ -85,7 +85,7 @@ Sans Docker, Node.js 22 ou plus suffit. Sur Debian ou Ubuntu : `sudo ./deploy/in
 | **Xbox** | [xbl.io](https://xbl.io) | Clé OpenXBL gratuite liée à ton compte Microsoft. |
 | **IGDB** | [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) | Facultatif mais recommandé : jaquettes, durée pour finir, détection des jeux en ligne. Redirection OAuth : `http://localhost`. |
 | **Nintendo** | Pas d'API | Ajoute tes jeux avec **+ Ajouter un jeu** sur la page Nintendo. |
-| **RomM** | Ton serveur RomM ([créer un jeton](https://docs.romm.app/4.9.2/developers/client-api-tokens/)) | Crée un jeton avec `roms.read` et `platforms.read`, puis saisis l'adresse du serveur et le jeton dans **Paramètres**. Les jaquettes viennent de RomM ; le temps de jeu n'est pas disponible. |
+| **RomM** | Ton serveur RomM ([créer un jeton](https://docs.romm.app/4.9.2/developers/client-api-tokens/)) | Crée un jeton avec seulement `roms.read` et `platforms.read` (RomM coche toutes les permissions par défaut : décoche les autres), puis saisis l'adresse du serveur et le jeton dans **Paramètres**. Les jaquettes viennent de RomM ; le temps de jeu n'est pas disponible. |
 | **Playnite** | Playnite sur ton PC | Installe l'extension [Library Exporter Advanced](https://github.com/darklinkpower/PlayniteExtensionsCollection), exporte ta bibliothèque en CSV, puis importe le fichier dans **Paramètres**. Réimporte-le quand tu veux mettre à jour. |
 
 > PlayStation n'a pas d'API publique. Playroom utilise celle de l'appli mobile officielle, comme le projet open source psn-api. Elle peut changer sans préavis.

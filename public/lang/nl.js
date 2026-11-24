@@ -42,7 +42,7 @@ export default {
   'empty.doneT': 'Nog geen game 100% voltooid', 'empty.done': 'Ze verschijnen hier zodra alle prestaties zijn ontgrendeld.',
   'empty.onlineT': 'Geen onlinegame gevonden', 'empty.online': 'Om een game hier te zetten: open hem, „Deze game beoordelen”, en kies het type „Online”.',
   'empty.ninT': 'Geen Nintendo-games', 'empty.nin': 'Klik op „+ Game toevoegen” om je collectie te beginnen.',
-  'empty.noneT': 'Geen games', 'empty.none': 'Voeg de sleutels van dit platform toe in Instellingen.',
+  'empty.noneT': 'Geen games', 'empty.none': 'Voeg de sleutels van dit platform toe in Instellingen.', 'empty.synced': 'De laatste synchronisatie is gelukt, maar vond geen games op dit platform.',
   'ttb.title': 'Tijd om uit te spelen', 'ttb.unknown': 'Nog onbekend', 'ttb.avg': 'gemiddelde van spelers',
   'ttb.noData': 'IGDB heeft geen gemiddelde speelduur voor deze game. Is de cover ook fout, corrigeer hem dan via „Verkeerde cover?”: de duur volgt bij de volgende synchronisatie.',
   'ttb.needKeys': 'De gemiddelde speelduur komt van IGDB: die verschijnt na de volgende synchronisatie zodra de IGDB-sleutels zijn ingesteld.',

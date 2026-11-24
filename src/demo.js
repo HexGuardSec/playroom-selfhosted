@@ -104,7 +104,7 @@ export function buildDemoLibrary(config) {
   ];
   romm.forEach(([title, system, completed, days], i) => {
     games.push({
-      id: `romm-demo-${i}`, platform: 'romm', system, title, cover: null, coverFallback: null, hero: null, hours: 0,
+      id: `romm-demo-${i}`, platform: 'romm', system, title, cover: null, coverFallback: null, hero: null, hours: null,
       lastPlayed: days === null ? null : daysAgo(days), achievements: null, completed, completedAt: null, url: null,
     });
   });

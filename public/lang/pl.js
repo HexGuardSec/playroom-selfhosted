@@ -42,7 +42,7 @@ export default {
   'empty.doneT': 'Żadna gra nie jest jeszcze ukończona w 100%', 'empty.done': 'Pojawią się tutaj, gdy odblokujesz wszystkie ich osiągnięcia.',
   'empty.onlineT': 'Nie wykryto gier online', 'empty.online': 'Aby dodać tu grę, otwórz jej kartę, „Oceń tę grę” i wybierz typ „Online”.',
   'empty.ninT': 'Brak gier Nintendo', 'empty.nin': 'Kliknij „+ Dodaj grę”, aby zacząć swoją kolekcję.',
-  'empty.noneT': 'Brak gier', 'empty.none': 'Dodaj klucze tej platformy w Ustawieniach.',
+  'empty.noneT': 'Brak gier', 'empty.none': 'Dodaj klucze tej platformy w Ustawieniach.', 'empty.synced': 'Ostatnia synchronizacja się powiodła, ale nie znalazła żadnych gier na tej platformie.',
   'ttb.title': 'Czas ukończenia', 'ttb.unknown': 'Jeszcze nieznany', 'ttb.avg': 'średnia graczy',
   'ttb.noData': 'IGDB nie zna średniego czasu dla tej gry. Jeśli okładka też jest zła, popraw ją przez „Zła okładka?”: czas pojawi się przy następnej synchronizacji.',
   'ttb.needKeys': 'Średni czas pochodzi z IGDB: pojawi się po następnej synchronizacji, gdy klucze IGDB zostaną ustawione.',

@@ -42,7 +42,7 @@ export default {
   'empty.doneT': '还没有 100% 完成的游戏', 'empty.done': '解锁全部成就后就会显示在这里。',
   'empty.onlineT': '未检测到在线游戏', 'empty.online': '要把游戏放到这里，请打开它，点击“为这款游戏评分”，再把类型设为“在线”。',
   'empty.ninT': '没有任天堂游戏', 'empty.nin': '点击“+ 添加游戏”开始你的收藏。',
-  'empty.noneT': '没有游戏', 'empty.none': '请在“设置”中添加此平台的密钥。',
+  'empty.noneT': '没有游戏', 'empty.none': '请在“设置”中添加此平台的密钥。', 'empty.synced': '上次同步成功，但在此平台上没有找到游戏。',
   'ttb.title': '通关时长', 'ttb.unknown': '暂无数据', 'ttb.avg': '玩家平均',
   'ttb.noData': 'IGDB 没有这款游戏的平均时长。如果封面也不对，请通过“封面不对？”更正，下次同步时时长也会跟着更新。',
   'ttb.needKeys': '平均时长来自 IGDB：填写 IGDB 密钥后，下次同步就会显示。',

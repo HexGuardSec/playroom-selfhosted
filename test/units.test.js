@@ -223,3 +223,8 @@ test('notifications: only real changes, mentions off, readable headers', () => {
   const many = Array.from({ length: 20 }, (_, i) => ({ type: 'achievements', game: `G${i}`, platform: 'steam', count: 1, unlocked: 1, total: 2 }));
   assert.match(notify.buildMessage(many).text, /…and 8 more$/);
 });
+
+test('RomM games carry no playtime (null, not 0)', () => {
+  const g = romm.mapRom({ id: 1, name: 'A', platform_id: 1 }, new Map([[1, 'SNES']]));
+  assert.equal(g.hours, null);
+});

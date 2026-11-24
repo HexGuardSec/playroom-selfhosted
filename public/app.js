@@ -277,7 +277,12 @@ function renderHome() {
       ${done.length ? `<section class="shelf"><div class="shelf-head"><h2>${t('home.doneShelf')}</h2><a href="#/100">${t('btn.seeAll')}</a></div>
         <div class="row">${done.slice(0, 14).map((g) => tile(g)).join('')}</div></section>` : ''}
       ${activePlatforms().map((p) => {
-        const list = gamesOf(p).filter(played).sort((a, b) => (b.hours || 0) - (a.hours || 0)).slice(0, 14);
+        // Platforms without playtime (RomM) have no "played" game: their shelf shows the latest sessions, then A to Z
+        const pool = gamesOf(p);
+        const playedList = pool.filter(played);
+        const list = (playedList.length
+          ? playedList.sort((a, b) => (b.hours || 0) - (a.hours || 0))
+          : [...pool].sort((a, b) => byRecent(a, b) || a.title.localeCompare(b.title))).slice(0, 14);
         return list.length ? `<section class="shelf"><div class="shelf-head"><h2>${PLATFORMS[p].label}</h2><a href="#/${p}">${t('home.allGames', { n: n(gamesOf(p).length) })}</a></div>
           <div class="row">${list.map((g) => tile(g)).join('')}</div></section>` : '';
       }).join('')}
@@ -694,8 +699,8 @@ function renderList(key) {
 }
 
 function emptyText(key, filtered) {
-  const k = filtered ? 'match' : key === '100' ? 'done' : key === 'en-ligne' ? 'online' : key === 'nintendo' ? 'nin' : 'none';
-  return `<strong>${t(`empty.${k}T`)}</strong>${t(`empty.${k}`)}`;
+  const k = filtered ? 'match' : key === '100' ? 'done' : key === 'en-ligne' ? 'online' : key === 'nintendo' ? 'nin' : state.lib?.platforms?.[key]?.enabled ? 'synced' : 'none';
+  return `<strong>${t(`empty.${k === 'synced' ? 'none' : k}T`)}</strong>${t(`empty.${k}`)}`;
 }
 
 // ---------- Game page ----------
