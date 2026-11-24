@@ -1,0 +1,117 @@
+// Tests against the real server: export, backup and restore
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
+
+const PORT = 19000 + Math.floor(Math.random() * 1000);
+const BASE = `http://127.0.0.1:${PORT}`;
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'playroom-data-'));
+const STEAM_KEY = 'ABCDEF0123456789ABCDEF0123456789';
+const PASSWORD = 'correct-horse-battery';
+let proc;
+let logs = '';
+let session = '';
+
+const req = (method, url, body, headers = {}) =>
+  fetch(BASE + url, {
+    method,
+    headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(session ? { Cookie: session } : {}), ...headers },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+before(async () => {
+  proc = spawn(process.execPath, ['server.js'], {
+    cwd: path.resolve(import.meta.dirname, '..'),
+    env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', DATA_DIR: dir, PRESENCE_INTERVAL_SECONDS: '0', SYNC_INTERVAL_HOURS: '0', STEAM_API_KEY: '' },
+  });
+  proc.stdout.on('data', (d) => (logs += d));
+  proc.stderr.on('data', (d) => (logs += d));
+  for (let i = 0; i < 50 && !logs.includes('Listening on'); i++) await new Promise((r) => setTimeout(r, 100));
+  const code = logs.match(/[A-Z2-9]{4}-[A-Z2-9]{4}/)?.[0];
+  // A Steam key without a Steam ID: saved, but no network call is made
+  const res = await req('POST', '/api/setup', { code, username: 'paul', password: PASSWORD, settings: { visibility: 'private', steamApiKey: STEAM_KEY } });
+  assert.equal(res.status, 200, await res.clone().text());
+  session = res.headers.get('set-cookie').split(';')[0];
+  // Wait for the first sync (Nintendo example file only)
+  for (let i = 0; i < 50 && (await req('GET', '/api/library')).status !== 200; i++) await new Promise((r) => setTimeout(r, 100));
+  // A title built to run as a formula in a spreadsheet
+  assert.equal((await req('POST', '/api/nintendo', { title: '=HYPERLINK("http://x")', system: 'Switch', hours: 3 })).status, 200);
+});
+after(() => proc?.kill());
+
+test('export and backup are owner only', async () => {
+  for (const url of ['/api/export', '/api/export?format=csv', '/api/backup']) {
+    assert.equal((await fetch(BASE + url)).status, 401, url);
+  }
+  assert.equal((await fetch(BASE + '/api/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 401);
+});
+
+test('JSON export: games and notes, no secret', async () => {
+  const res = await req('GET', '/api/export');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-disposition'), /attachment; filename="playroom-\d{4}-\d{2}-\d{2}\.json"/);
+  const text = await res.text();
+  const data = JSON.parse(text);
+  assert.equal(data.format, 'playroom-export');
+  assert.ok(data.games.some((g) => g.title.startsWith('=HYPERLINK')));
+  assert.ok(!text.includes(STEAM_KEY), 'no API key in the export');
+  assert.ok(!/passwordHash|scrypt\$/.test(text), 'no account data in the export');
+});
+
+test('CSV export neutralises formulas', async () => {
+  const res = await req('GET', '/api/export?format=csv');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/csv/);
+  const bytes = Buffer.from(await res.arrayBuffer());
+  // fetch() hides the byte order mark: it is checked on the raw bytes
+  assert.deepEqual([...bytes.subarray(0, 3)], [0xef, 0xbb, 0xbf]);
+  const text = bytes.toString('utf8');
+  assert.ok(text.includes('title,platform,'));
+  assert.match(text, /\r\n"'=HYPERLINK\(""http:\/\/x""\)",nintendo,/);
+});
+
+let archive;
+test('backup: gzipped JSON with the account, without the sessions', async () => {
+  const res = await req('GET', '/api/backup');
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/gzip');
+  archive = JSON.parse(zlib.gunzipSync(Buffer.from(await res.arrayBuffer())).toString('utf8'));
+  assert.equal(archive.format, 'playroom-backup');
+  assert.ok(archive.files['account.json'].passwordHash.startsWith('scrypt$'));
+  assert.equal(archive.files['settings.json'].steamApiKey, STEAM_KEY);
+  assert.ok(!('sessions.json' in archive.files));
+});
+
+test('restore: wrong password and broken archives change nothing', async () => {
+  assert.equal((await req('POST', '/api/restore', { password: 'wrong-password!', backup: archive })).status, 403);
+  const bad = async (backup, code) => {
+    const res = await req('POST', '/api/restore', { password: PASSWORD, backup });
+    assert.equal(res.status, 400);
+    assert.equal((await res.json()).error, code);
+  };
+  await bad({ hello: 'world' }, 'backup.format');
+  await bad({ ...archive, version: 99 }, 'backup.version');
+  await bad({ ...archive, files: { ...archive.files, '../server.js': {} } }, 'backup.content');
+  await bad({ ...archive, files: { ...archive.files, 'notes.json': { __proto__: null, 'bad id': {} } } }, 'backup.content');
+  await bad({ ...archive, files: { ...archive.files, 'account.json': { username: 'x' } } }, 'backup.account');
+  assert.equal((await req('GET', '/api/settings')).status, 200, 'still signed in');
+});
+
+test('restore replaces the data and signs everybody out', async () => {
+  const changed = structuredClone(archive);
+  changed.files['settings.json'].museumName = 'Restored museum';
+  const res = await req('POST', '/api/restore', { password: PASSWORD, backup: changed });
+  assert.equal(res.status, 200, await res.clone().text());
+  assert.match(res.headers.get('set-cookie'), /Max-Age=0/);
+  assert.equal((await req('GET', '/api/settings')).status, 401, 'the old session is closed');
+  const login = await req('POST', '/api/login', { username: 'paul', password: PASSWORD });
+  assert.equal(login.status, 200);
+  session = login.headers.get('set-cookie').split(';')[0];
+  const settings = await (await req('GET', '/api/settings')).json();
+  assert.equal(settings.museumName, 'Restored museum');
+  assert.equal(settings.steamApiKey.set, true);
+});

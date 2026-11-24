@@ -14,6 +14,10 @@ import { readHistory, activityPayload } from './src/history.js';
 import { readNotes, saveNote, splitHidden, validGameId } from './src/notes.js';
 import { getPresence, pollPresence, setPresence } from './src/presence.js';
 import { demoNotes, demoPresence } from './src/demo.js';
+import { buildJsonExport, buildCsvExport, buildBackup, restoreBackup } from './src/portability.js';
+
+const APP_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+const today = () => new Date().toISOString().slice(0, 10);
 
 const PUBLIC = path.join(ROOT, 'public');
 const TYPES = {
@@ -311,6 +315,51 @@ async function handle(req, res) {
       }
       setSessionCookie(req, res, auth.createSession());
       return json(res, 200, { ok: true });
+    }
+
+    // ----- Export, backup and restore (owner only) -----
+    if (m === 'GET' && pathname === '/api/export') {
+      if (!requireOwner(req, res)) return;
+      const format = url.searchParams.get('format') === 'csv' ? 'csv' : 'json';
+      const lib = readLibrary();
+      const body = format === 'csv' ? buildCsvExport(lib) : JSON.stringify(buildJsonExport(lib, readHistory(), APP_VERSION), null, 2);
+      return send(res, 200, body, {
+        'Content-Type': format === 'csv' ? 'text/csv; charset=utf-8' : TYPES['.json'],
+        'Content-Disposition': `attachment; filename="playroom-${today()}.${format}"`,
+        'Cache-Control': 'no-store',
+      });
+    }
+    if (m === 'GET' && pathname === '/api/backup') {
+      if (!requireOwner(req, res)) return;
+      log('http', 'Backup downloaded');
+      return send(res, 200, buildBackup(APP_VERSION), {
+        'Content-Type': 'application/gzip',
+        'Content-Disposition': `attachment; filename="playroom-backup-${today()}.json.gz"`,
+        'Cache-Control': 'no-store',
+      });
+    }
+    if (m === 'POST' && pathname === '/api/restore') {
+      if (!requireOwner(req, res)) return;
+      const ip = clientIp(req);
+      if (isBlocked(ip)) return fail(res, 429, 'rate', 'Too many failed attempts. Try again in 15 minutes.');
+      // The archive travels as JSON (the browser unpacks the .gz): up to 60 MB
+      const body = await readBody(req, 60_000_000);
+      // Restoring replaces the account: the current password is asked again
+      if (!(await auth.checkLogin(auth.readAccount()?.username, body.password))) {
+        recordFailure(ip);
+        return fail(res, 403, 'login', 'Current password is wrong');
+      }
+      try {
+        const summary = restoreBackup(body.backup);
+        loadSettings();
+        log('http', `Backup restored (${summary.files.length} files, account "${summary.username}")`);
+        setSessionCookie(req, res, null);
+        runSync().catch((e) => log('sync', e.message));
+        return json(res, 200, { ok: true, username: summary.username });
+      } catch (e) {
+        if (!e.code) throw e;
+        return fail(res, 400, `backup.${e.code}`, e.message);
+      }
     }
 
     // ----- Data (public or private, depending on the setting) -----

@@ -36,8 +36,13 @@ function writeFile(data) {
   fs.renameSync(tmp, file());
 }
 
+// Values from .env, kept to start again from them when a backup is restored
+let envDefaults = null;
+
 /** At startup: values saved from the site take precedence over .env */
 export function loadSettings() {
+  envDefaults ??= Object.fromEntries(Object.entries(FIELDS).map(([key, f]) => [key, f.get()]));
+  for (const [key, f] of Object.entries(FIELDS)) f.set(envDefaults[key]);
   const data = readFile();
   for (const [key, f] of Object.entries(FIELDS)) if (typeof data[key] === 'string') f.set(data[key]);
   if (!data.widgetKey) {

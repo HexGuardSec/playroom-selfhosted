@@ -1079,7 +1079,8 @@ document.addEventListener('click', (e) => {
 });
 
 /** Translated API error: the server returns a stable code (auth, rate, exists…) */
-const ERR_KEYS = { auth: 'err.auth', login: 'err.login', setupCode: 'err.setupCode', username: 'err.username', password: 'err.password', origin: 'err.origin', private: 'err.auth', rate: 'err.rate', demo: 'err.demo', exists: 'err.exists', igdb: 'err.igdb', igdbOff: 'err.igdbOff', server: 'err.server', invalid: 'err.invalid' };
+const ERR_KEYS = { auth: 'err.auth', login: 'err.login', setupCode: 'err.setupCode', username: 'err.username', password: 'err.password', origin: 'err.origin', private: 'err.auth', rate: 'err.rate', demo: 'err.demo', exists: 'err.exists', igdb: 'err.igdb', igdbOff: 'err.igdbOff', server: 'err.server', invalid: 'err.invalid',
+  'backup.format': 'err.backup.format', 'backup.version': 'err.backup.version', 'backup.account': 'err.backup.account', 'backup.content': 'err.backup.content' };
 function apiError(status, data) {
   const key = ERR_KEYS[data?.error];
   return new Error(key ? t(key) : t('err.http', { n: status }));
@@ -1406,6 +1407,24 @@ async function renderSettings() {
           <button class="btn ghost" type="button" id="widgetCopy">${t('set.copy')}</button>
           <button class="btn ghost" type="button" id="widgetNew">${t('set.widgetNew')}</button></div>
       </section>
+      <section class="panel set-block" id="dataBlock">
+        <h2>${t('data.title')}</h2>
+        <h3>${t('data.export')}</h3>
+        <p class="muted">${t('data.exportHint')}</p>
+        <div class="reel-actions start"><a class="btn ghost" href="api/export?format=json" download>${t('data.json')}</a>
+          <a class="btn ghost" href="api/export?format=csv" download>${t('data.csv')}</a></div>
+        <h3>${t('data.backup')}</h3>
+        <p class="muted">${t('data.backupHint')}</p>
+        <div class="reel-actions start"><a class="btn ghost" href="api/backup" download>${t('data.backupBtn')}</a></div>
+        <h3>${t('data.restore')}</h3>
+        <p class="muted">${t('data.restoreHint')}</p>
+        <form id="restoreForm">
+          <label class="field"><span>${t('data.file')}</span><input class="select" type="file" name="file" required accept=".gz,.json,application/gzip,application/json"></label>
+          <label class="field"><span>${t('set.current')}</span><input class="select" name="password" type="password" required autocomplete="current-password" maxlength="200"></label>
+          <p class="form-error" hidden></p><p class="form-ok" hidden></p>
+          <div class="reel-actions start"><button class="btn ghost danger" type="submit">${t('data.restoreBtn')}</button></div>
+        </form>
+      </section>
       <form class="panel set-block" id="passForm">
         <h2>${t('set.password')}</h2>
         <input type="text" name="username" autocomplete="username" value="${esc(state.me.user)}" hidden>
@@ -1468,6 +1487,46 @@ async function renderSettings() {
     } catch (ex) {
       err.hidden = false;
       err.textContent = ex.message;
+    }
+  });
+  const rf = $('#restoreForm');
+  rf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = rf.querySelector('.form-error');
+    const ok = rf.querySelector('.form-ok');
+    err.hidden = ok.hidden = true;
+    const showErr = (msg) => {
+      err.hidden = false;
+      err.textContent = msg;
+    };
+    const file = rf.elements.file.files[0];
+    if (!file) return;
+    const MAX = 60_000_000;
+    let backup;
+    try {
+      // A .gz backup is unpacked in the browser: the server only ever receives plain JSON
+      const gz = /\.gz$/i.test(file.name) || /gzip/.test(file.type);
+      const text = await new Response(gz ? file.stream().pipeThrough(new DecompressionStream('gzip')) : file).text();
+      if (text.length > MAX) return showErr(t('data.tooBig'));
+      backup = JSON.parse(text);
+    } catch {
+      return showErr(t('err.backup.format'));
+    }
+    if (!window.confirm(t('data.confirm'))) return;
+    const btn = rf.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      const res = await api('POST', 'api/restore', { password: rf.elements.password.value, backup });
+      ok.hidden = false;
+      ok.textContent = t('data.restored', { user: res.username });
+      setTimeout(() => {
+        location.hash = '#/';
+        load();
+      }, 2500);
+    } catch (ex) {
+      rf.elements.password.value = '';
+      showErr(ex.message);
+      btn.disabled = false;
     }
   });
   $('#signOut').addEventListener('click', async () => {
