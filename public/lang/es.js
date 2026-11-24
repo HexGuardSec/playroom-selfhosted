@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': 'Tu pila está vacía, ¡bravo!', 'pile.tryFilter': 'Prueba otro filtro.', 'pile.allLaunched': 'Todos tus juegos se han iniciado al menos una vez.',
   'pile.forgot': 'Empezados y olvidados', 'pile.forgotSub': 'Menos de 2 h, sin jugar desde hace 3 meses',
   'pile.tip': '¿Un juego que nunca vas a iniciar? Abre su ficha, pulsa «Puntuar este juego» y elige el estado «Fuera de la pila».', 'pile.tipTtb': 'Las duraciones vienen de IGDB y no se conocen para todos los juegos.',
-  'nav.emu': 'Emuladores', 'store.other': 'Otras', 'store.filter': 'Tienda', 'f.all': 'Todos', 'f.short': 'Menos de 10 h', 'f.mid': '10 a 30 h', 'f.long': 'Más de 30 h', 'f.solo': 'Solitario', 'f.online': 'En línea', 'f.played': 'Iniciados', 'f.unplayed': 'Nunca iniciados',
+  'nav.consoles': 'Consolas', 'nav.emu': 'Emuladores', 'store.other': 'Otras', 'store.filter': 'Tienda', 'f.all': 'Todos', 'f.short': 'Menos de 10 h', 'f.mid': '10 a 30 h', 'f.long': 'Más de 30 h', 'f.solo': 'Solitario', 'f.online': 'En línea', 'f.played': 'Iniciados', 'f.unplayed': 'Nunca iniciados',
   'r.tonight': 'Esta noche toca', 'r.about': 'unas {d} para terminarlo', 'r.again': 'Otra vez',
   'notes.title': 'Mis notas', 'notes.intro': 'Tu clasificación personal. Para puntuar un juego, abre su ficha y pulsa «Puntuar este juego».', 'notes.tierlist': 'Tier list', 'notes.noGame': 'Ningún juego',
   'notes.reviews': 'Mis reseñas', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Aún no hay juegos puntuados', 'notes.empty': 'Abre la ficha de un juego y pulsa «Puntuar este juego».',

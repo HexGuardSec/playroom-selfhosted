@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': 'Twoja kupka jest pusta, brawo', 'pile.tryFilter': 'Spróbuj innego filtra.', 'pile.allLaunched': 'Każda twoja gra została uruchomiona co najmniej raz.',
   'pile.forgot': 'Zaczęte i zapomniane', 'pile.forgotSub': 'Poniżej 2 godz., nieuruchamiane od 3 miesięcy',
   'pile.tip': 'Gra, której nigdy nie uruchomisz? Otwórz jej kartę, kliknij „Oceń tę grę” i wybierz status „Poza kupką”.', 'pile.tipTtb': 'Czasy pochodzą z IGDB i nie są znane dla każdej gry.',
-  'nav.emu': 'Emulatory', 'store.other': 'Inne', 'store.filter': 'Sklep', 'f.all': 'Wszystkie', 'f.short': 'Poniżej 10 godz.', 'f.mid': '10–30 godz.', 'f.long': 'Powyżej 30 godz.', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Uruchomione', 'f.unplayed': 'Nigdy nieuruchomione',
+  'nav.consoles': 'Konsole', 'nav.emu': 'Emulatory', 'store.other': 'Inne', 'store.filter': 'Sklep', 'f.all': 'Wszystkie', 'f.short': 'Poniżej 10 godz.', 'f.mid': '10–30 godz.', 'f.long': 'Powyżej 30 godz.', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Uruchomione', 'f.unplayed': 'Nigdy nieuruchomione',
   'r.tonight': 'Dziś wieczorem gramy w', 'r.about': 'około {d} do ukończenia', 'r.again': 'Losuj ponownie',
   'notes.title': 'Moje oceny', 'notes.intro': 'Twój osobisty ranking. Aby ocenić grę, otwórz jej kartę i kliknij „Oceń tę grę”.', 'notes.tierlist': 'Tier lista', 'notes.noGame': 'Brak gier',
   'notes.reviews': 'Moje recenzje', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Nie oceniono jeszcze żadnej gry', 'notes.empty': 'Otwórz kartę gry i kliknij „Oceń tę grę”.',

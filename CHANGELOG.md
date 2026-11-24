@@ -5,6 +5,7 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 ## [2.1.0] - 2026-12-15
 
 ### Added
+- **Categories in the top bar**: Consoles (PlayStation, Xbox, Nintendo), PC (Steam and the Playnite stores) and Emulator (RomM) each open a menu of their platforms; links such as `#/pc/gog` open a category already filtered.
 - **RomM**: shows the games of your RomM server in a new **Emulators** tab, with their covers and platforms, through a read-only Client API Token ([#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6)).
 - **Playnite import**: brings in GOG, Epic, EA, Ubisoft and emulator games from a CSV or JSON export (Library Exporter Advanced), with playtime. They land in a new **PC** tab with the Steam games, filtered by store (Steam, GOG, Epic Games, EA app, Ubisoft Connect, itch.io, other); a game's page shows its store. Games already synced from Steam, PlayStation or Xbox can be left out.
 - **Notifications** after each sync to Discord, ntfy, Gotify or any JSON webhook: new achievements and trophies, platinum trophies, 100% completions and sync failures. A test button checks the address.

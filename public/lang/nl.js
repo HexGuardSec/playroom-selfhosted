@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': 'Je stapel is leeg, knap gedaan', 'pile.tryFilter': 'Probeer een ander filter.', 'pile.allLaunched': 'Al je games zijn minstens één keer gestart.',
   'pile.forgot': 'Begonnen en vergeten', 'pile.forgotSub': 'Minder dan 2 u, al 3 maanden niet gestart',
   'pile.tip': 'Een game die je nooit gaat starten? Open hem, klik op „Deze game beoordelen” en kies de status „Van de stapel”.', 'pile.tipTtb': 'De speelduren komen van IGDB en zijn niet voor elke game bekend.',
-  'nav.emu': 'Emulators', 'store.other': 'Overige', 'store.filter': 'Winkel', 'f.all': 'Alle', 'f.short': 'Minder dan 10 u', 'f.mid': '10 tot 30 u', 'f.long': 'Meer dan 30 u', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Gestart', 'f.unplayed': 'Nooit gestart',
+  'nav.consoles': 'Consoles', 'nav.emu': 'Emulators', 'store.other': 'Overige', 'store.filter': 'Winkel', 'f.all': 'Alle', 'f.short': 'Minder dan 10 u', 'f.mid': '10 tot 30 u', 'f.long': 'Meer dan 30 u', 'f.solo': 'Solo', 'f.online': 'Online', 'f.played': 'Gestart', 'f.unplayed': 'Nooit gestart',
   'r.tonight': 'Vanavond wordt het', 'r.about': 'ongeveer {d} om uit te spelen', 'r.again': 'Opnieuw',
   'notes.title': 'Mijn cijfers', 'notes.intro': 'Jouw persoonlijke ranglijst. Open een game en klik op „Deze game beoordelen” om hem een cijfer te geven.', 'notes.tierlist': 'Tierlijst', 'notes.noGame': 'Geen game',
   'notes.reviews': 'Mijn recensies', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Nog geen beoordeelde games', 'notes.empty': 'Open een game en klik op „Deze game beoordelen”.',

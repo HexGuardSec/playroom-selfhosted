@@ -2,6 +2,8 @@
 import { t, LANGS, getLang, setLang, initLang } from './i18n.js';
 
 const PLATFORMS = {
+  // Category of the top bar: PlayStation, Xbox and Nintendo in one tab
+  console: { get label() { return t('nav.consoles'); }, color: 'var(--playstation)' },
   steam: { label: 'Steam', color: 'var(--steam)' },
   playstation: { label: 'PlayStation', color: 'var(--playstation)' },
   xbox: { label: 'Xbox', color: 'var(--xbox)' },
@@ -27,7 +29,14 @@ const STORES = {
 const storeLabel = (s) => STORES[s]?.label || t('store.other');
 const storeOfGame = (g) => (g.platform === 'steam' ? 'steam' : g.store || 'other');
 const NO_ACHIEVEMENTS = new Set(['nintendo', 'romm', 'pc', 'emu']);
+const CONSOLE_SOURCES = ['playstation', 'xbox', 'nintendo'];
 const GROUPS = {
+  console: {
+    members: CONSOLE_SOURCES,
+    sources: Object.fromEntries(CONSOLE_SOURCES.map((p) => [p, { color: `var(--${p})` }])),
+    sourceOf: (g) => g.platform,
+    labelOf: (s) => PLATFORMS[s]?.label || s,
+  },
   pc: { members: ['pc', 'steam'], sources: STORES, sourceOf: (g) => storeOfGame(g), labelOf: (s) => storeLabel(s) },
   emu: { members: Object.keys(EMU_SOURCES), sources: EMU_SOURCES, sourceOf: (g) => g.platform, labelOf: (s) => EMU_SOURCES[s]?.label || s },
 };
@@ -693,7 +702,7 @@ function renderList(key) {
       <div class="toolbar">
         <input class="search" id="q" type="search" placeholder="${esc(t('list.search'))}" value="${esc(state.view.q)}" aria-label="${esc(t('list.search'))}">
         <select class="select" id="sort" aria-label="${esc(t('list.sortBy'))}">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${state.view.sort === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
-        ${key === 'nintendo' && isOwner() ? `<button class="btn add-btn" id="addNintendo">${t('list.add')}</button>` : ''}
+        ${(key === 'nintendo' || (key === 'console' && state.view.store === 'nintendo')) && isOwner() ? `<button class="btn add-btn" id="addNintendo">${t('list.add')}</button>` : ''}
         ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
         <span class="count" id="count"></span>
       </div>
@@ -728,7 +737,7 @@ function renderList(key) {
     app.querySelectorAll('[data-store]').forEach((x) => x.setAttribute('aria-pressed', x === b));
     history.replaceState(null, '', `#/${key}${state.view.store ? `/${state.view.store}` : ''}`);
     chrome();
-    draw();
+    renderList(key);
   }));
   app.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
     state.view.filter = b.dataset.filter;
@@ -750,7 +759,7 @@ function storeChips(games, group) {
 }
 
 function emptyText(key, filtered) {
-  const k = filtered ? 'match' : key === '100' ? 'done' : key === 'en-ligne' ? 'online' : key === 'nintendo' ? 'nin' : (GROUPS[key]?.members || [key]).some((m) => state.lib?.platforms?.[m]?.enabled) ? 'synced' : 'none';
+  const k = filtered ? 'match' : key === '100' ? 'done' : key === 'en-ligne' ? 'online' : key === 'nintendo' || (key === 'console' && state.view.store === 'nintendo') ? 'nin' : (GROUPS[key]?.members || [key]).some((m) => state.lib?.platforms?.[m]?.enabled) ? 'synced' : 'none';
   return `<strong>${t(`empty.${k === 'synced' ? 'none' : k}T`)}</strong>${t(`empty.${k}`)}`;
 }
 
@@ -839,7 +848,7 @@ function drawGame(g) {
     const s = storeOfGame(g);
     tags.push(`<span class="tag p" style="--c:${STORES[s]?.color || 'var(--pc)'}">${esc(storeLabel(s))}</span>`);
   }
-  if (groupOf(g) === 'emu') tags.unshift(`<span class="tag p" style="--c:${PLATFORMS.emu.color}">${esc(PLATFORMS.emu.label)}</span>`);
+  if (['emu', 'console'].includes(groupOf(g))) tags.unshift(`<span class="tag">${esc(PLATFORMS[groupOf(g)].label)}</span>`);
   // "PC (Windows)" says nothing more next to the store; an emulated system (Nintendo 64…) does
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);

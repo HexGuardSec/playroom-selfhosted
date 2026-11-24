@@ -27,7 +27,7 @@ export default {
   'pile.emptyT': 'La tua pila è vuota, bravo', 'pile.tryFilter': 'Prova un altro filtro.', 'pile.allLaunched': 'Tutti i tuoi giochi sono stati avviati almeno una volta.',
   'pile.forgot': 'Iniziati e dimenticati', 'pile.forgotSub': 'Meno di 2 h, non avviati da 3 mesi',
   'pile.tip': 'Un gioco che non avvierai mai? Apri la scheda, clicca su «Vota questo gioco» e scegli lo stato «Fuori dalla pila».', 'pile.tipTtb': 'Le durate vengono da IGDB e non sono note per tutti i giochi.',
-  'nav.emu': 'Emulatori', 'store.other': 'Altri', 'store.filter': 'Negozio', 'f.all': 'Tutti', 'f.short': 'Meno di 10 h', 'f.mid': 'Da 10 a 30 h', 'f.long': 'Oltre 30 h', 'f.solo': 'Singolo', 'f.online': 'Online', 'f.played': 'Avviati', 'f.unplayed': 'Mai avviati',
+  'nav.consoles': 'Console', 'nav.emu': 'Emulatori', 'store.other': 'Altri', 'store.filter': 'Negozio', 'f.all': 'Tutti', 'f.short': 'Meno di 10 h', 'f.mid': 'Da 10 a 30 h', 'f.long': 'Oltre 30 h', 'f.solo': 'Singolo', 'f.online': 'Online', 'f.played': 'Avviati', 'f.unplayed': 'Mai avviati',
   'r.tonight': 'Stasera si gioca a', 'r.about': 'circa {d} per finirlo', 'r.again': 'Rilancia',
   'notes.title': 'I miei voti', 'notes.intro': 'La tua classifica personale. Per votare un gioco, apri la scheda e clicca su «Vota questo gioco».', 'notes.tierlist': 'Tier list', 'notes.noGame': 'Nessun gioco',
   'notes.reviews': 'Le mie recensioni', 'notes.tier': 'Tier {t}', 'notes.emptyT': 'Ancora nessun gioco votato', 'notes.empty': 'Apri la scheda di un gioco e clicca su «Vota questo gioco».',
