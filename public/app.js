@@ -9,8 +9,9 @@ const PLATFORMS = {
   romm: { label: 'RomM', color: 'var(--romm)' },
   pc: { label: 'PC', color: 'var(--pc)' },
 };
-// PC stores (Playnite import): one "PC" tab, filtered by store inside it
+// PC tab: Steam games plus the games imported from Playnite, filtered by store inside the tab
 const STORES = {
+  steam: { label: 'Steam', color: 'var(--steam)' },
   gog: { label: 'GOG', color: 'var(--gog)' },
   epic: { label: 'Epic Games', color: 'var(--epic)' },
   ea: { label: 'EA app', color: 'var(--ea)' },
@@ -20,6 +21,8 @@ const STORES = {
 };
 // Platforms whose games come without achievements (manual list, RomM, PC games imported from Playnite)
 const storeLabel = (s) => STORES[s]?.label || t('store.other');
+const storeOfGame = (g) => (g.platform === 'steam' ? 'steam' : g.store || 'other');
+const isPcGame = (g) => g.platform === 'pc' || g.platform === 'steam';
 const NO_ACHIEVEMENTS = new Set(['nintendo', 'romm', 'pc']);
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
@@ -155,7 +158,7 @@ function tile(g, opts = {}) {
   const sub = [];
   if (opts.ttb && g.timeToBeat) sub.push(`<span>${t('ttb.short', { d: durText(g.timeToBeat) })}</span>`);
   else {
-    if (g.platform === 'pc' && g.store) sub.push(`<span>${esc(storeLabel(g.store))}</span>`);
+    if (g.platform === 'pc' || opts.store) sub.push(`<span>${esc(storeLabel(storeOfGame(g)))}</span>`);
     const h = hoursText(g.hours);
     if (h) sub.push(`<span>${h}</span>`);
     if (g.achievements) sub.push(`<span>${n(g.achievements.unlocked)}${g.achievements.total ? `/${n(g.achievements.total)}` : ''} ${achWord(g)}</span>`);
@@ -177,7 +180,8 @@ const SCORE_ICONS = {
 const score = (value, label, gold = false, icon = null) =>
   `<div class="score ${gold ? 'gold' : ''}">${icon ? `<svg class="score-icon" viewBox="0 0 24 24" aria-hidden="true">${SCORE_ICONS[icon]}</svg>` : ''}<div class="big">${value}</div><div class="big-label">${label}</div></div>`;
 
-const gamesOf = (p) => state.lib.games.filter((g) => g.platform === p);
+// The PC tab also lists Steam games (they keep their own Steam tab)
+const gamesOf = (p) => state.lib.games.filter((g) => (p === 'pc' ? isPcGame(g) : g.platform === p));
 const activePlatforms = () => Object.keys(PLATFORMS).filter((p) => state.lib.platforms?.[p]?.enabled || gamesOf(p).length);
 const byRecent = (a, b) => (b.lastPlayed || '').localeCompare(a.lastPlayed || '');
 const played = (g) => (g.hours || 0) > 0 || g.achievements?.unlocked;
@@ -291,7 +295,7 @@ function renderHome() {
         <div class="row">${done.slice(0, 14).map((g) => tile(g)).join('')}</div></section>` : ''}
       ${activePlatforms().map((p) => {
         // Platforms without playtime (RomM) have no "played" game: their shelf shows the latest sessions, then A to Z
-        const pool = gamesOf(p);
+        const pool = p === 'pc' ? state.lib.games.filter((g) => g.platform === 'pc') : gamesOf(p);
         const playedList = pool.filter(played);
         const list = (playedList.length
           ? playedList.sort((a, b) => (b.hours || 0) - (a.hours || 0))
@@ -666,7 +670,7 @@ function renderList(key) {
         <div class="banner-stats">
           <div><div class="big">${n(base.length)}</div><div class="big-label">${t('home.games')}</div></div>
           <div><div class="big">${n(hours)}<small>${H()}</small></div><div class="big-label">${t('hero.played')}</div></div>
-          ${!NO_ACHIEVEMENTS.has(key) ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
+          ${!NO_ACHIEVEMENTS.has(key) || ach > 0 ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
           ${!isDone ? `<div><div class="big" style="color:var(--xp)">${n(base.filter((g) => g.completed).length)}</div><div class="big-label">${t('list.at100')}</div></div>` : ''}
           ${key === 'en-ligne' ? `<div><div class="big" style="color:#3ddc84">${n((hours / totalHours) * 100)}<small>%</small></div><div class="big-label">${t('list.share')}</div></div>` : ''}
         </div>
@@ -687,7 +691,7 @@ function renderList(key) {
   const draw = () => {
     const q = state.view.q.trim().toLowerCase();
     let list = base.filter((g) => !q || g.title.toLowerCase().includes(q));
-    if (key === 'pc' && state.view.store) list = list.filter((g) => (g.store || 'other') === state.view.store);
+    if (key === 'pc' && state.view.store) list = list.filter((g) => storeOfGame(g) === state.view.store);
     const f = isDone ? 'all' : state.view.filter;
     if (f === 'played') list = list.filter(played);
     if (f === 'completed') list = list.filter((g) => g.completed);
@@ -697,7 +701,7 @@ function renderList(key) {
     list.sort(SORTS[state.view.sort][1]);
     $('#count').textContent = t('list.count', { n: n(list.length) });
     $('#list').innerHTML = list.length
-      ? `<div class="grid">${list.map((g) => tile(g)).join('')}</div>`
+      ? `<div class="grid">${list.map((g) => tile(g, { store: key === 'pc' })).join('')}</div>`
       : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all' || Boolean(state.view.store))}</div>`;
   };
   draw();
@@ -721,7 +725,7 @@ function renderList(key) {
 /** Store filter of the PC tab: only the stores that have games, with their count */
 function storeChips(games) {
   const counts = {};
-  for (const g of games) counts[g.store || 'other'] = (counts[g.store || 'other'] || 0) + 1;
+  for (const g of games) counts[storeOfGame(g)] = (counts[storeOfGame(g)] || 0) + 1;
   const present = Object.keys(STORES).filter((s) => counts[s]);
   if (present.length < 2) return '';
   const cur = state.view.store || '';
@@ -816,7 +820,12 @@ function drawGame(g) {
   const tr = g.trophies;
   const live = nowPlaying();
   const tags = [`<span class="tag p">${P.label}</span>`];
-  if (g.system && g.system !== P.label) tags.push(`<span class="tag">${esc(g.system)}</span>`);
+  if (g.platform === 'pc') {
+    const s = storeOfGame(g);
+    tags.push(`<span class="tag p" style="--c:${STORES[s]?.color || 'var(--pc)'}">${esc(storeLabel(s))}</span>`);
+  }
+  // "PC (Windows)" says nothing more next to the store; an emulated system (Nintendo 64…) does
+  if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);
   if (isOnline(g)) tags.push(`<span class="tag online">${GLOBE}${t('f.online')}</span>`);
   if (g.completed) tags.push(`<span class="tag gold">${esc(g.completedAt ? t('gp.doneOn', { date: date(g.completedAt) }) : t('gp.done'))}</span>`);
