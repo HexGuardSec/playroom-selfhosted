@@ -183,6 +183,8 @@ const score = (value, label, gold = false, icon = null) =>
 // The PC tab also lists Steam games (they keep their own Steam tab)
 const gamesOf = (p) => state.lib.games.filter((g) => (p === 'pc' ? isPcGame(g) : g.platform === p));
 const activePlatforms = () => Object.keys(PLATFORMS).filter((p) => state.lib.platforms?.[p]?.enabled || gamesOf(p).length);
+// Tabs and home shelves: Steam lives inside the PC tab (its own store filter), not next to it
+const shownPlatforms = () => activePlatforms().filter((p) => p !== 'steam' || !activePlatforms().includes('pc'));
 const byRecent = (a, b) => (b.lastPlayed || '').localeCompare(a.lastPlayed || '');
 const played = (g) => (g.hours || 0) > 0 || g.achievements?.unlocked;
 
@@ -293,9 +295,9 @@ function renderHome() {
       ${backlogTeaser()}
       ${done.length ? `<section class="shelf"><div class="shelf-head"><h2>${t('home.doneShelf')}</h2><a href="#/100">${t('btn.seeAll')}</a></div>
         <div class="row">${done.slice(0, 14).map((g) => tile(g)).join('')}</div></section>` : ''}
-      ${activePlatforms().map((p) => {
+      ${shownPlatforms().map((p) => {
         // Platforms without playtime (RomM) have no "played" game: their shelf shows the latest sessions, then A to Z
-        const pool = p === 'pc' ? state.lib.games.filter((g) => g.platform === 'pc') : gamesOf(p);
+        const pool = gamesOf(p);
         const playedList = pool.filter(played);
         const list = (playedList.length
           ? playedList.sort((a, b) => (b.hours || 0) - (a.hours || 0))
@@ -666,7 +668,7 @@ function renderList(key) {
       <div class="banner-inner">
         <div><h1>${page ? t(page.title) : PLATFORMS[key].label}</h1>
           ${page?.who ? `<div class="who">${t(page.who)}</div>` : ''}
-          ${!page && info?.profile?.name && info.profile.name !== PLATFORMS[key].label ? `<div class="who">${esc(info.profile.name)}</div>` : ''}</div>
+          ${!page && key !== 'pc' && info?.profile?.name && info.profile.name !== PLATFORMS[key].label ? `<div class="who">${esc(info.profile.name)}</div>` : ''}</div>
         <div class="banner-stats">
           <div><div class="big">${n(base.length)}</div><div class="big-label">${t('home.games')}</div></div>
           <div><div class="big">${n(hours)}<small>${H()}</small></div><div class="big-label">${t('hero.played')}</div></div>
@@ -1169,7 +1171,7 @@ function chrome() {
   $('#brand').textContent = lib.museumName;
   const route = currentRoute();
   const tabs = [['', t('nav.home'), null, null]]
-    .concat(activePlatforms().map((p) => [p, PLATFORMS[p].label, PLATFORMS[p].color, gamesOf(p).length]))
+    .concat(shownPlatforms().map((p) => [p, PLATFORMS[p].label, PLATFORMS[p].color, gamesOf(p).length]))
     .concat([['100', t('pct100'), 'var(--xp)', lib.stats.completed]])
     .concat(lib.games.some(isOnline) ? [['en-ligne', t('nav.online'), '#3ddc84', lib.games.filter(isOnline).length]] : []);
   const extras = Object.entries(EXTRA_PAGES).map(([k, l]) => [k, t(l)]);
@@ -1193,7 +1195,10 @@ function chrome() {
 
 function renderPage() {
   const r = currentRoute();
-  if (PLATFORMS[r] || LIST_PAGES[r]) renderList(r);
+  if (r === 'steam' && !shownPlatforms().includes('steam')) {
+    state.view.store = 'steam';
+    renderList('pc');
+  } else if (PLATFORMS[r] || LIST_PAGES[r]) renderList(r);
   else if (r === 'activite') renderActivity();
   else if (r === 'pile') renderPile();
   else if (r === 'notes') renderNotes();
