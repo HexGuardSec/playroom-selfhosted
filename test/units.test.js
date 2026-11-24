@@ -14,6 +14,8 @@ const auth = await import('../src/auth.js');
 const { mergeVersions } = await import('../src/connectors/playstation.js');
 const nintendo = await import('../src/connectors/nintendo.js');
 const { config } = await import('../src/config.js');
+const playnite = await import('../src/connectors/playnite.js');
+const romm = await import('../src/connectors/romm.js');
 
 test('URLs lose their query string (API keys) in messages', () => {
   assert.equal(safeUrl('https://api.example.com/v1/x?key=SECRET&id=1'), 'https://api.example.com/v1/x');
@@ -130,4 +132,69 @@ test('Xbox: PC games seen by the Game Bar without Xbox achievements are skipped'
   assert.equal(isXboxGame({ devices: ['PC'], achievement: { totalGamerscore: 1000, currentAchievements: 3 } }), true);
   assert.equal(isXboxGame({ devices: ['XboxSeries'], achievement: {} }), true);
   assert.equal(isXboxGame({ devices: ['Mobile'], achievement: { currentAchievements: 6 } }), true);
+});
+
+test('Playnite: CSV with quotes, separators and playtime formats', () => {
+  const csv = '\ufeffName;Platforms;Source;Playtime;CompletionStatus;LastActivity;Hidden\r\n'
+    + '"The Witcher 3; GOTY";"PC (Windows), Linux";GOG;36000;Completed;2025-03-01T10:00:00Z;False\r\n'
+    + 'Hades;PC (Windows);Epic;12:30:00;Playing;15/02/2025;False\r\n'
+    + 'Secret;PC (Windows);Epic;100;Played;;True\r\n'
+    + 'Portal 2;PC (Windows);Steam;7200;Beaten;;False\r\n'
+    + '"Multi\nline";PC;itch.io;2h 15m;;;False\r\n';
+  const games = playnite.parsePlayniteFile('library.csv', csv);
+  assert.equal(games.length, 4, 'hidden game left out');
+  const [w, h, p, m] = games;
+  assert.equal(w.title, 'The Witcher 3; GOTY');
+  assert.equal(w.system, 'PC (Windows)');
+  assert.equal(w.source, 'GOG');
+  assert.equal(w.hours, 10);
+  assert.equal(w.completed, true);
+  assert.equal(w.lastPlayed, '2025-03-01T10:00:00.000Z');
+  assert.equal(h.hours, 12.5);
+  assert.equal(h.lastPlayed, '2025-02-15T00:00:00.000Z', 'day first');
+  assert.equal(p.completed, false, 'beaten is not 100 %');
+  assert.equal(m.title, 'Multi\nline');
+  assert.equal(m.hours, 2.3);
+  assert.match(w.id, /^playnite-[a-f0-9]{16}$/);
+  assert.equal(playnite.parsePlayniteFile('library.csv', csv)[0].id, w.id, 'stable ids');
+  assert.equal(playnite.duplicateOf(p), 'steam');
+});
+
+test('Playnite: JSON export and bad files', () => {
+  const json = JSON.stringify([{ Id: 'a1b2c3d4-0000-1111-2222-333344445555', Name: 'Celeste', Platforms: [{ Name: 'PC (Windows)' }], Source: { Name: 'itch.io' }, Playtime: 3600 }]);
+  const [g] = playnite.parsePlayniteFile('lib.json', json);
+  assert.equal(g.id, 'playnite-a1b2c3d4-0000-1111-2222-333344445555');
+  assert.equal(g.system, 'PC (Windows)');
+  assert.equal(g.hours, 1);
+  const code = (fn) => {
+    try {
+      fn();
+    } catch (e) {
+      return e.code;
+    }
+  };
+  assert.equal(code(() => playnite.parsePlayniteFile('x.csv', '')), 'empty');
+  assert.equal(code(() => playnite.parsePlayniteFile('x.json', '{oops')), 'format');
+  assert.equal(code(() => playnite.parsePlayniteFile('x.csv', 'Foo,Bar\n1,2\n')), 'columns');
+  assert.equal(code(() => playnite.parsePlayniteFile('x.json', '{"__proto__":{"x":1}}')), 'format');
+});
+
+test('Playnite: synced platforms are left out, the import is replaced', () => {
+  const games = playnite.parsePlayniteFile('a.csv', 'Name,Source\nA,Steam\nB,GOG\nC,Xbox\n');
+  const r = playnite.saveImport(config.dataDir, 'a.csv', games, ['steam', 'xbox']);
+  assert.deepEqual([r.imported, r.skipped], [1, 2]);
+  assert.deepEqual(playnite.syncPlaynite(config.dataDir).games.map((g) => g.title), ['B']);
+  playnite.removeImport(config.dataDir);
+  assert.equal(playnite.readImport(config.dataDir), null);
+});
+
+test('RomM: completion and platform names', () => {
+  assert.equal(romm.isCompleted({ status: 'completed_100' }), true);
+  assert.equal(romm.isCompleted({ status: 'finished', completion: 80 }), false);
+  assert.equal(romm.platformName({ display_name: 'Super Nintendo', custom_name: '' }), 'Super Nintendo');
+  assert.equal(romm.mapRom({ id: 'x', name: 'A' }, new Map()), null, 'a ROM without a numeric id is skipped');
+  const g = romm.mapRom({ id: 7, fs_name: 'Zelda.sfc', platform_slug: 'snes', url_cover: 'javascript:alert(1)' }, new Map());
+  assert.equal(g.title, 'Zelda.sfc');
+  assert.equal(g.system, 'snes');
+  assert.equal(g.cover, null);
 });

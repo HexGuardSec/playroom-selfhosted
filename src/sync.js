@@ -8,6 +8,7 @@ import { syncPlayStation } from './connectors/playstation.js';
 import { syncXbox } from './connectors/xbox.js';
 import { syncNintendo } from './connectors/nintendo.js';
 import { syncRomm } from './connectors/romm.js';
+import { syncPlaynite, readImport } from './connectors/playnite.js';
 import { enrichFromIgdb } from './connectors/igdb.js';
 import { recordSnapshot } from './history.js';
 import { readNotes } from './notes.js';
@@ -84,6 +85,7 @@ async function doSync() {
     xbox: config.xbox.openxblKey ? () => syncXbox(config.xbox, prevGames('xbox')) : null,
     nintendo: () => syncNintendo(config.dataDir),
     romm: config.romm.url && config.romm.token ? () => syncRomm(config.romm) : null,
+    playnite: readImport(config.dataDir) ? () => syncPlaynite(config.dataDir) : null,
   };
 
   const platforms = {};

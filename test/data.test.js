@@ -74,6 +74,26 @@ test('CSV export neutralises formulas', async () => {
   assert.match(text, /\r\n"'=HYPERLINK\(""http:\/\/x""\)",nintendo,/);
 });
 
+test('Playnite import: owner only, imported, shown, removed', async () => {
+  const content = 'Name,Source,Playtime\nCeleste,itch.io,3600\nHades,Epic,7200\n';
+  assert.equal((await fetch(BASE + '/api/playnite', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: 'a.csv', content }) })).status, 401);
+  const bad = await req('POST', '/api/playnite', { fileName: 'a.csv', content: 'Foo\n1\n' });
+  assert.equal(bad.status, 400);
+  assert.equal((await bad.json()).error, 'playnite.columns');
+  const res = await req('POST', '/api/playnite', { fileName: 'a.csv', content });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { imported: 2, skipped: 0, importedAt: (await (await req('GET', '/api/playnite')).json()).importedAt });
+  let lib;
+  for (let i = 0; i < 50; i++) {
+    await new Promise((r) => setTimeout(r, 100));
+    lib = await (await req('GET', '/api/library')).json();
+    if (lib.games?.some((g) => g.platform === 'playnite')) break;
+  }
+  assert.deepEqual(lib.games.filter((g) => g.platform === 'playnite').map((g) => [g.title, g.hours]).sort(), [['Celeste', 1], ['Hades', 2]]);
+  assert.equal((await req('DELETE', '/api/playnite')).status, 200);
+  assert.equal((await (await req('GET', '/api/playnite')).json()).importedAt, null);
+});
+
 let archive;
 test('backup: gzipped JSON with the account, without the sessions', async () => {
   const res = await req('GET', '/api/backup');

@@ -15,6 +15,7 @@ import { readNotes, saveNote, splitHidden, validGameId } from './src/notes.js';
 import { getPresence, pollPresence, setPresence } from './src/presence.js';
 import { demoNotes, demoPresence } from './src/demo.js';
 import { buildJsonExport, buildCsvExport, buildBackup, restoreBackup } from './src/portability.js';
+import { parsePlayniteFile, saveImport, readImport, removeImport, MAX_FILE as PLAYNITE_MAX } from './src/connectors/playnite.js';
 
 const APP_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -359,6 +360,37 @@ async function handle(req, res) {
       } catch (e) {
         if (!e.code) throw e;
         return fail(res, 400, `backup.${e.code}`, e.message);
+      }
+    }
+
+    // ----- Playnite import (owner only) -----
+    if (pathname === '/api/playnite') {
+      if (!requireOwner(req, res)) return;
+      if (m === 'GET') {
+        const data = readImport(config.dataDir);
+        return json(res, 200, data ? { importedAt: data.importedAt, fileName: data.fileName, games: data.games.length } : { importedAt: null });
+      }
+      if (m === 'POST') {
+        const body = await readBody(req, PLAYNITE_MAX + 100_000);
+        let games;
+        try {
+          games = parsePlayniteFile(String(body.fileName || ''), body.content);
+        } catch (e) {
+          if (!e.code) throw e;
+          return fail(res, 400, `playnite.${e.code}`, e.message);
+        }
+        // Games from Steam, PlayStation or Xbox are left out when Playroom already syncs them
+        const lib = readLibrary();
+        const skip = body.skipSynced === false ? [] : ['steam', 'playstation', 'xbox'].filter((p) => lib?.platforms?.[p]?.enabled);
+        const result = saveImport(config.dataDir, body.fileName, games, skip);
+        log('http', `Playnite import: ${result.imported} games (${result.skipped} already synced elsewhere)`);
+        runSync().catch((e) => log('sync', e.message));
+        return json(res, 200, result);
+      }
+      if (m === 'DELETE') {
+        removeImport(config.dataDir);
+        runSync().catch((e) => log('sync', e.message));
+        return json(res, 200, { ok: true });
       }
     }
 

@@ -7,6 +7,7 @@ const PLATFORMS = {
   xbox: { label: 'Xbox', color: 'var(--xbox)' },
   nintendo: { label: 'Nintendo', color: 'var(--nintendo)' },
   romm: { label: 'RomM', color: 'var(--romm)' },
+  playnite: { label: 'Playnite', color: 'var(--playnite)' },
 };
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
@@ -647,7 +648,7 @@ function renderList(key) {
         <div class="banner-stats">
           <div><div class="big">${n(base.length)}</div><div class="big-label">${t('home.games')}</div></div>
           <div><div class="big">${n(hours)}<small>${H()}</small></div><div class="big-label">${t('hero.played')}</div></div>
-          ${!['nintendo', 'romm'].includes(key) ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
+          ${!['nintendo', 'romm', 'playnite'].includes(key) ? `<div><div class="big">${n(ach)}</div><div class="big-label">${t(key === 'playstation' ? 'ach.trophies' : 'ach.word')}</div></div>` : ''}
           ${!isDone ? `<div><div class="big" style="color:var(--xp)">${n(base.filter((g) => g.completed).length)}</div><div class="big-label">${t('list.at100')}</div></div>` : ''}
           ${key === 'en-ligne' ? `<div><div class="big" style="color:#3ddc84">${n((hours / totalHours) * 100)}<small>%</small></div><div class="big-label">${t('list.share')}</div></div>` : ''}
         </div>
@@ -1082,7 +1083,8 @@ document.addEventListener('click', (e) => {
 
 /** Translated API error: the server returns a stable code (auth, rate, exists…) */
 const ERR_KEYS = { auth: 'err.auth', login: 'err.login', setupCode: 'err.setupCode', username: 'err.username', password: 'err.password', origin: 'err.origin', private: 'err.auth', rate: 'err.rate', demo: 'err.demo', exists: 'err.exists', igdb: 'err.igdb', igdbOff: 'err.igdbOff', server: 'err.server', invalid: 'err.invalid',
-  'backup.format': 'err.backup.format', 'backup.version': 'err.backup.version', 'backup.account': 'err.backup.account', 'backup.content': 'err.backup.content' };
+  'backup.format': 'err.backup.format', 'backup.version': 'err.backup.version', 'backup.account': 'err.backup.account', 'backup.content': 'err.backup.content',
+  'playnite.format': 'err.pn.format', 'playnite.columns': 'err.pn.columns', 'playnite.empty': 'err.pn.empty' };
 function apiError(status, data) {
   const key = ERR_KEYS[data?.error];
   return new Error(key ? t(key) : t('err.http', { n: status }));
@@ -1411,6 +1413,18 @@ async function renderSettings() {
           <button class="btn ghost" type="button" id="widgetCopy">${t('set.copy')}</button>
           <button class="btn ghost" type="button" id="widgetNew">${t('set.widgetNew')}</button></div>
       </section>
+      <section class="panel set-block" id="playniteBlock" style="--c:var(--playnite)">
+        <h2>${t('pn.title')}</h2>
+        <p class="muted">${t('pn.hint')} <a href="https://github.com/darklinkpower/PlayniteExtensionsCollection" target="_blank" rel="noopener noreferrer">Library Exporter Advanced</a></p>
+        <p class="pn-status" id="pnStatus" hidden></p>
+        <form id="pnForm">
+          <label class="field"><span>${t('pn.file')}</span><input class="select" type="file" name="file" required accept=".csv,.json,text/csv,application/json"></label>
+          <label class="check"><input type="checkbox" name="skip" checked> ${t('pn.skip')}</label>
+          <p class="form-error" hidden></p><p class="form-ok" hidden></p>
+          <div class="reel-actions start"><button class="btn" type="submit">${t('pn.import')}</button>
+            <button class="btn ghost danger" type="button" id="pnRemove" hidden>${t('pn.remove')}</button></div>
+        </form>
+      </section>
       <section class="panel set-block" id="dataBlock">
         <h2>${t('data.title')}</h2>
         <h3>${t('data.export')}</h3>
@@ -1493,6 +1507,51 @@ async function renderSettings() {
       err.textContent = ex.message;
     }
   });
+  // Playnite import
+  const pf2 = $('#pnForm');
+  const pnStatus = async () => {
+    const st = await api('GET', 'api/playnite').catch(() => null);
+    const el = $('#pnStatus');
+    if (!el) return;
+    el.hidden = !st?.importedAt;
+    $('#pnRemove').hidden = !st?.importedAt;
+    if (st?.importedAt) el.textContent = t('pn.status', { n: n(st.games), date: new Date(st.importedAt).toLocaleDateString(loc()), file: st.fileName || '' });
+  };
+  pnStatus();
+  pf2.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = pf2.querySelector('.form-error');
+    const ok = pf2.querySelector('.form-ok');
+    err.hidden = ok.hidden = true;
+    const file = pf2.elements.file.files[0];
+    if (!file) return;
+    if (file.size > 20_000_000) {
+      err.hidden = false;
+      err.textContent = t('pn.tooBig');
+      return;
+    }
+    const btn = pf2.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      const res = await api('POST', 'api/playnite', { fileName: file.name, content: await file.text(), skipSynced: pf2.elements.skip.checked });
+      ok.hidden = false;
+      ok.textContent = res.skipped ? t('pn.doneSkip', { n: n(res.imported), s: n(res.skipped) }) : t('pn.done', { n: n(res.imported) });
+      pf2.reset();
+      pnStatus();
+      setTimeout(load, 3000);
+    } catch (ex) {
+      err.hidden = false;
+      err.textContent = ex.message;
+    }
+    btn.disabled = false;
+  });
+  $('#pnRemove').addEventListener('click', async () => {
+    if (!window.confirm(t('pn.removeConfirm'))) return;
+    await api('DELETE', 'api/playnite').catch(() => {});
+    pnStatus();
+    setTimeout(load, 2000);
+  });
+
   const rf = $('#restoreForm');
   rf.addEventListener('submit', async (e) => {
     e.preventDefault();
