@@ -2,7 +2,7 @@
 
 All notable changes to Playroom are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [2.1.0] - 2026-12-15
+## [2.1.0] - 2026-12-01
 
 ### Added
 - **Categories in the top bar**: Consoles (PlayStation, Xbox, Nintendo), PC (Steam and the Playnite stores) and Emulator (RomM) each open a menu of their platforms; links such as `#/pc/gog` open a category already filtered.

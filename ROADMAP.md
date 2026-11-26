@@ -10,7 +10,7 @@ Each release is tracked by a GitHub milestone of the same name.
 - **Project policies**: privacy notice, legal notice, code of conduct, support guide (done in this release).
 - **Repository protections** (done): no force push or deletion on `main`, protected release tags, secret scanning with push protection.
 
-## 2.1 — notifications and data portability (mid-December 2026)
+## 2.1 — notifications and data portability (December 2026)
 
 - **Notifications by webhook** (Discord, ntfy, Gotify or any URL): new trophy or achievement, platinum or 100 %, game finished, sync failure. Webhook URLs are stored like API keys: never logged, never returned by the API.
 - **Export** the whole collection to JSON and CSV from the Settings page: your data must stay yours.
