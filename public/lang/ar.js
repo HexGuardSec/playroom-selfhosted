@@ -141,7 +141,7 @@ export default {
   'err.password': 'كلمة المرور قصيرة جدًا: 10 أحرف على الأقل.',
   'err.fields': 'تنسيق هذه القيم غير متوقع: {list}.',
   'err.origin': 'رُفض الطلب: لم يأتِ من هذا الموقع.',
-  'set.rommHelp': 'اختياري: يعرض ألعاب خادم RomM الخاص بك. أدخل عنوانه (مثل http://192.168.1.20:8080) ورمز Client API Token أنشأته في RomM بصلاحيات القراءة فقط. يقرأ Playroom ألعابك ومنصاتك فقط.',
+  'set.rommHelp': 'اختياري: يعرض ألعاب خادم RomM الخاص بك. أدخل عنوانه (مثل http://192.168.1.20:8080) ورمز Client API Token أنشأته في RomM بصلاحيتين فقط: roms.read و platforms.read. يحدد RomM كل الصلاحيات افتراضيًا، فألغِ تحديد الباقي. يقرأ Playroom ألعابك ومنصاتك فقط.',
   'set.rommUrl': 'عنوان RomM',
   'set.rommToken': 'رمز Client API Token لـ RomM',
   'wh.title': 'الإشعارات',

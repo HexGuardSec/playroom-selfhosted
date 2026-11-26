@@ -141,7 +141,7 @@ export default {
   'err.password': 'Password troppo corta: almeno 10 caratteri.',
   'err.fields': 'Questi valori non hanno il formato previsto: {list}.',
   'err.origin': 'Richiesta rifiutata: non proviene da questo sito.',
-  'set.rommHelp': 'Facoltativo: mostra i giochi del tuo server RomM. Inserisci il suo indirizzo (per esempio http://192.168.1.20:8080) e un Client API Token creato in RomM con permessi di sola lettura. Playroom legge solo i tuoi giochi e le tue piattaforme.',
+  'set.rommHelp': 'Facoltativo: mostra i giochi del tuo server RomM. Inserisci il suo indirizzo (per esempio http://192.168.1.20:8080) e un Client API Token creato in RomM con solo due permessi: roms.read e platforms.read. RomM seleziona tutti i permessi per impostazione predefinita, quindi deseleziona gli altri. Playroom legge solo i tuoi giochi e le tue piattaforme.',
   'set.rommUrl': 'Indirizzo di RomM',
   'set.rommToken': 'Client API Token di RomM',
   'wh.title': 'Notifiche',

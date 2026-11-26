@@ -141,7 +141,7 @@ export default {
   'err.password': '비밀번호가 너무 짧습니다: 10자 이상.',
   'err.fields': '다음 값의 형식이 올바르지 않습니다: {list}.',
   'err.origin': '요청이 거부되었습니다: 이 사이트에서 보낸 요청이 아닙니다.',
-  'set.rommHelp': '선택 사항: RomM 서버의 게임을 표시합니다. 주소(예: http://192.168.1.20:8080)와 RomM에서 읽기 전용 권한으로 만든 Client API Token을 입력하세요. Playroom은 게임과 플랫폼만 읽습니다.',
+  'set.rommHelp': '선택 사항: RomM 서버의 게임을 표시합니다. 주소(예: http://192.168.1.20:8080)와 RomM에서 roms.read와 platforms.read 두 권한만으로 만든 Client API Token을 입력하세요. RomM은 기본적으로 모든 권한을 선택하므로 나머지는 해제하세요. Playroom은 게임과 플랫폼만 읽습니다.',
   'set.rommUrl': 'RomM 주소',
   'set.rommToken': 'RomM Client API Token',
   'wh.title': '알림',

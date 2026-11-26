@@ -141,7 +141,7 @@ export default {
   'err.password': '密码太短：至少 10 个字符。',
   'err.fields': '以下内容格式不正确：{list}。',
   'err.origin': '请求被拒绝：并非来自本网站。',
-  'set.rommHelp': '可选：显示你的 RomM 服务器中的游戏。填写它的地址（例如 http://192.168.1.20:8080），以及在 RomM 中以只读权限创建的 Client API Token。Playroom 只读取你的游戏和平台。',
+  'set.rommHelp': '可选：显示你的 RomM 服务器中的游戏。填写它的地址（例如 http://192.168.1.20:8080），以及在 RomM 中只勾选 roms.read 和 platforms.read 两个权限创建的 Client API Token。RomM 默认勾选所有权限，请取消其他权限。Playroom 只读取你的游戏和平台。',
   'set.rommUrl': 'RomM 地址',
   'set.rommToken': 'RomM Client API Token',
   'wh.title': '通知',
