@@ -1,4 +1,5 @@
 export default {
+  'f.genre': '모든 장르', 'f.theme': '모든 테마',
   'deck.verified': 'Deck 완벽 호환', 'deck.playable': 'Deck 플레이 가능', 'deck.unsupported': 'Deck 지원 안 됨',
   'f.linux': 'Linux 지원',
   'nav.status': '상태', 'stview.intro': '직접 상태를 지정한 게임입니다. 도전 과제 100% 집계와는 별개입니다.', 'stview.emptyT': '이 상태의 게임이 없습니다', 'stview.empty': '게임을 열고 평가한 뒤 상태를 선택하세요.',

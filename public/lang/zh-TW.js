@@ -1,4 +1,5 @@
 export default {
+  'f.genre': '所有類型', 'f.theme': '所有主題',
   'deck.verified': 'Deck 已驗證', 'deck.playable': 'Deck 可遊玩', 'deck.unsupported': 'Deck 不支援',
   'f.linux': '支援 Linux',
   'nav.status': '狀態', 'stview.intro': '你手動標記的遊戲，與 100% 成就統計分開。', 'stview.emptyT': '沒有此狀態的遊戲', 'stview.empty': '開啟遊戲頁面，評價並選擇狀態。',

@@ -1,4 +1,5 @@
 export default {
+  'f.genre': 'Wszystkie gatunki', 'f.theme': 'Wszystkie motywy',
   'deck.verified': 'Deck: zweryfikowana', 'deck.playable': 'Deck: grywalna', 'deck.unsupported': 'Deck: nieobsługiwana',
   'f.linux': 'Działa na Linuksie',
   'nav.status': 'Statusy', 'stview.intro': 'Gry oznaczone przez ciebie, niezależnie od licznika osiągnięć 100 %.', 'stview.emptyT': 'Brak gier z tym statusem', 'stview.empty': 'Otwórz grę, oceń ją i wybierz status.',

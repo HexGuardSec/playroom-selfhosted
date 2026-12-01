@@ -1,4 +1,5 @@
 export default {
+  'f.genre': 'Todos los géneros', 'f.theme': 'Todos los temas',
   'deck.verified': 'Verificado en Deck', 'deck.playable': 'Jugable en Deck', 'deck.unsupported': 'No compatible con Deck',
   'f.linux': 'Funciona en Linux',
   'nav.status': 'Estados', 'stview.intro': 'Los juegos que has marcado tú, aparte del recuento de logros al 100 %.', 'stview.emptyT': 'Ningún juego con este estado', 'stview.empty': 'Abre un juego, valóralo y elige un estado.',

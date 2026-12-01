@@ -1,4 +1,5 @@
 export default {
+  'f.genre': 'Alle genres', 'f.theme': 'Alle thema’s',
   'deck.verified': 'Deck geverifieerd', 'deck.playable': 'Deck speelbaar', 'deck.unsupported': 'Deck niet ondersteund',
   'f.linux': 'Werkt op Linux',
   'nav.status': 'Statussen', 'stview.intro': 'De games die je zelf hebt gemarkeerd, los van de 100 %-telling.', 'stview.emptyT': 'Geen game met deze status', 'stview.empty': 'Open een game, beoordeel die en kies een status.',

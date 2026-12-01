@@ -26,6 +26,7 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 - **Statuts** : tous les jeux marqués En cours, Terminé, À faire ou Abandonné, à part du compteur 100 %.
 - **Windows, macOS, Linux** : les systèmes sur lesquels chaque jeu Steam tourne nativement, avec un filtre « Tourne sous Linux ».
 - **Steam Deck** : le verdict de Valve (vérifié, jouable, non pris en charge) sur chaque jeu Steam.
+- **Genres et thèmes** : filtre chaque liste par genre ou thème, d’après IGDB.
 - **Notifications** : nouveaux succès, platines, jeux à 100 % et échecs de synchronisation envoyés sur Discord, ntfy, Gotify ou n'importe quel webhook.
 - **Tes données restent à toi** : export JSON ou CSV, et une sauvegarde en un seul fichier à restaurer sur un nouveau serveur.
 - **En train de jouer** : un badge en direct quand tu joues sur Steam, PlayStation ou Xbox.

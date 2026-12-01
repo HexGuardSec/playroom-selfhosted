@@ -299,3 +299,34 @@ test('Steam Deck verdict: Valve categories 1 to 3, anything else is unknown', as
   assert.deepEqual([of(3), of(2), of(1)], ['verified', 'playable', 'unsupported']);
   assert.deepEqual([of(0), of(9), of(undefined), deckFromPlatforms(undefined)], [null, null, null, null]);
 });
+
+test('IGDB genres: old cache entries are completed, online Steam games included, without time to beat', async () => {
+  const { enrichFromIgdb } = await import('../src/connectors/igdb.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'playroom-igdb-'));
+  fs.writeFileSync(path.join(dir, 'igdb-cache.json'), JSON.stringify({
+    'solo game': { v: 2, id: 1, ttb: 5, ttbDetail: null },
+    'online game': { v: 2, id: 2, ttb: 9, ttbDetail: null },
+  }));
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, o = {}) => {
+    const body = String(url).includes('oauth2') ? { access_token: 'x', expires_in: 3600 }
+      : String(o.body).startsWith('fields genres.name') ? [
+        { id: 1, genres: [{ name: 'Puzzle' }], themes: [{ name: 'Horror' }] },
+        { id: 2, genres: [{ name: 'Shooter' }] },
+      ] : [];
+    return new Response(JSON.stringify(body), { status: 200 });
+  };
+  const games = [
+    { id: 'steam-1', platform: 'steam', title: 'Solo Game', online: false },
+    { id: 'steam-2', platform: 'steam', title: 'Online Game', online: true },
+  ];
+  try {
+    await enrichFromIgdb(games, { clientId: 'genres-test', clientSecret: 's' }, dir);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.deepEqual([games[0].genres, games[0].themes], [['Puzzle'], ['Horror']]);
+  assert.deepEqual([games[1].genres, games[1].themes], [['Shooter'], []]);
+  assert.equal(games[0].timeToBeat, 5);
+  assert.equal(games[1].timeToBeat, undefined);
+});

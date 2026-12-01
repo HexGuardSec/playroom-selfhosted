@@ -2,6 +2,7 @@
 import { t, LANGS, getLang, setLang, initLang } from './i18n.js';
 import { groupByStatus, VIEW_STATUSES } from './status.js';
 import { osLabels, runsOnLinux } from './os.js';
+import { valuesOf, byTag } from './tags.js';
 
 const PLATFORMS = {
   // Category of the top bar: PlayStation, Xbox and Nintendo in one tab
@@ -701,6 +702,13 @@ const LIST_PAGES = {
   'en-ligne': { title: 'list.onlineTitle', color: '#3ddc84', pick: (g) => isOnline(g), sort: 'hours', who: 'list.onlineWho' },
 };
 
+/** Genre or theme filter; absent when IGDB gave none for these games */
+function tagSelect(games, field, label) {
+  const values = valuesOf(games, field);
+  if (!values.length) return '';
+  return `<select class="select" data-tag="${field}" aria-label="${esc(t(label))}"><option value="">${esc(t(label))}</option>${values.map((v) => `<option value="${esc(v)}" ${state.view[field] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+}
+
 function renderList(key) {
   const page = LIST_PAGES[key];
   const isDone = Boolean(page);
@@ -738,6 +746,8 @@ function renderList(key) {
         <select class="select" id="sort" aria-label="${esc(t('list.sortBy'))}">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${state.view.sort === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
         ${(key === 'nintendo' || (key === 'console' && state.view.store === 'nintendo')) && isOwner() ? `<button class="btn add-btn" id="addNintendo">${t('list.add')}</button>` : ''}
         ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).filter(([k]) => k !== 'linux' || base.some((g) => g.os)).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
+        ${tagSelect(base, 'genres', 'f.genre')}
+        ${tagSelect(base, 'themes', 'f.theme')}
         <span class="count" id="count"></span>
       </div>
       ${GROUPS[key] ? storeChips(base, GROUPS[key]) : ''}
@@ -756,17 +766,19 @@ function renderList(key) {
     if (f === 'online') list = list.filter(isOnline);
     if (f === 'coop') list = list.filter(isCoop);
     if (f === 'linux') list = list.filter(runsOnLinux);
+    list = byTag(byTag(list, 'genres', state.view.genres), 'themes', state.view.themes);
     list.sort(SORTS[state.view.sort][1]);
     $('#count').textContent = t('list.count', { n: n(list.length) });
     $('#list').innerHTML = list.length
       ? `<div class="grid">${list.map((g) => tile(g, { store: Boolean(GROUPS[key]) })).join('')}</div>`
-      : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all' || Boolean(state.view.store))}</div>`;
+      : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all' || Boolean(state.view.store || state.view.genres || state.view.themes))}</div>`;
   };
   draw();
 
   let timer;
   $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.view.q = e.target.value; draw(); }, 120); });
   $('#sort').addEventListener('change', (e) => { state.view.sort = e.target.value; draw(); });
+  app.querySelectorAll('[data-tag]').forEach((s) => s.addEventListener('change', () => { state.view[s.dataset.tag] = s.value; draw(); }));
   $('#addNintendo')?.addEventListener('click', () => openNintendoForm(null));
   app.querySelectorAll('[data-store]').forEach((b) => b.addEventListener('click', () => {
     state.view.store = b.dataset.store || null;
@@ -888,6 +900,7 @@ function drawGame(g) {
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
   for (const o of osLabels(g)) tags.push(`<span class="tag">${o}</span>`);
   if (g.deck) tags.push(`<span class="tag deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>`);
+  for (const v of [...(g.genres || []), ...(g.themes || [])]) tags.push(`<span class="tag">${esc(v)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);
   if (isOnline(g)) tags.push(`<span class="tag online">${GLOBE}${t('f.online')}</span>`);
   if (isCoop(g)) tags.push(`<span class="tag online">${t('f.coop')}</span>`);

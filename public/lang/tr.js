@@ -1,4 +1,5 @@
 export default {
+  'f.genre': 'Tüm türler', 'f.theme': 'Tüm temalar',
   'deck.verified': 'Deck onaylı', 'deck.playable': 'Deck’te oynanabilir', 'deck.unsupported': 'Deck desteklemiyor',
   'f.linux': 'Linux’ta çalışır',
   'nav.status': 'Durumlar', 'stview.intro': 'Kendi işaretlediğin oyunlar; %100 başarım sayımından ayrıdır.', 'stview.emptyT': 'Bu durumda oyun yok', 'stview.empty': 'Bir oyunu aç, puanla ve bir durum seç.',
