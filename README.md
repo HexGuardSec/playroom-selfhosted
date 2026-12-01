@@ -32,6 +32,7 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 - **Pile of shame**: games you bought and never launched, how long they take to beat, and a roulette for when you cannot decide.
 - **Ratings**: S-to-D tier list, score out of 10 and short reviews.
 - **Statuses**: list every game you marked Playing, Finished, To play or Dropped, apart from the 100% count.
+- **Windows, macOS, Linux**: see which systems each Steam game runs on natively, and filter the ones that run on Linux.
 - **Notifications**: new achievements, platinum trophies, 100% completions and sync failures sent to Discord, ntfy, Gotify or any webhook.
 - **Your data stays yours**: export to JSON or CSV, and a one-file backup you can restore on a new server.
 - **Now playing**: a live badge when you are in game on Steam, PlayStation or Xbox.

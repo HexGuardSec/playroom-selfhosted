@@ -1,6 +1,7 @@
 // Playroom front end: plain JavaScript, no framework
 import { t, LANGS, getLang, setLang, initLang } from './i18n.js';
 import { groupByStatus, VIEW_STATUSES } from './status.js';
+import { osLabels, runsOnLinux } from './os.js';
 
 const PLATFORMS = {
   // Category of the top bar: PlayStation, Xbox and Nintendo in one tab
@@ -194,6 +195,7 @@ function tile(g, opts = {}) {
     ${caseArt(g, opts)}
     <div class="tile-name">${esc(g.title)}</div>
     <div class="tile-sub">${sub.join('')}</div>
+    ${g.os ? `<div class="tile-os">${osLabels(g).map((o) => `<span>${o}</span>`).join('')}</div>` : ''}
   </button>`;
 }
 const SCORE_ICONS = {
@@ -692,7 +694,7 @@ const SORTS = {
   ttb: ['sort.ttb', (a, b) => (a.timeToBeat ?? 9999) - (b.timeToBeat ?? 9999)],
   title: ['sort.title', (a, b) => a.title.localeCompare(b.title, loc())],
 };
-const FILTERS = { all: 'f.all', solo: 'f.solo', online: 'f.online', coop: 'f.coop', played: 'f.played', completed: 'pct100', unplayed: 'f.unplayed' };
+const FILTERS = { all: 'f.all', solo: 'f.solo', online: 'f.online', coop: 'f.coop', played: 'f.played', completed: 'pct100', unplayed: 'f.unplayed', linux: 'f.linux' };
 
 const LIST_PAGES = {
   100: { title: 'list.doneTitle', color: 'var(--xp)', pick: (g) => g.completed, sort: 'recent' },
@@ -735,7 +737,7 @@ function renderList(key) {
         <input class="search" id="q" type="search" placeholder="${esc(t('list.search'))}" value="${esc(state.view.q)}" aria-label="${esc(t('list.search'))}">
         <select class="select" id="sort" aria-label="${esc(t('list.sortBy'))}">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${state.view.sort === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
         ${(key === 'nintendo' || (key === 'console' && state.view.store === 'nintendo')) && isOwner() ? `<button class="btn add-btn" id="addNintendo">${t('list.add')}</button>` : ''}
-        ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
+        ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).filter(([k]) => k !== 'linux' || base.some((g) => g.os)).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
         <span class="count" id="count"></span>
       </div>
       ${GROUPS[key] ? storeChips(base, GROUPS[key]) : ''}
@@ -753,6 +755,7 @@ function renderList(key) {
     if (f === 'solo') list = list.filter(isSolo);
     if (f === 'online') list = list.filter(isOnline);
     if (f === 'coop') list = list.filter(isCoop);
+    if (f === 'linux') list = list.filter(runsOnLinux);
     list.sort(SORTS[state.view.sort][1]);
     $('#count').textContent = t('list.count', { n: n(list.length) });
     $('#list').innerHTML = list.length
@@ -883,6 +886,7 @@ function drawGame(g) {
   if (['emu', 'console'].includes(groupOf(g))) tags.unshift(`<span class="tag">${esc(PLATFORMS[groupOf(g)].label)}</span>`);
   // "PC (Windows)" says nothing more next to the store; an emulated system (Nintendo 64…) does
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
+  for (const o of osLabels(g)) tags.push(`<span class="tag">${o}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);
   if (isOnline(g)) tags.push(`<span class="tag online">${GLOBE}${t('f.online')}</span>`);
   if (isCoop(g)) tags.push(`<span class="tag online">${t('f.coop')}</span>`);

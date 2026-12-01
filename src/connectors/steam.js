@@ -23,6 +23,12 @@ async function resolveVanity(apiKey, idOrVanity) {
   return data.response.steamid;
 }
 
+/** Native systems from the store data; null when Steam does not say */
+export function osFromPlatforms(p) {
+  const os = [p?.windows && 'windows', p?.mac && 'mac', p?.steamos_linux && 'linux'].filter(Boolean);
+  return os.length ? os : null;
+}
+
 /**
  * Gets the exact names of the official artwork (cover, banner, logo) from IStoreBrowseService.
  * Since 2024, new games use hashed URLs: the "classic" URLs sometimes return 404.
@@ -34,7 +40,7 @@ async function fetchAssets(apiKey, appids) {
     const input = {
       ids: appids.slice(i, i + 100).map((appid) => ({ appid })),
       context: { language: 'french', country_code: 'FR' },
-      data_request: { include_assets: true, include_basic_info: true, include_tag_count: 20 },
+      data_request: { include_assets: true, include_basic_info: true, include_tag_count: 20, include_platforms: true },
     };
     const data = await fetchJson(
       `${API}/IStoreBrowseService/GetItems/v1/?key=${apiKey}&input_json=${encodeURIComponent(JSON.stringify(input))}`
@@ -45,10 +51,11 @@ async function fetchAssets(apiKey, appids) {
       const url = (file) => (file && a?.asset_url_format ? BASE + a.asset_url_format.replace('${FILENAME}', file) : null);
       out.set(item.appid, {
         online: detectOnline(item),
-        cover: url(a.library_capsule_2x || a.library_capsule),
-        header: url(a.header),
-        hero: url(a.library_hero_2x || a.library_hero),
-        logo: url(a.library_logo_2x || a.library_logo),
+        os: osFromPlatforms(item.platforms),
+        cover: url(a?.library_capsule_2x || a?.library_capsule),
+        header: url(a?.header),
+        hero: url(a?.library_hero_2x || a?.library_hero),
+        logo: url(a?.library_logo_2x || a?.library_logo),
       });
     }
   }
@@ -124,6 +131,7 @@ export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPl
       system: 'PC',
       title: g.name,
       online: a.online ?? null,
+      os: a.os ?? null,
       cover: a.cover || `${CDN}/${g.appid}/library_600x900.jpg`,
       coverFallback: a.header || `${CDN}/${g.appid}/header.jpg`,
       hero: a.hero || `${CDN}/${g.appid}/library_hero.jpg`,

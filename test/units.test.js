@@ -279,3 +279,16 @@ test('status view: games grouped by manual status, latest change first, ignored 
   assert.deepEqual(out.playing.map((g) => g.id), ['d']);
   assert.deepEqual([out.todo, out.dropped], [[], []]);
 });
+
+test('Steam systems: only native support is kept, unknown stays empty', async () => {
+  const { osFromPlatforms } = await import('../src/connectors/steam.js');
+  const { runsOnLinux, osLabels } = await import('../public/os.js');
+  assert.deepEqual(osFromPlatforms({ windows: true, mac: true, steamos_linux: true, steam_deck_compat_category: 3 }), ['windows', 'mac', 'linux']);
+  assert.deepEqual(osFromPlatforms({ windows: true, steam_deck_compat_category: 3 }), ['windows']);
+  assert.equal(osFromPlatforms(undefined), null);
+  assert.equal(osFromPlatforms({}), null);
+  assert.equal(runsOnLinux({ os: ['windows', 'linux'] }), true);
+  assert.equal(runsOnLinux({ os: ['windows'] }), false);
+  assert.equal(runsOnLinux({}), false);
+  assert.deepEqual(osLabels({ os: ['windows', 'mac', 'linux', 'amiga'] }), ['Windows', 'macOS', 'Linux']);
+});

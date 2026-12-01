@@ -1,4 +1,5 @@
 export default {
+  'f.linux': 'Roda no Linux',
   'nav.status': 'Status', 'stview.intro': 'Os jogos que você marcou, separados da contagem de conquistas em 100 %.', 'stview.emptyT': 'Nenhum jogo com este status', 'stview.empty': 'Abra um jogo, avalie e escolha um status.',
   'nav.home': 'Início', 'nav.activity': 'Atividade', 'nav.pile': 'Pilha da vergonha', 'nav.notes': 'Minhas notas', 'nav.online': 'Online', 'nav.hidden': 'Ocultos', 'nav.platforms': 'Plataformas',
   'lang': 'Idioma', 'pct100': '100%',

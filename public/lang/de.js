@@ -1,4 +1,5 @@
 export default {
+  'f.linux': 'Läuft unter Linux',
   'nav.status': 'Status', 'stview.intro': 'Die Spiele, die du selbst markiert hast, getrennt von der 100-%-Zählung.', 'stview.emptyT': 'Kein Spiel mit diesem Status', 'stview.empty': 'Öffne ein Spiel, bewerte es und wähle einen Status.',
   'nav.home': 'Start', 'nav.activity': 'Aktivität', 'nav.pile': 'Pile of Shame', 'nav.notes': 'Meine Wertungen', 'nav.online': 'Online', 'nav.hidden': 'Ausgeblendet', 'nav.platforms': 'Plattformen',
   'lang': 'Sprache', 'pct100': '100 %',

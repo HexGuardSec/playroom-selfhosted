@@ -1,4 +1,5 @@
 export default {
+  'f.linux': 'Funciona en Linux',
   'nav.status': 'Estados', 'stview.intro': 'Los juegos que has marcado tú, aparte del recuento de logros al 100 %.', 'stview.emptyT': 'Ningún juego con este estado', 'stview.empty': 'Abre un juego, valóralo y elige un estado.',
   'nav.home': 'Inicio', 'nav.activity': 'Actividad', 'nav.pile': 'Pila de la vergüenza', 'nav.notes': 'Mis notas', 'nav.online': 'En línea', 'nav.hidden': 'Ocultos', 'nav.platforms': 'Plataformas',
   'lang': 'Idioma', 'pct100': '100 %',
