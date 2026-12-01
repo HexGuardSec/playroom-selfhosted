@@ -13,6 +13,14 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 - **Backup and restore** from Settings: one `.json.gz` file with the account, keys, notes, Nintendo games, Playnite import and history. Restoring asks for the current password and signs every device out.
 - New `.env` variables: `ROMM_URL`, `ROMM_TOKEN`, `WEBHOOK_TYPE`, `WEBHOOK_URL`, `WEBHOOK_EVENTS`.
 
+### Improved
+- On phones, the game art at the top of the home page is shown whole instead of cropped.
+- With a mouse, the tab bar wraps to a second line instead of hiding tabs.
+- Old links such as `#/steam`, `#/playstation` or `#/romm` open the right category, already filtered.
+- The home page also shows platforms without playtime, such as RomM.
+- Settings › RomM names the two permissions the token needs (`roms.read` and `platforms.read`), as suggested in [#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6).
+- New README screenshots, and covers for the RomM games of the demo.
+
 ### Security
 - CSV export neutralises cells that a spreadsheet would read as formulas.
 - Discord messages cannot mention `@everyone` or roles; webhook requests do not follow redirects and time out after 10 seconds.
