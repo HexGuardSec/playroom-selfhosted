@@ -18,23 +18,22 @@ Each release is tracked by a GitHub milestone of the same name.
 - **Import from Playnite**: read the file produced by Playnite's library exporter (titles, platforms, playtime, completion status). Covers are fetched by Playroom from IGDB or Steam, never copied from Playnite. Playroom stays independent from Playnite.
 - **RomM connector** ([#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6), requested by the community): enter your RomM URL and a read-only Client API Token in Settings, and Playroom syncs your RomM games and platforms with their covers, with a manual "Sync" button and a clear message when the connection fails. The token is stored like the other API keys. Shipped in 2.1.
 
-## 2.2 — the collection itself (mid-December 2026)
+## 2.2 — the collection itself (around mid-December 2026)
 
-- **Game status** ([#11](https://github.com/HexGuardSec/playroom-selfhosted/issues/11), requested by the community): a view or filter listing every game you marked Playing, Finished, To play or Dropped, separate from the 100 % achievements count, with the date the status changed.
+- **Game status** ([#11](https://github.com/HexGuardSec/playroom-selfhosted/issues/11), requested by the community): a view or filter listing every game you marked Playing, Finished, To play or Dropped, separate from the 100 % achievements count.
+- **Genres and themes** ([#8](https://github.com/HexGuardSec/playroom-selfhosted/issues/8)): filter by genre (action, RPG, strategy…) and theme (horror, science fiction…), taken from IGDB.
+- **Windows, macOS and Linux badges** on Steam games ([#9](https://github.com/HexGuardSec/playroom-selfhosted/issues/9)), from the Steam store data, with a "plays on Linux" filter.
+- **ProtonDB rating and Steam Deck status** for Steam games ([#10](https://github.com/HexGuardSec/playroom-selfhosted/issues/10)): how well each game runs on Linux through Proton (platinum to borked) and Valve's Steam Deck verdict. ProtonDB has no official API, so this stays optional, cached, and the rest of Playroom keeps working if it stops answering.
+
+## 2.3 — more platforms and the museum (February 2027)
+
+- **One game, every platform** ([#7](https://github.com/HexGuardSec/playroom-selfhosted/issues/7)): the same game owned on several platforms gets a single card and page (for example "Minecraft"), with one row per version (Xbox 360, Bedrock, Java, Android) showing its own playtime and achievements, and the totals on top. Versions are grouped through IGDB, with a "group with…" button to fix mistakes. A "Mobile / other" section, filled by hand like Nintendo, covers versions that have no API.
+- **RetroAchievements**, through its official public API.
 - **Physical copies**: box, cartridge or disc, edition, condition, where it is stored. Fits the "museum" idea.
 - **Wishlist** and a "next up" list for the backlog.
 - **Year in review** page: hours played, games finished, most played platform, best month.
-- Better search and filters (platform, status, rating, time to beat).
-- **One game, every platform** ([#7](https://github.com/HexGuardSec/playroom-selfhosted/issues/7)): the same game owned on several platforms gets a single card and page (for example "Minecraft"), with one row per version (Xbox 360, Bedrock, Java, Android) showing its own playtime and achievements, and the totals on top. Versions are grouped through IGDB, with a "group with…" button to fix mistakes. A "Mobile / other" section, filled by hand like Nintendo, covers versions that have no API.
-- **Genres and themes** ([#8](https://github.com/HexGuardSec/playroom-selfhosted/issues/8)): filter by genre (action, RPG, strategy…) and theme (horror, science fiction…), taken from IGDB.
-- **Windows, macOS and Linux badges** on Steam games, from the Steam store data, with a "plays on Linux" filter.
-- **ProtonDB rating and Steam Deck status** for Steam games: how well each game runs on Linux through Proton (platinum to borked) and Valve's Steam Deck verdict. ProtonDB has no official API, so this stays optional, cached, and the rest of Playroom keeps working if it stops answering.
-
-## 2.3 — more platforms (February 2027)
-
-- **RetroAchievements**, through its official public API.
-- **GOG and Epic Games**, through the Playnite import or by hand, since they have no public library API.
-- **Steam Deck and emulators**: playtime entered by hand or imported.
+- Better search and filters (platform, rating, time to beat).
+- **Steam Deck and other emulators**: playtime entered by hand or imported.
 
 ## 3.0 — sharing and single sign-on (spring 2027)
 
