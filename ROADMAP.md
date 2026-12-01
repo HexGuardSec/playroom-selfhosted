@@ -29,6 +29,7 @@ Each release is tracked by a GitHub milestone of the same name.
 
 - **One game, every platform** ([#7](https://github.com/HexGuardSec/playroom-selfhosted/issues/7)): the same game owned on several platforms gets a single card and page (for example "Minecraft"), with one row per version (Xbox 360, Bedrock, Java, Android) showing its own playtime and achievements, and the totals on top. Versions are grouped through IGDB, with a "group with…" button to fix mistakes. A "Mobile / other" section, filled by hand like Nintendo, covers versions that have no API.
 - **RetroAchievements**, through its official public API.
+- **GOG and Epic Games connectors** ([#12](https://github.com/HexGuardSec/playroom-selfhosted/issues/12)), optional: sync the library directly, through the unofficial APIs their own launchers use (GOG first). Until then, the Playnite import covers them.
 - **Physical copies**: box, cartridge or disc, edition, condition, where it is stored. Fits the "museum" idea.
 - **Wishlist** and a "next up" list for the backlog.
 - **Year in review** page: hours played, games finished, most played platform, best month.
