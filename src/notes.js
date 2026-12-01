@@ -35,7 +35,7 @@ export function saveNote(gameId, input) {
   const status = STATUSES.includes(input?.status) ? input.status : null;
   const review = typeof input?.review === 'string' ? input.review.trim().slice(0, 2000) : '';
   // Game type set by hand (otherwise detected automatically)
-  const mode = ['solo', 'online'].includes(input?.mode) ? input.mode : null;
+  const mode = ['solo', 'online', 'both', 'coop'].includes(input?.mode) ? input.mode : null;
   // Cover and background picked by hand
   const url = (v) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]{4,500}$/.test(v) ? v : null);
   const cover = url(input?.cover);

@@ -142,6 +142,7 @@ export default {
   'err.igdb': 'La búsqueda en IGDB no está disponible ahora mismo.',
   'err.server': 'Error del servidor. Revisa los registros.',
   'err.invalid': 'Algunos campos no son válidos.',
+  'f.coop': 'Cooperativo', 'note.both': 'Solo y en línea', 'note.manualBoth': 'Marcado a mano como solo y en línea', 'note.manualCoop': 'Marcado a mano como cooperativo',
   'set.rommHelp': 'Opcional: muestra los juegos de tu servidor RomM. Indica su dirección (por ejemplo http://192.168.1.20:8080) y un Client API Token creado en RomM con solo dos permisos: roms.read y platforms.read. RomM marca todos los permisos por defecto, así que desmarca los demás. Playroom solo lee tus juegos y plataformas.',
   'set.rommUrl': 'Dirección de RomM',
   'set.rommToken': 'Client API Token de RomM',

@@ -142,6 +142,7 @@ export default {
   'err.password': 'Wachtwoord te kort: minstens 10 tekens.',
   'err.fields': 'Deze waarden hebben een onverwacht formaat: {list}.',
   'err.origin': 'Verzoek geweigerd: het kwam niet van deze site.',
+  'f.coop': 'Co-op', 'note.both': 'Solo en online', 'note.manualBoth': 'Met de hand als solo en online gemarkeerd', 'note.manualCoop': 'Met de hand als co-op gemarkeerd',
   'set.rommHelp': 'Optioneel: toont de games van je RomM-server. Vul het adres in (bijvoorbeeld http://192.168.1.20:8080) en een Client API Token die je in RomM hebt aangemaakt met maar twee rechten: roms.read en platforms.read. RomM vinkt standaard alle rechten aan, dus vink de rest uit. Playroom leest alleen je games en platforms.',
   'set.rommUrl': 'RomM-adres',
   'set.rommToken': 'RomM Client API Token',

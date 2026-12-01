@@ -11,6 +11,7 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 - **Notifications** after each sync to Discord, ntfy, Gotify or any JSON webhook: new achievements and trophies, platinum trophies, 100% completions and sync failures. A test button checks the address.
 - **Export** of the collection to JSON or CSV, with ratings and notes and without any API key.
 - **Backup and restore** from Settings: one `.json.gz` file with the account, keys, notes, Nintendo games, Playnite import and history. Restoring asks for the current password and signs every device out.
+- **Game type: "Solo and online" and "Co-op"**. Besides Solo and Online, a game can now be marked as both (a solo campaign plus online multiplayer, like Call of Duty) or as co-op, with a new **Co-op** filter in the lists. A "Solo and online" game counts in both the Solo and Online filters, and keeps its time to beat.
 - New `.env` variables: `ROMM_URL`, `ROMM_TOKEN`, `WEBHOOK_TYPE`, `WEBHOOK_URL`, `WEBHOOK_EVENTS`.
 
 ### Improved

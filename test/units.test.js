@@ -38,6 +38,10 @@ test('notes: values are cleaned and bounded', () => {
   assert.equal(n.review.length, 2000);
   assert.equal(n.cover, null);
   assert.equal(notes.saveNote('steam-1', {}), null);
+  assert.equal(notes.saveNote('steam-2', { mode: 'both' }).mode, 'both', 'solo + online');
+  assert.equal(notes.saveNote('steam-2', { mode: 'coop' }).mode, 'coop');
+  assert.equal(notes.saveNote('steam-2', { mode: 'pvp', rating: 5 }).mode, null, 'unknown type refused');
+  notes.saveNote('steam-2', {});
 });
 
 test('settings: formats checked, secrets never returned', () => {

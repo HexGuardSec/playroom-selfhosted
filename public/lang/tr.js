@@ -142,6 +142,7 @@ export default {
   'err.password': 'Şifre çok kısa: en az 10 karakter.',
   'err.fields': 'Bu değerlerin biçimi beklenenden farklı: {list}.',
   'err.origin': 'İstek reddedildi: bu siteden gelmedi.',
+  'f.coop': 'Ortak oyun', 'note.both': 'Solo ve çevrimiçi', 'note.manualBoth': 'Elle solo ve çevrimiçi olarak işaretlendi', 'note.manualCoop': 'Elle ortak oyun olarak işaretlendi',
   'set.rommHelp': 'İsteğe bağlı: RomM sunucundaki oyunları gösterir. Adresini (örneğin http://192.168.1.20:8080) ve RomM’da yalnızca iki izinle (roms.read ve platforms.read) oluşturulmuş bir Client API Token gir. RomM varsayılan olarak tüm izinleri seçer, diğerlerinin işaretini kaldır. Playroom yalnızca oyunlarını ve platformlarını okur.',
   'set.rommUrl': 'RomM adresi',
   'set.rommToken': 'RomM Client API Token',

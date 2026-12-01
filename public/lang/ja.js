@@ -142,6 +142,7 @@ export default {
   'err.password': 'パスワードが短すぎます：10文字以上にしてください。',
   'err.fields': '次の値の形式が正しくありません：{list}',
   'err.origin': 'リクエストを拒否しました：このサイトからの送信ではありません。',
+  'f.coop': '協力プレイ', 'note.both': 'ソロとオンライン', 'note.manualBoth': '手動でソロとオンラインに設定', 'note.manualCoop': '手動で協力プレイに設定',
   'set.rommHelp': '任意：RomM サーバーのゲームを表示します。アドレス（例：http://192.168.1.20:8080）と、RomM で roms.read と platforms.read の 2 つの権限だけを付けて作成した Client API Token を入力してください。RomM は初期状態ですべての権限にチェックが入っているので、ほかは外してください。Playroom はゲームとプラットフォームを読み取るだけです。',
   'set.rommUrl': 'RomM のアドレス',
   'set.rommToken': 'RomM の Client API Token',

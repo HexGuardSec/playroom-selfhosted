@@ -85,11 +85,20 @@ const pctOf = (g) => {
 };
 const achWord = (g) => t(g.platform === 'playstation' ? 'ach.trophies' : 'ach.word');
 const noteOf = (g) => state.notes[g.id] || (g.altIds || []).map((id) => state.notes[id]).find(Boolean) || null;
-/** Online game: manual choice in the note, otherwise automatic detection */
+/** Game type: manual choice in the note (solo, online, both, coop), otherwise automatic detection */
+const MODES = ['solo', 'online', 'both', 'coop'];
+const MODE_LABEL = { solo: 'f.solo', online: 'f.online', both: 'note.both', coop: 'f.coop' };
+const MODE_TAG = { solo: 'note.manualSolo', online: 'note.manualOnline', both: 'note.manualBoth', coop: 'note.manualCoop' };
 const isOnline = (g) => {
   const m = noteOf(g)?.mode;
-  return m ? m === 'online' : g.online === true;
+  return m ? m === 'online' || m === 'both' : g.online === true;
 };
+/** Has a solo part (a campaign, for example), even if it also has an online mode */
+const isSolo = (g) => {
+  const m = noteOf(g)?.mode;
+  return m ? m === 'solo' || m === 'both' : g.online !== true;
+};
+const isCoop = (g) => noteOf(g)?.mode === 'coop';
 /** Cover and background picked by hand (in the notes) win over the automatic ones */
 function applyOverrides() {
   for (const g of state.lib.games) {
@@ -287,7 +296,7 @@ function renderHome() {
     recent.find((g) => g.hero) ||
     recent[0] ||
     [...games].sort((a, b) => (b.hours || 0) - (a.hours || 0))[0];
-  const top = games.filter((g) => g.hours && !isOnline(g)).sort((a, b) => b.hours - a.hours).slice(0, 6);
+  const top = games.filter((g) => g.hours && isSolo(g)).sort((a, b) => b.hours - a.hours).slice(0, 6);
   const maxH = top[0]?.hours || 1;
   const online = games.filter((g) => isOnline(g) && played(g)).sort((a, b) => (b.hours || 0) - (a.hours || 0));
   const onlineHours = online.reduce((sum, g) => sum + (g.hours || 0), 0);
@@ -660,7 +669,7 @@ const SORTS = {
   ttb: ['sort.ttb', (a, b) => (a.timeToBeat ?? 9999) - (b.timeToBeat ?? 9999)],
   title: ['sort.title', (a, b) => a.title.localeCompare(b.title, loc())],
 };
-const FILTERS = { all: 'f.all', solo: 'f.solo', online: 'f.online', played: 'f.played', completed: 'pct100', unplayed: 'f.unplayed' };
+const FILTERS = { all: 'f.all', solo: 'f.solo', online: 'f.online', coop: 'f.coop', played: 'f.played', completed: 'pct100', unplayed: 'f.unplayed' };
 
 const LIST_PAGES = {
   100: { title: 'list.doneTitle', color: 'var(--xp)', pick: (g) => g.completed, sort: 'recent' },
@@ -718,8 +727,9 @@ function renderList(key) {
     if (f === 'played') list = list.filter(played);
     if (f === 'completed') list = list.filter((g) => g.completed);
     if (f === 'unplayed') list = list.filter((g) => g.hours === 0);
-    if (f === 'solo') list = list.filter((g) => !isOnline(g));
+    if (f === 'solo') list = list.filter(isSolo);
     if (f === 'online') list = list.filter(isOnline);
+    if (f === 'coop') list = list.filter(isCoop);
     list.sort(SORTS[state.view.sort][1]);
     $('#count').textContent = t('list.count', { n: n(list.length) });
     $('#list').innerHTML = list.length
@@ -766,7 +776,7 @@ function emptyText(key, filtered) {
 // ---------- Game page ----------
 /** Average time to beat (IGDB) and how far the player is */
 function ttbBlock(g) {
-  if (isOnline(g)) return '';
+  if (isOnline(g) && !isSolo(g)) return '';
   const d = g.timeToBeatDetail || (g.timeToBeat ? { normally: g.timeToBeat } : null);
   if (!d || !(d.normally || d.hastily || d.completely)) {
     return `<div class="progress"><div class="progress-top"><b>${t('ttb.title')}</b><span>${t('ttb.unknown')}</span></div>
@@ -807,8 +817,7 @@ function noteBlock(g) {
       </div>
       <label class="field"><span>${t('note.type')}</span><select class="select" name="mode">
         <option value="">${t('note.auto', { x: t(g.online === true ? 'note.detOnline' : g.online === false ? 'note.detSolo' : 'note.detNone') })}</option>
-        <option value="solo" ${v.mode === 'solo' ? 'selected' : ''}>${t('f.solo')}</option>
-        <option value="online" ${v.mode === 'online' ? 'selected' : ''}>${t('f.online')}</option></select></label>
+        ${MODES.map((k) => `<option value="${k}" ${v.mode === k ? 'selected' : ''}>${t(MODE_LABEL[k])}</option>`).join('')}</select></label>
       <label class="field"><span>${t('note.mine')}</span><textarea class="select" name="review" rows="4" maxlength="2000" placeholder="${esc(t('note.ph'))}">${esc(v.review || '')}</textarea></label>
       <p class="form-error" id="noteError" hidden></p>
       <div class="reel-actions"><button class="btn" type="submit">${t('btn.save')}</button><button class="btn ghost" type="button" id="noteCancel">${t('btn.cancel')}</button></div>
@@ -821,7 +830,7 @@ function noteBlock(g) {
       ${nt.tier ? `<span class="tier-badge big t-${nt.tier}">${nt.tier}</span>` : ''}
       ${nt.rating !== null ? `<span class="rating">${n1(nt.rating)}<small>/10</small></span>` : ''}
       ${nt.status ? `<span class="tag">${statusLabel(nt.status)}</span>` : ''}
-      ${nt.mode ? `<span class="tag">${t(nt.mode === 'online' ? 'note.manualOnline' : 'note.manualSolo')}</span>` : ''}
+      ${MODE_TAG[nt.mode] ? `<span class="tag">${t(MODE_TAG[nt.mode])}</span>` : ''}
     </div>
     ${nt.review ? `<p class="note">${esc(nt.review)}</p>` : ''}
   </div>`;
@@ -853,6 +862,7 @@ function drawGame(g) {
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);
   if (isOnline(g)) tags.push(`<span class="tag online">${GLOBE}${t('f.online')}</span>`);
+  if (isCoop(g)) tags.push(`<span class="tag online">${t('f.coop')}</span>`);
   if (g.completed) tags.push(`<span class="tag gold">${esc(g.completedAt ? t('gp.doneOn', { date: date(g.completedAt) }) : t('gp.done'))}</span>`);
   if (tr?.platinum) tags.push(`<span class="tag gold">${t('gp.plat')}</span>`);
 

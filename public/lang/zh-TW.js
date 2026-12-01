@@ -142,6 +142,7 @@ export default {
   'err.password': '密碼太短：至少 10 個字元。',
   'err.fields': '以下內容格式不正確：{list}。',
   'err.origin': '請求遭拒：並非來自本網站。',
+  'f.coop': '合作', 'note.both': '單人與線上', 'note.manualBoth': '手動標記為單人與線上', 'note.manualCoop': '手動標記為合作',
   'set.rommHelp': '選填：顯示你的 RomM 伺服器中的遊戲。填入它的位址（例如 http://192.168.1.20:8080），以及在 RomM 中只勾選 roms.read 和 platforms.read 兩個權限建立的 Client API Token。RomM 預設會勾選所有權限，請取消其他權限。Playroom 只會讀取你的遊戲和平台。',
   'set.rommUrl': 'RomM 位址',
   'set.rommToken': 'RomM Client API Token',

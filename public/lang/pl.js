@@ -142,6 +142,7 @@ export default {
   'err.password': 'Hasło jest za krótkie: co najmniej 10 znaków.',
   'err.fields': 'Te wartości mają nieoczekiwany format: {list}.',
   'err.origin': 'Żądanie odrzucone: nie pochodzi z tej strony.',
+  'f.coop': 'Kooperacja', 'note.both': 'Solo i online', 'note.manualBoth': 'Ręcznie oznaczono jako solo i online', 'note.manualCoop': 'Ręcznie oznaczono jako kooperację',
   'set.rommHelp': 'Opcjonalnie: pokazuje gry z Twojego serwera RomM. Podaj jego adres (na przykład http://192.168.1.20:8080) i Client API Token utworzony w RomM tylko z dwoma uprawnieniami: roms.read i platforms.read. RomM domyślnie zaznacza wszystkie uprawnienia, więc odznacz pozostałe. Playroom tylko odczytuje gry i platformy.',
   'set.rommUrl': 'Adres RomM',
   'set.rommToken': 'Client API Token RomM',
