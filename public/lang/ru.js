@@ -1,4 +1,5 @@
 export default {
+  'deck.verified': 'Проверено на Deck', 'deck.playable': 'Играбельно на Deck', 'deck.unsupported': 'Не поддерживается на Deck',
   'f.linux': 'Работает на Linux',
   'nav.status': 'Статусы', 'stview.intro': 'Игры, которые вы отметили сами, отдельно от счётчика достижений на 100 %.', 'stview.emptyT': 'Нет игр с этим статусом', 'stview.empty': 'Откройте игру, оцените её и выберите статус.',
   'nav.home': 'Главная', 'nav.activity': 'Активность', 'nav.pile': 'Куча позора', 'nav.notes': 'Мои оценки', 'nav.online': 'Онлайн', 'nav.hidden': 'Скрытые', 'nav.platforms': 'Платформы',

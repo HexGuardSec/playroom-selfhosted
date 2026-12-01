@@ -1,4 +1,5 @@
 export default {
+  'deck.verified': 'Deck 確認済み', 'deck.playable': 'Deck プレイ可能', 'deck.unsupported': 'Deck 非対応',
   'f.linux': 'Linux対応',
   'nav.status': 'ステータス', 'stview.intro': '自分で設定したステータス別のゲーム一覧です。実績100%の集計とは別です。', 'stview.emptyT': 'このステータスのゲームはありません', 'stview.empty': 'ゲームを開いて評価し、ステータスを選んでください。',
   'nav.home': 'ホーム', 'nav.activity': 'アクティビティ', 'nav.pile': '積みゲー', 'nav.notes': 'マイ評価', 'nav.online': 'オンライン', 'nav.hidden': '非表示', 'nav.platforms': 'プラットフォーム',

@@ -31,6 +31,8 @@ export function buildDemoLibrary(config) {
   // Native systems as listed by the Steam store (checked December 2026)
   const MAC = [1086940, 367520, 413150, 1145360, 504230, 646570, 1091500, 588650, 105600, 1794680, 435150, 268910, 632470, 252490];
   const LINUX = [367520, 413150, 620, 504230, 646570, 588650, 105600, 220, 730];
+  // Valve's Steam Deck verdicts (checked December 2026); the others are verified
+  const DECK = { 252490: 'unsupported', 1172470: 'unsupported', 1174180: 'playable', 730: 'playable' };
   const ONLINE = [230410, 252490, 730, 252950, 1172470];
   const TTB = { 1174180: 50, 990080: 26, 435150: 60, 268910: 11, 220: 13, 2050650: 16, 632470: 22, 230410: null };
   steam.forEach(([appid, title, hours, total, unlocked], i) => {
@@ -38,6 +40,7 @@ export function buildDemoLibrary(config) {
     games.push({
       id: `steam-${appid}`, platform: 'steam', system: 'PC', title, ...steamCover(appid),
       os: ['windows', MAC.includes(appid) && 'mac', LINUX.includes(appid) && 'linux'].filter(Boolean),
+      deck: DECK[appid] || 'verified',
       hours, recentHours: i < 3 ? Math.round(r() * 12) : 0, lastPlayed: hours ? daysAgo(i * 9 + Math.round(r() * 5)) : null,
       achievements: total ? { unlocked, total, percent: pct } : null, completed: pct === 100,
       ...(appid === 632470 ? { lastPlayed: daysAgo(260) } : {}),

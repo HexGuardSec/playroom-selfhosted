@@ -29,6 +29,10 @@ export function osFromPlatforms(p) {
   return os.length ? os : null;
 }
 
+// Valve's Steam Deck verdict; 0 or missing means not tested
+const DECK = { 1: 'unsupported', 2: 'playable', 3: 'verified' };
+export const deckFromPlatforms = (p) => DECK[p?.steam_deck_compat_category] ?? null;
+
 /**
  * Gets the exact names of the official artwork (cover, banner, logo) from IStoreBrowseService.
  * Since 2024, new games use hashed URLs: the "classic" URLs sometimes return 404.
@@ -52,6 +56,7 @@ async function fetchAssets(apiKey, appids) {
       out.set(item.appid, {
         online: detectOnline(item),
         os: osFromPlatforms(item.platforms),
+        deck: deckFromPlatforms(item.platforms),
         cover: url(a?.library_capsule_2x || a?.library_capsule),
         header: url(a?.header),
         hero: url(a?.library_hero_2x || a?.library_hero),
@@ -132,6 +137,7 @@ export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPl
       title: g.name,
       online: a.online ?? null,
       os: a.os ?? null,
+      deck: a.deck ?? null,
       cover: a.cover || `${CDN}/${g.appid}/library_600x900.jpg`,
       coverFallback: a.header || `${CDN}/${g.appid}/header.jpg`,
       hero: a.hero || `${CDN}/${g.appid}/library_hero.jpg`,

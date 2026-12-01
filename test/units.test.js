@@ -292,3 +292,10 @@ test('Steam systems: only native support is kept, unknown stays empty', async ()
   assert.equal(runsOnLinux({}), false);
   assert.deepEqual(osLabels({ os: ['windows', 'mac', 'linux', 'amiga'] }), ['Windows', 'macOS', 'Linux']);
 });
+
+test('Steam Deck verdict: Valve categories 1 to 3, anything else is unknown', async () => {
+  const { deckFromPlatforms } = await import('../src/connectors/steam.js');
+  const of = (c) => deckFromPlatforms({ steam_deck_compat_category: c });
+  assert.deepEqual([of(3), of(2), of(1)], ['verified', 'playable', 'unsupported']);
+  assert.deepEqual([of(0), of(9), of(undefined), deckFromPlatforms(undefined)], [null, null, null, null]);
+});

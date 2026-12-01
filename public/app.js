@@ -195,7 +195,7 @@ function tile(g, opts = {}) {
     ${caseArt(g, opts)}
     <div class="tile-name">${esc(g.title)}</div>
     <div class="tile-sub">${sub.join('')}</div>
-    ${g.os ? `<div class="tile-os">${osLabels(g).map((o) => `<span>${o}</span>`).join('')}</div>` : ''}
+    ${g.os || g.deck ? `<div class="tile-os">${osLabels(g).map((o) => `<span>${o}</span>`).join('')}${g.deck ? `<span class="deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>` : ''}</div>` : ''}
   </button>`;
 }
 const SCORE_ICONS = {
@@ -887,6 +887,7 @@ function drawGame(g) {
   // "PC (Windows)" says nothing more next to the store; an emulated system (Nintendo 64…) does
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
   for (const o of osLabels(g)) tags.push(`<span class="tag">${o}</span>`);
+  if (g.deck) tags.push(`<span class="tag deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);
   if (isOnline(g)) tags.push(`<span class="tag online">${GLOBE}${t('f.online')}</span>`);
   if (isCoop(g)) tags.push(`<span class="tag online">${t('f.coop')}</span>`);
