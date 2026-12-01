@@ -1,5 +1,6 @@
 // Playroom front end: plain JavaScript, no framework
 import { t, LANGS, getLang, setLang, initLang } from './i18n.js';
+import { groupByStatus, VIEW_STATUSES } from './status.js';
 
 const PLATFORMS = {
   // Category of the top bar: PlayStation, Xbox and Nintendo in one tab
@@ -44,7 +45,7 @@ const groupOf = (g) => Object.keys(GROUPS).find((k) => GROUPS[k].members.include
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 const statusLabel = (k) => t(`status.${k}`);
-const EXTRA_PAGES = { activite: 'nav.activity', pile: 'nav.pile', notes: 'nav.notes' };
+const EXTRA_PAGES = { statuts: 'nav.status', activite: 'nav.activity', pile: 'nav.pile', notes: 'nav.notes' };
 const GLOBE = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 
 const state = { me: null, lib: null, notes: {}, activity: null, presence: null, featured: null, view: {}, editing: false };
@@ -632,6 +633,28 @@ function renderNotes() {
     </div>`;
 }
 
+/** Games by manual status; #/statuts/<status> */
+function renderStatus(sub) {
+  const groups = groupByStatus(state.lib.games, noteOf);
+  const current = VIEW_STATUSES.includes(sub) ? sub : VIEW_STATUSES.find((s) => groups[s].length) || VIEW_STATUSES[0];
+  const list = groups[current];
+  app.innerHTML = `
+    <section class="page-head wrap"><h1>${t('nav.status')}</h1><p>${t('stview.intro')}</p></section>
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="${esc(t('note.status'))}">${VIEW_STATUSES.map((s) => `<button data-status="${s}" aria-pressed="${s === current}">${statusLabel(s)} (${n(groups[s].length)})</button>`).join('')}</div>
+        <span class="count">${t('list.count', { n: n(list.length) })}</span>
+      </div>
+      ${list.length ? `<div class="grid">${list.map((g) => tile(g, { store: true })).join('')}</div>`
+        : `<div class="empty"><strong>${t('stview.emptyT')}</strong>${t('stview.empty')}</div>`}
+    </div>`;
+  app.querySelectorAll('[data-status]').forEach((b) => b.addEventListener('click', () => {
+    history.replaceState(null, '', `#/statuts/${b.dataset.status}`);
+    chrome();
+    renderStatus(b.dataset.status);
+  }));
+}
+
 function renderHidden() {
   const list = state.lib.hiddenGames || [];
   app.innerHTML = `
@@ -1212,7 +1235,7 @@ function chrome() {
   $('#tabs').innerHTML =
     tabs.map((tab) => (GROUPS[tab[0]] ? groupTab(tab, route) : tabLink(tab))).join('') +
     '<span class="tab-sep" aria-hidden="true"></span>' +
-    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route === href ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
+    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route === href || route.startsWith(`${href}/`) ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
     ((lib.hiddenGames || []).length ? `<a class="tab" href="#/masques" ${route === 'masques' ? 'aria-current="page"' : ''}>${t('nav.hidden')}<span class="n">${n(lib.hiddenGames.length)}</span></a>` : '');
 
   const notes = [];
@@ -1294,6 +1317,7 @@ function renderPage() {
   } else if (PLATFORMS[r] || LIST_PAGES[r]) renderList(r);
   else if (r === 'activite') renderActivity();
   else if (r === 'pile') renderPile();
+  else if (base === 'statuts') renderStatus(sub);
   else if (r === 'notes') renderNotes();
   else if (r === 'masques') renderHidden();
   else if (r === 'settings') renderSettings();

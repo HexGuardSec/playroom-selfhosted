@@ -1,4 +1,5 @@
 export default {
+  'nav.status': 'Statussen', 'stview.intro': 'De games die je zelf hebt gemarkeerd, los van de 100 %-telling.', 'stview.emptyT': 'Geen game met deze status', 'stview.empty': 'Open een game, beoordeel die en kies een status.',
   'nav.home': 'Start', 'nav.activity': 'Activiteit', 'nav.pile': 'Stapel der schande', 'nav.notes': 'Mijn cijfers', 'nav.online': 'Online', 'nav.hidden': 'Verborgen', 'nav.platforms': 'Platforms',
   'lang': 'Taal', 'pct100': '100%',
   'status.todo': 'Nog spelen', 'status.playing': 'Bezig', 'status.done': 'Uitgespeeld', 'status.dropped': 'Gestopt', 'status.ignored': 'Van de stapel',

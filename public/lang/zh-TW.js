@@ -1,4 +1,5 @@
 export default {
+  'nav.status': '狀態', 'stview.intro': '你手動標記的遊戲，與 100% 成就統計分開。', 'stview.emptyT': '沒有此狀態的遊戲', 'stview.empty': '開啟遊戲頁面，評價並選擇狀態。',
   'nav.home': '首頁', 'nav.activity': '動態', 'nav.pile': '遊戲庫存', 'nav.notes': '我的評分', 'nav.online': '線上', 'nav.hidden': '已隱藏', 'nav.platforms': '平台',
   'lang': '語言', 'pct100': '100%',
   'status.todo': '待玩', 'status.playing': '遊玩中', 'status.done': '已破關', 'status.dropped': '已放棄', 'status.ignored': '移出庫存',

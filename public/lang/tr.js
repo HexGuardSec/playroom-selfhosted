@@ -1,4 +1,5 @@
 export default {
+  'nav.status': 'Durumlar', 'stview.intro': 'Kendi işaretlediğin oyunlar; %100 başarım sayımından ayrıdır.', 'stview.emptyT': 'Bu durumda oyun yok', 'stview.empty': 'Bir oyunu aç, puanla ve bir durum seç.',
   'nav.home': 'Ana sayfa', 'nav.activity': 'Etkinlik', 'nav.pile': 'Utanç yığını', 'nav.notes': 'Puanlarım', 'nav.online': 'Çevrim içi', 'nav.hidden': 'Gizli', 'nav.platforms': 'Platformlar',
   'lang': 'Dil', 'pct100': '%100',
   'status.todo': 'Oynanacak', 'status.playing': 'Oynanıyor', 'status.done': 'Bitirildi', 'status.dropped': 'Bırakıldı', 'status.ignored': 'Yığından çıkarıldı',

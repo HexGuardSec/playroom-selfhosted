@@ -23,6 +23,7 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 - **Activité** : calendrier façon GitHub, heures par semaine, séries et jeux du mois.
 - **Pile de la honte** : les jeux achetés jamais lancés, leur durée pour les finir, et une roue pour choisir quoi lancer ce soir.
 - **Notes** : tier list de S à D, note sur 10 et avis.
+- **Statuts** : tous les jeux marqués En cours, Terminé, À faire ou Abandonné, à part du compteur 100 %.
 - **Notifications** : nouveaux succès, platines, jeux à 100 % et échecs de synchronisation envoyés sur Discord, ntfy, Gotify ou n'importe quel webhook.
 - **Tes données restent à toi** : export JSON ou CSV, et une sauvegarde en un seul fichier à restaurer sur un nouveau serveur.
 - **En train de jouer** : un badge en direct quand tu joues sur Steam, PlayStation ou Xbox.

@@ -1,4 +1,5 @@
 export default {
+  'nav.status': 'Statusy', 'stview.intro': 'Gry oznaczone przez ciebie, niezależnie od licznika osiągnięć 100 %.', 'stview.emptyT': 'Brak gier z tym statusem', 'stview.empty': 'Otwórz grę, oceń ją i wybierz status.',
   'nav.home': 'Start', 'nav.activity': 'Aktywność', 'nav.pile': 'Kupka wstydu', 'nav.notes': 'Moje oceny', 'nav.online': 'Online', 'nav.hidden': 'Ukryte', 'nav.platforms': 'Platformy',
   'lang': 'Język', 'pct100': '100%',
   'status.todo': 'Do zagrania', 'status.playing': 'W trakcie', 'status.done': 'Ukończona', 'status.dropped': 'Porzucona', 'status.ignored': 'Poza kupką',

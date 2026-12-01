@@ -263,3 +263,19 @@ test('update check: reads the latest release tag, ignores bad answers, sends no 
   u._setLatest(u.CURRENT);
   assert.equal(u.updateInfo().available, false);
 });
+
+test('status view: games grouped by manual status, latest change first, ignored left out', async () => {
+  const { groupByStatus } = await import('../public/status.js');
+  const games = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }, { id: 'e', completed: true }];
+  const notes = {
+    a: { status: 'done', updatedAt: '2026-01-01' },
+    b: { status: 'done', updatedAt: '2026-02-01' },
+    c: { status: 'ignored' },
+    d: { status: 'playing' },
+  };
+  const out = groupByStatus(games, (g) => notes[g.id]);
+  assert.deepEqual(Object.keys(out), ['playing', 'done', 'todo', 'dropped']);
+  assert.deepEqual(out.done.map((g) => g.id), ['b', 'a']);
+  assert.deepEqual(out.playing.map((g) => g.id), ['d']);
+  assert.deepEqual([out.todo, out.dropped], [[], []]);
+});

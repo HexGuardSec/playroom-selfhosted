@@ -1,4 +1,5 @@
 export default {
+  'nav.status': 'Stati', 'stview.intro': 'I giochi che hai segnato tu, separati dal conteggio degli obiettivi al 100 %.', 'stview.emptyT': 'Nessun gioco con questo stato', 'stview.empty': 'Apri un gioco, valutalo e scegli uno stato.',
   'nav.home': 'Home', 'nav.activity': 'Attività', 'nav.pile': 'Pila della vergogna', 'nav.notes': 'I miei voti', 'nav.online': 'Online', 'nav.hidden': 'Nascosti', 'nav.platforms': 'Piattaforme',
   'lang': 'Lingua', 'pct100': '100%',
   'status.todo': 'Da giocare', 'status.playing': 'In corso', 'status.done': 'Finito', 'status.dropped': 'Abbandonato', 'status.ignored': 'Fuori dalla pila',
