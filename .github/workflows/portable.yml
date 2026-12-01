@@ -1,0 +1,30 @@
+name: Portable archives
+
+# Builds the Windows and Linux archives. They are not published automatically:
+# the maintainer downloads, checks and attaches them to the release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - run: node scripts/build-portable.mjs windows linux
+      - run: cd dist && sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playroom-portable
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt

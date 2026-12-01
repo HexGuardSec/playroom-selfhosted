@@ -1444,6 +1444,12 @@ function renderSetup() {
   $('#live').hidden = true;
   $('#account').innerHTML = '';
   const st = (state.setup ??= { step: 1, values: {}, invalid: [], error: null });
+  // Portable version: the launcher passes the setup code in the address; remove it at once
+  const given = location.hash.match(/^#setup=([A-Z0-9]{4}-[A-Z0-9]{4})$/);
+  if (given) {
+    st.values.code = given[1];
+    history.replaceState(null, '', location.pathname);
+  }
   const v = st.values;
   const steps = [t('setup.step1'), t('setup.step2'), t('setup.step3')];
   const configured = Object.fromEntries(Object.entries(state.me.configured || {}).map(([k, set]) => [k, { set, hint: '' }]));
