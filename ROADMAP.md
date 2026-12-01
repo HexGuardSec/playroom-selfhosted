@@ -25,7 +25,7 @@ Each release is tracked by a GitHub milestone of the same name.
 - **Windows, macOS and Linux badges** on Steam games ([#9](https://github.com/HexGuardSec/playroom-selfhosted/issues/9)), from the Steam store data, with a "plays on Linux" filter.
 - **ProtonDB rating and Steam Deck status** for Steam games ([#10](https://github.com/HexGuardSec/playroom-selfhosted/issues/10)): how well each game runs on Linux through Proton (platinum to borked) and Valve's Steam Deck verdict. ProtonDB has no official API, so this stays optional, cached, and the rest of Playroom keeps working if it stops answering.
 
-## 2.3 — more platforms and the museum (February 2027)
+## 2.3 — more platforms and the museum (January 2027)
 
 - **One game, every platform** ([#7](https://github.com/HexGuardSec/playroom-selfhosted/issues/7)): the same game owned on several platforms gets a single card and page (for example "Minecraft"), with one row per version (Xbox 360, Bedrock, Java, Android) showing its own playtime and achievements, and the totals on top. Versions are grouped through IGDB, with a "group with…" button to fix mistakes. A "Mobile / other" section, filled by hand like Nintendo, covers versions that have no API.
 - **RetroAchievements**, through its official public API.
