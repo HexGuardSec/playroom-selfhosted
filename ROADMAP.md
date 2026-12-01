@@ -10,17 +10,17 @@ Each release is tracked by a GitHub milestone of the same name.
 - **Project policies**: privacy notice, legal notice, code of conduct, support guide (done in this release).
 - **Repository protections** (done): no force push or deletion on `main`, protected release tags, secret scanning with push protection.
 
-## 2.1 — notifications and data portability (December 2026)
+## 2.1 — notifications and data portability (released 1 December 2026)
 
 - **Notifications by webhook** (Discord, ntfy, Gotify or any URL): new trophy or achievement, platinum or 100 %, game finished, sync failure. Webhook URLs are stored like API keys: never logged, never returned by the API.
 - **Export** the whole collection to JSON and CSV from the Settings page: your data must stay yours.
 - **Backup and restore** of the `data/` folder from the Settings page, with a clear warning that the archive contains API keys.
 - **Import from Playnite**: read the file produced by Playnite's library exporter (titles, platforms, playtime, completion status). Covers are fetched by Playroom from IGDB or Steam, never copied from Playnite. Playroom stays independent from Playnite.
-- **RomM connector** ([#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6), requested by the community): enter your RomM URL and a read-only Client API Token in Settings, and Playroom syncs your RomM games and platforms with their covers, with a manual "Sync" button and a clear message when the connection fails. The token is stored like the other API keys. Aiming for 2.1; if it runs into problems, it ships in 2.2 at the latest.
+- **RomM connector** ([#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6), requested by the community): enter your RomM URL and a read-only Client API Token in Settings, and Playroom syncs your RomM games and platforms with their covers, with a manual "Sync" button and a clear message when the connection fails. The token is stored like the other API keys. Shipped in 2.1.
 
-## 2.2 — the collection itself (January 2027)
+## 2.2 — the collection itself (mid-December 2026)
 
-- **Game status**: playing, finished, 100 %, dropped, on hold, with the date it changed.
+- **Game status** ([#11](https://github.com/HexGuardSec/playroom-selfhosted/issues/11), requested by the community): a view or filter listing every game you marked Playing, Finished, To play or Dropped, separate from the 100 % achievements count, with the date the status changed.
 - **Physical copies**: box, cartridge or disc, edition, condition, where it is stored. Fits the "museum" idea.
 - **Wishlist** and a "next up" list for the backlog.
 - **Year in review** page: hours played, games finished, most played platform, best month.
