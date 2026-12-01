@@ -26,6 +26,7 @@ Your server contacts these services only to fetch **your own** data, with the ke
 | IGDB (Twitch) | covers and time to beat | `api.igdb.com`, `id.twitch.tv`, `images.igdb.com` |
 | RomM (your own server) | your ROM list and covers, only if you set it up | the address you enter |
 | Notification service | the messages you turned on (Discord, ntfy, Gotify or your own webhook), only if you set it up | the address you enter |
+| GitHub | once a day, check whether a newer Playroom release exists (no data about you or your collection is sent; turn it off with `UPDATE_CHECK=false`) | `api.github.com` |
 
 Each of these services applies its own privacy policy to those requests. A notification contains game names, achievement counts and the name of a platform that failed to sync, never a key.
 
@@ -33,7 +34,7 @@ Each of these services applies its own privacy policy to those requests. A notif
 
 - Pages, scripts, styles and covers proxied by your server.
 - Some covers directly from the Steam and IGDB image servers.
-- Nothing else: since version 2.0.2 the fonts (Chakra Petch and Barlow, SIL Open Font License) are served by your own server. No request goes to Google or any font service.
+- Nothing else. Links to nillume.com (Settings › About) open only when you click them, and carry `?ref=playroom` so the site can count visits coming from Playroom. Since version 2.0.2 the fonts (Chakra Petch and Barlow, SIL Open Font License) are served by your own server. No request goes to Google or any font service.
 
 Playroom sets a single cookie: the owner's `HttpOnly`, `SameSite=Strict` session cookie, only after sign-in. There are no tracking or advertising cookies, so no cookie banner is needed.
 

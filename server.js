@@ -17,6 +17,7 @@ import { demoNotes, demoPresence } from './src/demo.js';
 import { buildJsonExport, buildCsvExport, buildBackup, restoreBackup } from './src/portability.js';
 import { send as sendWebhook } from './src/notify.js';
 import { parsePlayniteFile, saveImport, readImport, removeImport, MAX_FILE as PLAYNITE_MAX } from './src/connectors/playnite.js';
+import { startUpdateCheck, updateInfo } from './src/updates.js';
 
 const APP_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -258,7 +259,8 @@ async function handle(req, res) {
       const setup = !config.demo && !auth.hasAccount();
       // During setup: which keys the .env file already provides (booleans only)
       const configured = setup ? Object.fromEntries(Object.entries(publicSettings()).filter(([, v]) => v?.set !== undefined).map(([k, v]) => [k, v.set])) : undefined;
-      return json(res, 200, { setup, user, demo: config.demo, visibility: config.visibility, configured });
+      // Version and update status: owner only
+      return json(res, 200, { setup, user, demo: config.demo, visibility: config.visibility, configured, update: user ? updateInfo() : undefined });
     }
     if (m === 'POST' && (pathname === '/api/setup' || pathname === '/api/login')) {
       const ip = clientIp(req);
@@ -528,6 +530,7 @@ if (config.demo) {
   firstSync.then(tick);
   setInterval(tick, Math.max(30, config.presenceIntervalSec) * 1000).unref();
 }
+startUpdateCheck();
 if (config.syncIntervalHours > 0) {
   setInterval(() => runSync().catch((e) => log('sync', e.message)), config.syncIntervalHours * 3600_000).unref();
 }
