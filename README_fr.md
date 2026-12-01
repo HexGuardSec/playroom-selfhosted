@@ -8,7 +8,7 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 
 **[▶ Essayer la démo en ligne](https://hexguardsec.github.io/playroom-selfhosted/)** · **[💬 Donner ton avis sur nillume.com](https://nillume.com/fr/projets#comments-playroom)** · [English](README.md) · [Discord](https://discord.gg/xy9nYXxRvW)
 
-[![Visite de Playroom : accueil, fiche de jeu, bibliothèque, activité, pile de la honte, classement](docs/screenshots/tour.gif)](https://hexguardsec.github.io/playroom-selfhosted/)
+[![Visite de Playroom : accueil, menu des catégories, PC, émulateurs, consoles, fiche de jeu, activité, pile de la honte, classement](docs/screenshots/tour.gif)](https://hexguardsec.github.io/playroom-selfhosted/)
 
 </div>
 

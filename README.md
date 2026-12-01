@@ -16,7 +16,7 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 
 **[▶ Try the live demo](https://hexguardsec.github.io/playroom-selfhosted/)** · **[💬 Give your feedback on nillume.com](https://nillume.com/projects#comments-playroom)** · [Français](README_fr.md)
 
-[![Tour of Playroom: home, game page, library, activity, pile of shame, ratings](docs/screenshots/tour.gif)](https://hexguardsec.github.io/playroom-selfhosted/)
+[![Tour of Playroom: home, category menu, PC, emulators, consoles, game page, activity, pile of shame, ratings](docs/screenshots/tour.gif)](https://hexguardsec.github.io/playroom-selfhosted/)
 
 </div>
 
