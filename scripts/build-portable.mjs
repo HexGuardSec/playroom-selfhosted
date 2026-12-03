@@ -19,6 +19,9 @@ const TARGETS = {
   linux: { node: `node-v${NODE_VERSION}-linux-x64`, archive: 'tar.gz', binary: 'bin/node', runtime: 'node' },
 };
 
+/** Windows batch files need CRLF line ends, whatever the checkout used */
+export const toCrlf = (text) => text.replace(/\r?\n/g, '\r\n');
+
 export function checksumFor(shasums, name) {
   const line = shasums.split('\n').map((l) => l.trim().split(/\s+/)).find(([, file]) => file === name);
   if (!line) throw new Error(`No checksum published for ${name}`);
@@ -63,6 +66,9 @@ async function build(name, out, version, shasums) {
   copy('portable/launcher.js', path.join(dir, 'app', 'portable', 'launcher.js'));
   for (const f of ['GUIDE.md', 'GUIDE_fr.md']) copy(`portable/${f}`, path.join(dir, f));
   copy(`portable/${name}`, dir);
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.cmd'))) {
+    fs.writeFileSync(path.join(dir, f), toCrlf(fs.readFileSync(path.join(dir, f), 'utf8')));
+  }
   if (name === 'linux') for (const f of ['playroom.sh', 'runtime/node']) fs.chmodSync(path.join(dir, f), 0o755);
 
   const archive = path.join(out, `${folder}.${target.archive}`);

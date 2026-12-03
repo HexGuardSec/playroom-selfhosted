@@ -44,7 +44,8 @@ test('launcher: a busy port is skipped', async () => {
 });
 
 test('build: a download must match the published SHA-256', async () => {
-  const { checksumFor, verify } = await import('../scripts/build-portable.mjs');
+  const { checksumFor, verify, toCrlf } = await import('../scripts/build-portable.mjs');
+  assert.equal(toCrlf('a\nb\r\nc'), 'a\r\nb\r\nc');
   const sums = `${'a'.repeat(64)}  node-v1-linux-x64.tar.gz\n${'b'.repeat(64)}  node-v1-win-x64.zip\n`;
   assert.equal(checksumFor(sums, 'node-v1-win-x64.zip'), 'b'.repeat(64));
   assert.throws(() => checksumFor(sums, 'node-v1-win-x64.7z'));
