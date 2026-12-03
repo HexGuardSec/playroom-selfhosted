@@ -4,10 +4,10 @@
 
 | Version | Security fixes |
 |---|---|
-| 2.0.x (latest) | Yes |
+| 2.1.x (latest) | Yes |
 | 1.x and older | No |
 
-Only the latest release receives security fixes. Update with `docker compose pull && docker compose up -d`.
+Only the latest release receives security fixes. Update with `docker compose pull && docker compose up -d`, or with **Update** in the portable version.
 
 ## Reporting a vulnerability
 

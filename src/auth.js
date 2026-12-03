@@ -40,7 +40,9 @@ export function getSetupCode() {
   if (!setupCode) {
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const pick = () => Array.from(crypto.randomBytes(4), (b) => alphabet[b % alphabet.length]).join('');
-    setupCode = `${pick()}-${pick()}`;
+    // The portable launcher chooses the code itself, to pre-fill the setup page
+    const given = (process.env.SETUP_CODE || '').trim().toUpperCase();
+    setupCode = /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(given) ? given : `${pick()}-${pick()}`;
   }
   return setupCode;
 }

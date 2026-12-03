@@ -14,6 +14,10 @@ Everything lives in the `data/` folder on your server:
 
 Nothing is sent anywhere else by Playroom itself. Back up and protect this folder: it contains secrets. The same goes for the backup file downloaded from **Settings › Your data**: it contains your API keys. The JSON and CSV exports do not.
 
+## Portable version
+
+On Windows and Linux, the portable version runs on your computer only (`127.0.0.1`, never the network). Your data is in `%LOCALAPPDATA%Playroom` (Windows) or `~/.local/share/playroom` (Linux), outside the program folder, so an update never touches it. **Update** downloads a release from `github.com` and checks its signature before installing; it sends nothing about you.
+
 ## Who your installation talks to
 
 Your server contacts these services only to fetch **your own** data, with the keys you provided:

@@ -47,11 +47,18 @@ function writeFile(data) {
 let envDefaults = null;
 
 /** At startup: values saved from the site take precedence over .env */
+/** Same format rules for what is typed in Settings and for what a restored file contains */
+function acceptable(key, f, v) {
+  return v === '' ? f.type !== 'enum' && key !== 'museumName'
+    : f.type === 'enum' ? f.values.includes(v)
+    : (!f.max || v.length <= f.max) && (!f.pattern || f.pattern.test(v));
+}
+
 export function loadSettings() {
   envDefaults ??= Object.fromEntries(Object.entries(FIELDS).map(([key, f]) => [key, f.get()]));
   for (const [key, f] of Object.entries(FIELDS)) f.set(envDefaults[key]);
   const data = readFile();
-  for (const [key, f] of Object.entries(FIELDS)) if (typeof data[key] === 'string') f.set(data[key]);
+  for (const [key, f] of Object.entries(FIELDS)) if (typeof data[key] === 'string' && acceptable(key, f, data[key])) f.set(data[key]);
   if (!data.widgetKey) {
     data.widgetKey = crypto.randomBytes(18).toString('base64url');
     writeFile(data);
@@ -76,11 +83,7 @@ export function updateSettings(input = {}) {
       continue;
     }
     const v = raw.replace(/[\u0000-\u001f\u007f]/g, '').trim();
-    const ok =
-      v === '' ? f.type !== 'enum' && key !== 'museumName'
-      : f.type === 'enum' ? f.values.includes(v)
-      : (!f.max || v.length <= f.max) && (!f.pattern || f.pattern.test(v));
-    if (!ok) invalid.push(key);
+    if (!acceptable(key, f, v)) invalid.push(key);
     else next[key] = v;
   }
   if (invalid.length) return invalid;
