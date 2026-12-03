@@ -15,6 +15,7 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: windows-latest, target: windows }
@@ -27,7 +28,7 @@ jobs:
           node-version: 24
       - run: node scripts/build-portable.mjs ${{ matrix.target }}
       - shell: bash
-        run: cd dist && sha256sum *.zip *.tar.gz 2>/dev/null > SHA256SUMS-${{ matrix.target }}.txt
+        run: cd dist && sha256sum Playroom-*-${{ matrix.target }}-x64.* > SHA256SUMS-${{ matrix.target }}.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: playroom-portable-${{ matrix.target }}
