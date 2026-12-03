@@ -144,3 +144,7 @@ Playroom a été développé avec une aide importante d'un assistant IA. [AI-DEC
 [GNU AGPL v3.0](LICENSE). Tu peux utiliser, étudier, modifier et partager Playroom. Si tu fais tourner une version modifiée pour d'autres personnes, y compris en ligne, tu dois publier tes modifications sous la même licence.
 
 Playroom est un projet indépendant, sans lien avec Valve, Sony Interactive Entertainment, Microsoft, Nintendo, Twitch ou Playnite. Les noms, jaquettes et logos des jeux appartiennent à leurs propriétaires.
+
+## Politique de signature de code (Code signing policy)
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (candidature en cours : les téléchargements ne sont pas encore signés). Rôles et détails : [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md). Vie privée : [PRIVACY.md](PRIVACY.md).

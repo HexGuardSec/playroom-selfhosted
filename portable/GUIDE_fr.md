@@ -25,5 +25,13 @@ Pour sauvegarder, passe par *Réglages*, ou copie ce dossier. Il contient tes cl
 ## Mettre à jour
 Arrête Playroom, supprime l'ancien dossier du programme, décompresse le nouveau.
 
+## Démarrage avec l'ordinateur
+Désactivé par défaut. Si tu l'actives, Windows reçoit une entrée nommée `Playroom` dans ta liste de démarrage (clé de registre `Run`), Linux un fichier dans `~/.config/autostart`.
+
+## Désinstaller
+1. Désactive « Démarrer avec Windows » dans le menu de l'icône (Linux : `./playroom.sh --autostart off`), puis quitte Playroom.
+2. Supprime le dossier du programme.
+3. Pour effacer aussi ta collection et tes clés, supprime le dossier de données ci-dessus.
+
 ## Un problème ?
 Lis `playroom.log` dans le dossier de données. Retire les clés et les codes avant de le partager.
