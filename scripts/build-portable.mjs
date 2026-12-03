@@ -48,11 +48,18 @@ const copy = (from, to) => fs.cpSync(path.join(ROOT, from), to, { recursive: tru
 
 /** Playroom.exe: a small program compiled with the C# compiler that comes with Windows */
 function compileWindows(dir) {
+  // Product name and version written into the program (required to sign it)
+  const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const info = path.join(dir, 'AssemblyInfo.cs');
+  fs.writeFileSync(info, ['AssemblyTitle("Playroom")', 'AssemblyProduct("Playroom")', 'AssemblyCompany("Nillume")',
+    `AssemblyVersion("${version}.0")`, `AssemblyFileVersion("${version}.0")`, `AssemblyInformationalVersion("${version}")`]
+    .map((a) => `[assembly: System.Reflection.${a}]`).join('\n'));
   if (!WIN) throw new Error('Build the Windows archive on Windows (needs the C# compiler of .NET Framework)');
   const csc = path.join(process.env.SystemRoot || 'C:\\Windows', 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
   execFileSync(csc, ['/nologo', '/target:winexe', '/optimize+', `/out:${path.join(dir, 'Playroom.exe')}`,
     `/win32icon:${path.join(ROOT, 'portable/windows/Playroom.ico')}`, '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll',
-    path.join(ROOT, 'portable/windows/Playroom.cs')], { stdio: 'inherit' });
+    path.join(ROOT, 'portable/windows/Playroom.cs'), info], { stdio: 'inherit' });
+  fs.rmSync(info);
 }
 
 async function build(name, out, version, shasums) {

@@ -25,5 +25,13 @@ To back it up, use *Settings*, or copy that folder. It contains your API keys: k
 ## Update
 Stop Playroom, delete the old program folder, unzip the new one.
 
+## Start with the computer
+Off by default. If you turn it on, Windows gets one entry named `Playroom` in your user startup list (registry `Run` key), Linux a file in `~/.config/autostart`.
+
+## Uninstall
+1. Turn off "Start with Windows" in the icon menu (Linux: `./playroom.sh --autostart off`), then quit Playroom.
+2. Delete the program folder.
+3. To erase your collection and keys too, delete the data folder above.
+
 ## Problem?
 Read `playroom.log` in the data folder. Remove keys and codes before sharing it.

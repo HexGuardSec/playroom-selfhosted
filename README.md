@@ -241,6 +241,10 @@ What comes next, with target dates: [ROADMAP.md](ROADMAP.md).
 - [Legal notice](LEGAL.md): trademarks, third-party API terms, no piracy, no warranty.
 - [Code of conduct](CODE_OF_CONDUCT.md) and [getting help](SUPPORT.md).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (application pending: downloads are not signed yet). Roles and details: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md). Privacy: [PRIVACY.md](PRIVACY.md).
+
 ## Disclaimer
 
 Playroom is an independent project, not affiliated with or endorsed by Valve, Sony Interactive Entertainment, Microsoft, Nintendo, Twitch or Playnite. Game names, covers and logos belong to their respective owners.
