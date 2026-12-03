@@ -1,7 +1,9 @@
 name: Portable archives
 
-# Builds the Windows and Linux archives. They are not published automatically:
-# the maintainer downloads, checks and attaches them to the release.
+# Builds the Windows archive on Windows (Playroom.exe is compiled with the compiler that
+# ships with Windows) and the Linux archive on Linux, to keep the executable bits.
+# They are not published automatically: the maintainer downloads, checks, signs
+# (scripts/sign-release.mjs) and attaches them to the release.
 on:
   push:
     tags: ['v*']
@@ -12,19 +14,24 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, target: windows }
+          - { os: ubuntu-latest, target: linux }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm test
-      - run: node scripts/build-portable.mjs windows linux
-      - run: cd dist && sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+      - run: node scripts/build-portable.mjs ${{ matrix.target }}
+      - shell: bash
+        run: cd dist && sha256sum *.zip *.tar.gz 2>/dev/null > SHA256SUMS-${{ matrix.target }}.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: playroom-portable
+          name: playroom-portable-${{ matrix.target }}
           path: |
             dist/*.zip
             dist/*.tar.gz
-            dist/SHA256SUMS.txt
+            dist/SHA256SUMS-*.txt

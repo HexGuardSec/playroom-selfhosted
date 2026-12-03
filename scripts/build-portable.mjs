@@ -41,6 +41,15 @@ async function download(url) {
 
 const copy = (from, to) => fs.cpSync(path.join(ROOT, from), to, { recursive: true });
 
+/** Playroom.exe: a small program compiled with the C# compiler that comes with Windows */
+function compileWindows(dir) {
+  if (!WIN) throw new Error('Build the Windows archive on Windows (needs the C# compiler of .NET Framework)');
+  const csc = path.join(process.env.SystemRoot || 'C:\Windows', 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
+  execFileSync(csc, ['/nologo', '/target:winexe', '/optimize+', `/out:${path.join(dir, 'Playroom.exe')}`,
+    `/win32icon:${path.join(ROOT, 'portable/windows/Playroom.ico')}`, '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll',
+    path.join(ROOT, 'portable/windows/Playroom.cs')], { stdio: 'inherit' });
+}
+
 async function build(name, out, version, shasums) {
   const target = TARGETS[name];
   if (name === 'linux' && WIN) throw new Error('Build the Linux archive on Linux');
@@ -66,12 +75,9 @@ async function build(name, out, version, shasums) {
   copy('portable/launcher.js', path.join(dir, 'app', 'portable', 'launcher.js'));
   copy('portable/update.js', path.join(dir, 'app', 'portable', 'update.js'));
   if (fs.existsSync(path.join(ROOT, 'portable/update-key.pem'))) copy('portable/update-key.pem', path.join(dir, 'app', 'portable', 'update-key.pem'));
-  if (name === 'windows') for (const f of ['tray.ps1', 'icon.png']) copy(`portable/${f}`, path.join(dir, 'app', 'portable', f));
   for (const f of ['GUIDE.md', 'GUIDE_fr.md']) copy(`portable/${f}`, path.join(dir, f));
-  copy(`portable/${name}`, dir);
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.cmd'))) {
-    fs.writeFileSync(path.join(dir, f), toCrlf(fs.readFileSync(path.join(dir, f), 'utf8')));
-  }
+  if (name === 'linux') copy('portable/linux', dir);
+  else compileWindows(dir);
   if (name === 'linux') for (const f of ['playroom.sh', 'runtime/node']) fs.chmodSync(path.join(dir, f), 0o755);
 
   const archive = path.join(out, `${folder}.${target.archive}`);
