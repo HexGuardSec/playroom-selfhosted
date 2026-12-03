@@ -5,11 +5,11 @@ Tes données et tes clés API restent sur cet ordinateur : Nillume n'héberge ri
 
 ## Démarrer
 1. Décompresse tout le dossier à un endroit où tu le garderas.
-2. **Windows** : double-clique sur `Playroom.cmd`. **Linux** : lance `./playroom.sh`.
+2. **Windows** : double-clique sur `Playroom.exe`. **Linux** : lance `./playroom.sh`.
 3. Ton navigateur s'ouvre. Choisis un nom d'utilisateur et un mot de passe (le code de configuration est déjà rempli).
 4. Ajoute tes clés API ; chaque champ renvoie vers l'explication.
 
-Relance le même fichier pour rouvrir Playroom. Pour l'arrêter : `Stop Playroom.cmd` ou `./playroom.sh --stop`.
+Relance le même fichier pour rouvrir Playroom. Pour l'arrêter : l'icône près de l'horloge (« Quitter Playroom ») ou `./playroom.sh --stop`.
 
 ## Alerte Windows
 Playroom n'a pas de certificat de signature payant : Windows peut annoncer qu'il a protégé ton PC.

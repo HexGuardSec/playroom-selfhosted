@@ -5,11 +5,11 @@ Your data and API keys stay on this computer: Nillume hosts nothing and receives
 
 ## Start
 1. Unzip the whole folder somewhere you will keep it.
-2. **Windows**: double-click `Playroom.cmd`. **Linux**: run `./playroom.sh`.
+2. **Windows**: double-click `Playroom.exe`. **Linux**: run `./playroom.sh`.
 3. Your browser opens. Choose a user name and a password (the setup code is already filled in).
 4. Add your API keys; each field links to the explanation.
 
-Run it again to reopen Playroom. To stop it: `Stop Playroom.cmd` or `./playroom.sh --stop`.
+Run it again to reopen Playroom. To stop it: the icon near the clock ("Quit Playroom") or `./playroom.sh --stop`.
 
 ## Windows warning
 Playroom has no paid signing certificate, so Windows may say it protected your PC.
