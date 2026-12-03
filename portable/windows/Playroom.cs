@@ -57,6 +57,9 @@ static class Playroom
     static int Main(string[] args)
     {
         string first = args.Length > 0 ? args[0] : "";
+        // A crash in the middle of an update leaves the previous version in app.old: put it back
+        string app = Path.Combine(Dir, "app"), old = Path.Combine(Dir, "app.old");
+        if (!Directory.Exists(app) && Directory.Exists(old)) Directory.Move(old, app);
         if (!File.Exists(Node) || !File.Exists(Launcher))
         {
             MessageBox.Show(T("Dossier incomplet : extrayez toute l'archive avant de lancer Playroom.",
@@ -92,7 +95,8 @@ static class Playroom
             try
             {
                 var p = Run(Updater, "install", false, true);
-                message = p.StandardOutput.ReadToEnd() + p.StandardError.ReadToEnd();
+                var errors = p.StandardError.ReadToEndAsync();  // both streams are read at once: neither can block the other
+                message = p.StandardOutput.ReadToEnd() + errors.Result;
                 p.WaitForExit();
             }
             catch (Exception e) { message = e.Message; }

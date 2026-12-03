@@ -34,7 +34,7 @@ before(async () => {
   for (let i = 0; i < 50 && !logs.includes('Listening on'); i++) await new Promise((r) => setTimeout(r, 100));
   const code = logs.match(/[A-Z2-9]{4}-[A-Z2-9]{4}/)?.[0];
   // A Steam key without a Steam ID: saved, but no network call is made
-  const res = await req('POST', '/api/setup', { code, username: 'paul', password: PASSWORD, settings: { visibility: 'private', steamApiKey: STEAM_KEY } });
+  const res = await req('POST', '/api/setup', { code, username: 'owner', password: PASSWORD, settings: { visibility: 'private', steamApiKey: STEAM_KEY } });
   assert.equal(res.status, 200, await res.clone().text());
   session = res.headers.get('set-cookie').split(';')[0];
   // Wait for the first sync (Nintendo example file only)
@@ -164,7 +164,7 @@ test('restore replaces the data and signs everybody out', async () => {
   assert.equal(res.status, 200, await res.clone().text());
   assert.match(res.headers.get('set-cookie'), /Max-Age=0/);
   assert.equal((await req('GET', '/api/settings')).status, 401, 'the old session is closed');
-  const login = await req('POST', '/api/login', { username: 'paul', password: PASSWORD });
+  const login = await req('POST', '/api/login', { username: 'owner', password: PASSWORD });
   assert.equal(login.status, 200);
   session = login.headers.get('set-cookie').split(';')[0];
   const settings = await (await req('GET', '/api/settings')).json();

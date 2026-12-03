@@ -63,6 +63,10 @@ function listSymlinks(dir) {
 
 /** Lists, checks, then extracts into a fresh folder. Returns the new app folder. */
 export function extractSafely(archiveFile, staging, version) {
+  // Links and special files are refused before anything is written
+  const detail = spawnSync('tar', ['-tvf', archiveFile], { encoding: 'utf8' });
+  if (detail.status !== 0) throw new Error('Cannot read the archive');
+  if (detail.stdout.split(/\r?\n/).some((l) => /^[lhbcps]/.test(l) || / link to | -> /.test(l))) throw new Error('Archive contains links');
   const list = spawnSync('tar', ['-tf', archiveFile], { encoding: 'utf8' });
   if (list.status !== 0) throw new Error('Cannot read the archive');
   const names = list.stdout.split(/\r?\n/).filter(Boolean);
@@ -116,8 +120,15 @@ async function install(current) {
   const manifest = await getJson(`${dir}/update-${version}.json`);
   const res = await fetch(`${dir}/${archiveName(version)}`, { signal: AbortSignal.timeout(300_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const archive = Buffer.from(await res.arrayBuffer());
-  if (archive.length > SIZE_LIMIT) throw new Error('Archive too large');
+  if (Number(res.headers.get('content-length')) > SIZE_LIMIT) throw new Error('Archive too large');
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of res.body) {
+    size += chunk.length;
+    if (size > SIZE_LIMIT) throw new Error('Archive too large');
+    chunks.push(chunk);
+  }
+  const archive = Buffer.concat(chunks);
   verifyUpdate({ manifest, archive, publicKey, current });
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'playroom-update-'));
   try {

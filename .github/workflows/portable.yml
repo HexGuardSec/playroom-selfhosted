@@ -21,14 +21,14 @@ jobs:
           - { os: ubuntu-latest, target: linux }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
       - run: node scripts/build-portable.mjs ${{ matrix.target }}
       - shell: bash
         run: cd dist && sha256sum *.zip *.tar.gz 2>/dev/null > SHA256SUMS-${{ matrix.target }}.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: playroom-portable-${{ matrix.target }}
           path: |

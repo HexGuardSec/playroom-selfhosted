@@ -48,9 +48,9 @@ test('setup requires the code, then signs in with a cookie', async () => {
   assert.equal((await fetch(BASE + '/api/library')).status, 401);
   const code = logs.match(/[A-Z2-9]{4}-[A-Z2-9]{4}/)?.[0];
   assert.ok(code, 'the setup code is in the logs');
-  assert.equal((await post('/api/setup', { code: 'AAAA-AAAA', username: 'paul', password: 'correct-horse-battery' })).status, 403);
-  assert.equal((await post('/api/setup', { code, username: 'paul', password: 'court' })).status, 400);
-  const ok = await post('/api/setup', { code, username: 'paul', password: 'correct-horse-battery', settings: { visibility: 'public' } });
+  assert.equal((await post('/api/setup', { code: 'AAAA-AAAA', username: 'owner', password: 'correct-horse-battery' })).status, 403);
+  assert.equal((await post('/api/setup', { code, username: 'owner', password: 'court' })).status, 400);
+  const ok = await post('/api/setup', { code, username: 'owner', password: 'correct-horse-battery', settings: { visibility: 'public' } });
   assert.equal(ok.status, 200);
   const cookie = ok.headers.get('set-cookie');
   assert.match(cookie, /HttpOnly/);
@@ -65,7 +65,7 @@ test('setup requires the code, then signs in with a cookie', async () => {
 test('changes require a session and the same origin', async () => {
   const r = await fetch(BASE + '/api/notes/steam-1', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '{}' });
   assert.equal(r.status, 401);
-  const login = await post('/api/login', { username: 'paul', password: 'correct-horse-battery' });
+  const login = await post('/api/login', { username: 'owner', password: 'correct-horse-battery' });
   const session = login.headers.get('set-cookie').split(';')[0];
   const evil = await fetch(BASE + '/api/notes/steam-1', {
     method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: session, Origin: 'https://evil.example' }, body: '{"tier":"S"}',
@@ -79,7 +79,7 @@ test('changes require a session and the same origin', async () => {
 
 test('brute force: blocked after 10 failures', async () => {
   const codes = [];
-  for (let i = 0; i < 11; i++) codes.push((await post('/api/login', { username: 'paul', password: 'wrong-password-here' })).status);
+  for (let i = 0; i < 11; i++) codes.push((await post('/api/login', { username: 'owner', password: 'wrong-password-here' })).status);
   assert.deepEqual(codes.slice(0, 10), Array(10).fill(401));
   assert.equal(codes[10], 429);
 });

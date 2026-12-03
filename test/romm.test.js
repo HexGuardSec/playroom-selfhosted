@@ -69,7 +69,7 @@ before(async () => {
   proc.stderr.on('data', (d) => (logs += d));
   for (let i = 0; i < 50 && !logs.includes('Listening on'); i++) await new Promise((r) => setTimeout(r, 100));
   const code = logs.match(/[A-Z2-9]{4}-[A-Z2-9]{4}/)?.[0];
-  const res = await req('POST', '/api/setup', { code, username: 'paul', password: 'correct-horse-battery', settings: { visibility: 'public' } });
+  const res = await req('POST', '/api/setup', { code, username: 'owner', password: 'correct-horse-battery', settings: { visibility: 'public' } });
   session = res.headers.get('set-cookie').split(';')[0];
 });
 after(() => {

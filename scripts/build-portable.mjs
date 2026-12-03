@@ -8,6 +8,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export const NODE_VERSION = '24.23.0';
+// SHA-256 of the official archives, pinned here: SHASUMS256.txt comes from the same server as the archive
+const PINNED = {
+  'node-v24.23.0-win-x64.zip': '7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772',
+  'node-v24.23.0-linux-x64.tar.gz': '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a',
+};
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = `https://nodejs.org/dist/v${NODE_VERSION}`;
 const WIN = process.platform === 'win32';
@@ -44,7 +49,7 @@ const copy = (from, to) => fs.cpSync(path.join(ROOT, from), to, { recursive: tru
 /** Playroom.exe: a small program compiled with the C# compiler that comes with Windows */
 function compileWindows(dir) {
   if (!WIN) throw new Error('Build the Windows archive on Windows (needs the C# compiler of .NET Framework)');
-  const csc = path.join(process.env.SystemRoot || 'C:\Windows', 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
+  const csc = path.join(process.env.SystemRoot || 'C:\\Windows', 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
   execFileSync(csc, ['/nologo', '/target:winexe', '/optimize+', `/out:${path.join(dir, 'Playroom.exe')}`,
     `/win32icon:${path.join(ROOT, 'portable/windows/Playroom.ico')}`, '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll',
     path.join(ROOT, 'portable/windows/Playroom.cs')], { stdio: 'inherit' });
@@ -56,6 +61,9 @@ async function build(name, out, version, shasums) {
   const file = `${target.node}.${target.archive}`;
   console.log(`Downloading ${file}`);
   const data = await download(`${DIST}/${file}`);
+  const pinned = PINNED[file];
+  if (!pinned) throw new Error(`No pinned SHA-256 for ${file}: update PINNED when changing NODE_VERSION`);
+  verify(data, pinned);
   verify(data, checksumFor(shasums, file));
 
   const work = fs.mkdtempSync(path.join(out, '.work-'));

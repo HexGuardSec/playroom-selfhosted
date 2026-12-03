@@ -63,12 +63,12 @@ test('account: setup code, password, sessions', async () => {
   assert.match(code, /^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
   assert.equal(auth.checkSetupCode('AAAA-AAAA'), false);
   assert.equal(auth.checkSetupCode(code.toLowerCase()), true);
-  await auth.createAccount('paul', 'correct-horse-battery');
+  await auth.createAccount('owner', 'correct-horse-battery');
   assert.equal(auth.getSetupCode(), null);
   await assert.rejects(auth.createAccount('someone', 'correct-horse-battery'));
   assert.ok(!fs.readFileSync(path.join(process.env.DATA_DIR, 'account.json'), 'utf8').includes('correct-horse-battery'));
-  assert.equal(await auth.checkLogin('Paul', 'correct-horse-battery'), true);
-  assert.equal(await auth.checkLogin('paul', 'wrong-password'), false);
+  assert.equal(await auth.checkLogin('Owner', 'correct-horse-battery'), true);
+  assert.equal(await auth.checkLogin('owner', 'wrong-password'), false);
   assert.equal(await auth.checkLogin('nobody', 'correct-horse-battery'), false);
   const s = auth.createSession();
   assert.equal(auth.checkSession(s), true);

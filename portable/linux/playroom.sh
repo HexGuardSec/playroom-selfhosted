@@ -8,13 +8,18 @@ NODE="$DIR/runtime/node"
 LAUNCHER="$DIR/app/portable/launcher.js"
 ENTRY="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/playroom.desktop"
 
+# A crash in the middle of an update leaves the previous version in app.old: put it back
+[ ! -d "$DIR/app" ] && [ -d "$DIR/app.old" ] && mv "$DIR/app.old" "$DIR/app"
+
 case "$1" in
   --stop)
     exec "$NODE" "$LAUNCHER" --stop ;;
   --autostart)
     if [ "$2" = "on" ]; then
       mkdir -p "$(dirname "$ENTRY")"
-      printf '[Desktop Entry]\nType=Application\nName=Playroom\nExec="%s/playroom.sh" --background\nTerminal=false\n' "$DIR" > "$ENTRY"
+      # Desktop Entry quoting: inside double quotes, \ " $ and backtick get a backslash, and % is doubled
+      QUOTED=$(printf '%s' "$DIR" | sed -e 's/[\\"$`]/\\&/g' -e 's/%/%%/g')
+      printf '[Desktop Entry]\nType=Application\nName=Playroom\nExec="%s/playroom.sh" --background\nTerminal=false\n' "$QUOTED" > "$ENTRY"
       echo "Playroom will start with your session"
     else
       rm -f "$ENTRY"

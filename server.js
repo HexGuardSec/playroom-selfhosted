@@ -95,7 +95,8 @@ const COOKIE = 'playroom_session';
 
 function clientIp(req) {
   if (config.trustProxy) {
-    const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    // The last entry is the one our own proxy added; the first ones can be written by the client
+    const fwd = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
     if (fwd) return fwd;
   }
   return req.socket.remoteAddress || 'unknown';
@@ -131,7 +132,9 @@ function isBlocked(ip) {
   }
   return f.count >= FAIL_MAX;
 }
+const FAIL_TRACKED = 10_000;
 function recordFailure(ip) {
+  if (!failures.has(ip) && failures.size >= FAIL_TRACKED) failures.delete(failures.keys().next().value);
   const f = failures.get(ip) || { count: 0, since: Date.now() };
   f.count++;
   failures.set(ip, f);
@@ -482,7 +485,16 @@ async function handle(req, res) {
   return serveStatic(req, res, pathname);
 }
 
+// Listening on this computer only (portable version): a page on another site must not reach it
+// through a name that points to 127.0.0.1 (DNS rebinding)
+const LOOPBACK_ONLY = ['127.0.0.1', '::1', 'localhost'].includes(config.host);
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d{1,5})?$/i;
+
 const server = http.createServer((req, res) => {
+  if (LOOPBACK_ONLY && !LOCAL_HOST.test(String(req.headers.host || ''))) {
+    res.writeHead(421, { 'Content-Type': 'text/plain' });
+    return res.end('Misdirected request');
+  }
   handle(req, res).catch((e) => {
     if (e instanceof BadRequest) return fail(res, 400, 'invalid', 'Invalid request');
     log('http', e);
@@ -501,7 +513,10 @@ if (!config.demo) {
   loadSettings();
   if (!auth.hasAccount()) {
     log('http', '================================================================');
-    log('http', `No account yet. Open the site and create yours with this setup code: ${auth.getSetupCode()}`);
+    // The portable launcher already knows the code and opens the page with it: keep it out of the log file
+    log('http', process.env.SETUP_CODE
+      ? 'No account yet. Open the page that was opened for you to create yours.'
+      : `No account yet. Open the site and create yours with this setup code: ${auth.getSetupCode()}`);
     log('http', '================================================================');
   }
 }

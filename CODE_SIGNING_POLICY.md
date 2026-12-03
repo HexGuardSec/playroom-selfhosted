@@ -1,6 +1,6 @@
 # Code signing policy
 
-Free code signing for the Windows program `Playroom.exe` is provided by the [SignPath Foundation](https://signpath.org), with a certificate issued by SignPath Foundation.
+Free code signing for the Windows program `Playroom.exe` will be provided by the [SignPath Foundation](https://signpath.org), with a certificate issued by SignPath Foundation.
 
 ## What is signed
 

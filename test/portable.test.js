@@ -99,3 +99,30 @@ test('update: the new app replaces the old one, or the old one is restored', asy
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'app', 'package.json'))).version, '2.1.1');
   assert.ok(fs.existsSync(path.join(dir, 'app.old')));
 });
+
+test('server on this computer only: a foreign Host name is refused (DNS rebinding)', async () => {
+  const { spawn } = await import('node:child_process');
+  const http = await import('node:http');
+  const port = 20000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'playroom-host-'));
+  const child = spawn(process.execPath, ['server.js'], {
+    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIR: dir, DEMO: 'false', UPDATE_CHECK: 'false' },
+    stdio: 'ignore',
+  });
+  const get = (host) => new Promise((resolve, reject) => {
+    const r = http.request({ port, host: '127.0.0.1', path: '/api/me', headers: { Host: host } }, (res) => { res.resume(); resolve(res.statusCode); });
+    r.on('error', reject);
+    r.end();
+  });
+  try {
+    for (let i = 0; i < 50; i++) {
+      try { await get('127.0.0.1'); break; } catch { await new Promise((r) => setTimeout(r, 100)); }
+    }
+    assert.equal(await get(`localhost:${port}`), 200);
+    assert.equal(await get(`127.0.0.1:${port}`), 200);
+    assert.equal(await get('evil.example'), 421);
+    assert.equal(await get(`evil.example:${port}`), 421);
+  } finally {
+    child.kill();
+  }
+});

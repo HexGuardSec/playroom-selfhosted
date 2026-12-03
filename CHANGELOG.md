@@ -12,6 +12,13 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 - `SETUP_CODE` environment variable, used by the launcher so the setup code is already filled in.
 - [Code signing policy](CODE_SIGNING_POLICY.md).
 
+### Security
+- Behind a reverse proxy, the failed-login counter now uses the address added by your proxy (the last `X-Forwarded-For` entry), so a client cannot pick its own; the counter is capped in size.
+- When Playroom listens on this computer only, requests with another `Host` name are refused (DNS rebinding).
+- A restored `settings.json` goes through the same format checks as the Settings page.
+- The setup code is no longer written to the log when the portable launcher supplies it.
+- Portable build: the SHA-256 of the Node.js archives is pinned in the repository. Updates refuse archives that contain links before extracting anything, and the download size is bounded. GitHub Actions are pinned by commit.
+
 ### Fixed
 - The security policy listed 2.0.x as the supported version.
 
