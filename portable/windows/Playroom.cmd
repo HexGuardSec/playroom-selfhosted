@@ -1,4 +1,6 @@
 @echo off
-rem Starts Playroom on this computer only, without keeping a window open
+rem Starts Playroom on this computer only, with an icon near the clock
+rem "Playroom.cmd --background" starts it without opening the browser
 set "PLAYROOM_DIR=%~dp0"
-powershell.exe -NoProfile -WindowStyle Hidden -Command "Start-Process -WindowStyle Hidden -FilePath ($env:PLAYROOM_DIR + 'runtime\node.exe') -ArgumentList ([char]34 + $env:PLAYROOM_DIR + 'app\portable\launcher.js' + [char]34)"
+set "PLAYROOM_BG=%~1"
+powershell.exe -NoProfile -WindowStyle Hidden -Command "& ([scriptblock]::Create([IO.File]::ReadAllText($env:PLAYROOM_DIR + 'app\portable\tray.ps1')))"

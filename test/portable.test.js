@@ -51,3 +51,9 @@ test('build: a download must match the published SHA-256', async () => {
   assert.throws(() => checksumFor(sums, 'node-v1-win-x64.7z'));
   assert.throws(() => verify(Buffer.from('tampered'), 'a'.repeat(64)));
 });
+
+test('launcher: --background starts without opening the browser', async () => {
+  const { wantsBrowser } = await import('../portable/launcher.js');
+  assert.equal(wantsBrowser(['node', 'launcher.js']), true);
+  assert.equal(wantsBrowser(['node', 'launcher.js', '--background']), false);
+});

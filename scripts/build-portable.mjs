@@ -64,6 +64,7 @@ async function build(name, out, version, shasums) {
   fs.copyFileSync(path.join(work, wanted[1]), path.join(dir, 'runtime', 'LICENSE'));
   for (const f of ['server.js', 'package.json', 'LICENSE', 'src', 'public']) copy(f, path.join(dir, 'app', f));
   copy('portable/launcher.js', path.join(dir, 'app', 'portable', 'launcher.js'));
+  if (name === 'windows') copy('portable/tray.ps1', path.join(dir, 'app', 'portable', 'tray.ps1'));
   for (const f of ['GUIDE.md', 'GUIDE_fr.md']) copy(`portable/${f}`, path.join(dir, f));
   copy(`portable/${name}`, dir);
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.cmd'))) {

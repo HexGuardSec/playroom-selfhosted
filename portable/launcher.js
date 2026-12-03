@@ -70,8 +70,11 @@ async function runningInstance(lockFile) {
   }
 }
 
+/** --background (start with the computer): keep running without opening the browser */
+export const wantsBrowser = (argv = process.argv) => !argv.includes('--background');
+
 function openBrowser(url) {
-  if (process.env.PLAYROOM_NO_BROWSER) return;
+  if (process.env.PLAYROOM_NO_BROWSER || !wantsBrowser()) return;
   const [cmd, args] = process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]]
     : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
   const child = spawn(cmd, args, { stdio: 'ignore', detached: true });
