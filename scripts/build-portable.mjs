@@ -66,7 +66,7 @@ async function build(name, out, version, shasums) {
   copy('portable/launcher.js', path.join(dir, 'app', 'portable', 'launcher.js'));
   copy('portable/update.js', path.join(dir, 'app', 'portable', 'update.js'));
   if (fs.existsSync(path.join(ROOT, 'portable/update-key.pem'))) copy('portable/update-key.pem', path.join(dir, 'app', 'portable', 'update-key.pem'));
-  if (name === 'windows') copy('portable/tray.ps1', path.join(dir, 'app', 'portable', 'tray.ps1'));
+  if (name === 'windows') for (const f of ['tray.ps1', 'icon.png']) copy(`portable/${f}`, path.join(dir, 'app', 'portable', f));
   for (const f of ['GUIDE.md', 'GUIDE_fr.md']) copy(`portable/${f}`, path.join(dir, f));
   copy(`portable/${name}`, dir);
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.cmd'))) {

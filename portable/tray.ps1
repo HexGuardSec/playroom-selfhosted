@@ -45,13 +45,19 @@ if (-not $created) { Start-Launcher; exit 0 }
 
 Start-Launcher $(if ($env:PLAYROOM_BG -eq '--background') { @('--background') } else { @() })
 
-# Dark square with an amber diamond, drawn here so no image file is needed
+# Playroom logo (icon.png next to this script), scaled to the icon size
 $bitmap = New-Object Drawing.Bitmap 32, 32
 $g = [Drawing.Graphics]::FromImage($bitmap)
 $g.SmoothingMode = 'AntiAlias'
-$g.Clear([Drawing.ColorTranslator]::FromHtml('#12131C'))
-$amber = New-Object Drawing.SolidBrush ([Drawing.ColorTranslator]::FromHtml('#FFB547'))
-$g.FillPolygon($amber, @((New-Object Drawing.Point 16, 4), (New-Object Drawing.Point 28, 16), (New-Object Drawing.Point 16, 28), (New-Object Drawing.Point 4, 16)))
+$g.InterpolationMode = 'HighQualityBicubic'
+$logo = Join-Path $dir 'app\portable\icon.png'
+if (Test-Path -LiteralPath $logo) {
+  $image = [Drawing.Image]::FromFile($logo)
+  $g.DrawImage($image, 0, 0, 32, 32)
+  $image.Dispose()
+} else {
+  $g.Clear([Drawing.ColorTranslator]::FromHtml('#12131C'))
+}
 $g.Dispose()
 $icon = [Drawing.Icon]::FromHandle($bitmap.GetHicon())
 
