@@ -88,6 +88,10 @@ DEMO=true node server.js
 
 This starts a read-only fake collection on `http://localhost:8080`, with nothing to configure.
 
+### Without a server: portable version (Windows and Linux)
+
+Download `Playroom-<version>-windows-x64.zip` or `Playroom-<version>-linux-x64.tar.gz` from the [releases](https://github.com/HexGuardSec/playroom-selfhosted/releases), unzip, then double-click `Playroom.exe` (Windows) or run `./playroom.sh` (Linux). Nothing to install, no account to create anywhere, and your data stays on your computer. Details in [portable/GUIDE.md](portable/GUIDE.md).
+
 ### Without Docker
 
 Requires Node.js 22 or newer, on Debian or Ubuntu:

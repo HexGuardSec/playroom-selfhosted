@@ -72,6 +72,8 @@ La première synchro démarre aussitôt.
 
 Pour juste regarder : `DEMO=true node server.js` lance une collection fictive en lecture seule, sans rien configurer.
 
+**Sans serveur (version portable, Windows et Linux)** : télécharge `Playroom-<version>-windows-x64.zip` ou `Playroom-<version>-linux-x64.tar.gz` depuis les [releases](https://github.com/HexGuardSec/playroom-selfhosted/releases), décompresse, puis double-clique sur `Playroom.exe` (Windows) ou lance `./playroom.sh` (Linux). Rien à installer, aucun compte à créer, tes données restent sur ton ordinateur. Détails dans [portable/GUIDE_fr.md](portable/GUIDE_fr.md).
+
 Sans Docker, Node.js 22 ou plus suffit. Sur Debian ou Ubuntu : `sudo ./deploy/install.sh`, puis `journalctl -u playroom | grep -i "setup code"`.
 
 ### Unraid, CasaOS et Proxmox

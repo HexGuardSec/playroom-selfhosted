@@ -2,6 +2,19 @@
 
 All notable changes to Playroom are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-03
+
+### Added
+- **Portable version for Windows and Linux**, for people without a server or a NAS: unzip, then double-click `Playroom.exe` (Windows) or run `./playroom.sh` (Linux). It includes the official Node.js runtime, checked against its published SHA-256 when the archive is built. See [portable/GUIDE.md](portable/GUIDE.md).
+- It listens on this computer only (`127.0.0.1`), is private by default, and keeps the collection and the keys in `%LOCALAPPDATA%Playroom` or `~/.local/share/playroom`, outside the program folder.
+- An icon near the clock (Windows) with Open, Start with Windows, Update and Quit. On Linux: `./playroom.sh --autostart on|off`.
+- **One-click update**: the new archive is downloaded from the GitHub release and installed only if its Ed25519 signature is valid, its version is newer and its checksum matches. The collection is never touched, and the previous version is restored if the new one does not start.
+- `SETUP_CODE` environment variable, used by the launcher so the setup code is already filled in.
+- [Code signing policy](CODE_SIGNING_POLICY.md).
+
+### Fixed
+- The security policy listed 2.0.x as the supported version.
+
 ## [2.1.0] - 2026-12-01
 
 ### Added

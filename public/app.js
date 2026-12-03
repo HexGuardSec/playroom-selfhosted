@@ -1448,6 +1448,7 @@ function renderSetup() {
   const given = location.hash.match(/^#setup=([A-Z0-9]{4}-[A-Z0-9]{4})$/);
   if (given) {
     st.values.code = given[1];
+    st.local = true; // the code is already filled in: no need to explain where to find it
     history.replaceState(null, '', location.pathname);
   }
   const v = st.values;
@@ -1456,7 +1457,7 @@ function renderSetup() {
   let body = '';
   if (st.step === 1) {
     body = `<label class="field"><span>${t('setup.code')}</span><input class="select code-input" name="code" required autocomplete="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" value="${esc(v.code || '')}">
-        <small class="muted">${t('setup.codeHint')}</small></label>
+        ${st.local ? '' : `<small class="muted">${t('setup.codeHint')}</small>`}</label>
       <label class="field"><span>${t('login.user')}</span><input class="select" name="username" required autocomplete="username" pattern="[\\p{L}\\p{N}._\\-]{3,32}" maxlength="32" value="${esc(v.username || '')}">
         <small class="muted">${t('setup.userHint')}</small></label>
       <label class="field"><span>${t('login.pass')}</span><input class="select" name="password" type="password" required minlength="10" maxlength="200" autocomplete="new-password" value="${esc(v.password || '')}">
