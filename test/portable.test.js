@@ -57,3 +57,45 @@ test('launcher: --background starts without opening the browser', async () => {
   assert.equal(wantsBrowser(['node', 'launcher.js']), true);
   assert.equal(wantsBrowser(['node', 'launcher.js', '--background']), false);
 });
+
+test('update: only a genuine, newer, expected archive is accepted', async () => {
+  const crypto = await import('node:crypto');
+  const { verifyUpdate, manifestText, archiveName, unsafeEntries } = await import('../portable/update.js');
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+  const other = crypto.generateKeyPairSync('ed25519');
+  const archive = Buffer.from('archive bytes');
+  const sha256 = crypto.createHash('sha256').update(archive).digest('hex');
+  const make = (version, key = privateKey) => {
+    const file = archiveName(version, 'win32');
+    return { version, file, sha256, signature: crypto.sign(null, Buffer.from(manifestText({ version, file, sha256 })), key).toString('base64') };
+  };
+  const ok = (manifest, extra = {}) => verifyUpdate({ manifest, archive, publicKey, current: '2.1.0', platform: 'win32', ...extra });
+  assert.equal(ok(make('2.1.1')), '2.1.1');
+  assert.throws(() => ok(make('2.1.0')), /newer/);
+  assert.throws(() => ok(make('2.0.9')), /newer/);
+  assert.throws(() => ok(make('2.1.1', other.privateKey)), /signature/);
+  assert.throws(() => ok({ ...make('2.1.1'), file: 'evil.zip' }), /file name/);
+  assert.throws(() => ok(make('2.1.1'), { archive: Buffer.from('tampered') }), /Checksum/);
+  assert.throws(() => ok(make('2.1.1'), { publicKey: null }), /disabled/);
+  const root = 'Playroom-2.1.1-windows-x64/';
+  assert.deepEqual(unsafeEntries([`${root}app/a.js`, `${root}Playroom.cmd`], '2.1.1', 'win32'), []);
+  assert.equal(unsafeEntries([`${root}../x`, '/etc/x', 'C:/x', 'other/x', `${root}a\\..\\b`], '2.1.1', 'win32').length, 5);
+});
+
+test('update: the new app replaces the old one, or the old one is restored', async () => {
+  const { swapApp } = await import('../portable/update.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'playroom-swap-'));
+  const app = (p, version, server = true) => {
+    fs.mkdirSync(p, { recursive: true });
+    fs.writeFileSync(path.join(p, 'package.json'), JSON.stringify({ version }));
+    if (server) fs.writeFileSync(path.join(p, 'server.js'), '');
+  };
+  app(path.join(dir, 'app'), '2.1.0');
+  app(path.join(dir, 'bad'), '9.9.9');
+  assert.throws(() => swapApp(dir, path.join(dir, 'bad'), '2.1.1'), /restored/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'app', 'package.json'))).version, '2.1.0');
+  app(path.join(dir, 'good'), '2.1.1');
+  swapApp(dir, path.join(dir, 'good'), '2.1.1');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'app', 'package.json'))).version, '2.1.1');
+  assert.ok(fs.existsSync(path.join(dir, 'app.old')));
+});

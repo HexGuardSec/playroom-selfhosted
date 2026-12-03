@@ -10,8 +10,8 @@ $launcher = Join-Path $dir 'app\portable\launcher.js'
 $startup = if ($env:PLAYROOM_STARTUP_DIR) { $env:PLAYROOM_STARTUP_DIR } else { [Environment]::GetFolderPath('Startup') }
 $shortcut = Join-Path $startup 'Playroom.lnk'
 $french = [Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName -eq 'fr'
-$text = if ($french) { @{ open = 'Ouvrir Playroom'; auto = 'Démarrer avec Windows'; quit = 'Quitter Playroom' } }
-        else { @{ open = 'Open Playroom'; auto = 'Start with Windows'; quit = 'Quit Playroom' } }
+$text = if ($french) { @{ open = 'Ouvrir Playroom'; auto = 'Démarrer avec Windows'; update = 'Mettre à jour'; quit = 'Quitter Playroom' } }
+        else { @{ open = 'Open Playroom'; auto = 'Start with Windows'; update = 'Update'; quit = 'Quit Playroom' } }
 
 function Start-Launcher([string[]]$extra = @()) {
   # $args is reserved in PowerShell: the list has its own name
@@ -66,11 +66,24 @@ $auto.Checked = Test-Path -LiteralPath $shortcut
 $menu.Items.Add($auto) | Out-Null
 $menu.Items.Add('-') | Out-Null
 $quit = $menu.Items.Add($text.quit)
+$upd = New-Object Windows.Forms.ToolStripMenuItem $text.update
+$menu.Items.Insert(2, $upd)
 $tray.ContextMenuStrip = $menu
 
 $open.add_Click({ Start-Launcher })
 $tray.add_DoubleClick({ Start-Launcher })
 $auto.add_Click({ Set-Autostart $auto.Checked })
+$upd.add_Click({
+  # Stop, install in the app folder (the collection is elsewhere), restart. A failure keeps the old version.
+  $updater = Join-Path $dir 'app\portable\update.js'
+  Start-Process -WindowStyle Hidden -Wait -FilePath $node -ArgumentList @("`"$launcher`"", '--stop')
+  $out = Join-Path ([IO.Path]::GetTempPath()) 'playroom-update.txt'
+  Start-Process -WindowStyle Hidden -Wait -FilePath $node -ArgumentList @("`"$updater`"", 'install') -RedirectStandardOutput $out -RedirectStandardError "$out.err"
+  $msg = (Get-Content -Raw -ErrorAction SilentlyContinue $out) + (Get-Content -Raw -ErrorAction SilentlyContinue "$out.err")
+  Remove-Item $out, "$out.err" -ErrorAction SilentlyContinue
+  [Windows.Forms.MessageBox]::Show($msg.Trim(), 'Playroom') | Out-Null
+  Start-Launcher
+})
 $quit.add_Click({
   Start-Process -WindowStyle Hidden -Wait -FilePath $node -ArgumentList @("`"$launcher`"", '--stop')
   $tray.Visible = $false
