@@ -178,6 +178,22 @@ export const demoNotes = () => ({
   'steam-230410': { tier: null, rating: null, status: 'ignored', review: '', updatedAt: daysAgo(10) },
 });
 
+export const demoCollections = () => [
+  {
+    id: 'col-000000000001', name: 'Soulslike marathon', description: 'The hard ones, in release order. Close it after Elden Ring.',
+    games: ['steam-367520', 'steam-814380', 'steam-588650', 'steam-1245620'], createdAt: daysAgo(120), updatedAt: daysAgo(40), closedAt: null,
+  },
+  {
+    id: 'col-000000000002', name: 'Cosy winter', description: '',
+    games: ['steam-413150', 'steam-504230', 'nintendo-demo-0'], createdAt: daysAgo(300), updatedAt: daysAgo(200), closedAt: daysAgo(200),
+  },
+];
+
+export const demoWishlist = () => [
+  { id: 'wish-000000000001', title: 'Hollow Knight: Silksong', system: 'PC', cover: null, igdbId: null, releaseDate: '2025-09-04', note: null, addedAt: daysAgo(60) },
+  { id: 'wish-000000000002', title: 'The Witcher 4', system: 'PS5', cover: null, igdbId: null, releaseDate: null, note: 'Day one.', addedAt: daysAgo(30) },
+];
+
 export const demoPresence = (games) => {
   const g = games.find((x) => x.id === 'steam-1086940');
   return {

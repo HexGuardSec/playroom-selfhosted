@@ -78,6 +78,7 @@ export async function searchIgdb(title, system, igdb, limit = 15) {
     id: r.id,
     name: r.name,
     year: r.first_release_date ? new Date(r.first_release_date * 1000).getFullYear() : null,
+    released: r.first_release_date ? new Date(r.first_release_date * 1000).toISOString().slice(0, 10) : null,
     modes: r.game_modes ?? [],
     cover: img('t_cover_big_2x', r.cover?.image_id),
     thumb: img('t_cover_big', r.cover?.image_id),

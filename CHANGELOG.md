@@ -2,6 +2,14 @@
 
 All notable changes to Playroom are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Lists** tab: your games by status (Playing, To play, Finished, Dropped), a wishlist and your own collections, requested by the community.
+- **Wishlist**: games you do not own yet, added from an IGDB search (title, cover, release date) or by hand. They are split into coming soon, release date unknown and released, and tagged "In your collection" once the game shows up in your library.
+- **Collections**: a list of games you make yourself and order as you like (a retro Zelda marathon, a saga…). Progress follows each game's status, the next game to play is shown, and you close the collection once it is finished (it moves to the archive and can be reopened). A game's page has a button to add it to a collection and shows the collections it belongs to.
+- The JSON export, the backup and the restore include the wishlist and the collections (`wishlist.json`, `collections.json`).
+
 ## [2.1.1] - 2026-12-03
 
 ### Added

@@ -744,3 +744,61 @@ body::before {
 .notice.upd code { white-space: nowrap; }
 .linkish { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; margin-left: auto; }
 .about p { margin: 0; }
+
+/* Lists: statuses, wishlist and collections */
+.list-tabs { flex-wrap: wrap; width: fit-content; max-width: 100%; margin-bottom: 26px; }
+.list-tabs a { padding: 8px 12px; border-radius: 4px; color: var(--muted); font: 600 14px/1 var(--display); text-decoration: none; }
+.list-tabs a small { opacity: .7; margin-left: 4px; }
+.list-tabs a[aria-current='page'] { background: var(--deck-2); color: var(--text); }
+.list-count { margin: 0 0 18px; }
+.tag.soon { color: #b9f5d3; background: rgba(61,220,132,.14); }
+button.tag { border: 0; cursor: pointer; }
+a.tag { text-decoration: none; }
+.tag.col-tag { color: var(--xp); background: rgba(255,201,60,.12); }
+.tag.col-tag:hover { background: rgba(255,201,60,.22); }
+.wish:hover { background: var(--deck); }
+.row-actions { display: flex; gap: 16px; margin-top: 12px; }
+.link-btn.danger:hover { color: #ffb4ad; }
+.wish-form, .col-form, .col-add { display: grid; gap: 14px; margin-bottom: 28px; }
+.wish-form h2 { margin: 0; font: 700 20px/1.2 var(--display); }
+.wish-cover { display: flex; align-items: center; gap: 12px; margin: 0; }
+.wish-cover img { width: 42px; border-radius: 4px; }
+.col-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.col-card { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px; border-radius: var(--radius); background: var(--deck); color: var(--text); text-decoration: none; }
+.col-card:hover { background: var(--deck-2); }
+.col-card.closed { opacity: .75; }
+.col-covers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.col-covers .case { border-radius: 3px; }
+.col-info { display: grid; gap: 6px; min-width: 0; }
+.col-info b { font: 700 18px/1.2 var(--display); overflow-wrap: anywhere; }
+.col-info .xpbar { margin-top: 4px; height: 6px; }
+.col-bar { margin: 28px 0 10px; }
+.col-tools { margin: 18px 0; flex-wrap: wrap; gap: 10px; }
+.col-done { width: auto; margin: 0 0 20px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--text); }
+.col-next-label { font: 600 16px/1.3 var(--display); margin: 8px 0 14px; }
+.col-next-label .link-btn { color: var(--xp); font-size: 16px; }
+.col-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.col-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 10px 14px; border-radius: var(--radius); background: var(--deck); border-left: 3px solid var(--c); }
+.col-row.is-done { opacity: .7; }
+.col-row.is-next { outline: 1px solid var(--xp); }
+.col-num { font: 700 18px/1 var(--display); color: var(--muted); text-align: center; }
+.col-game { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; }
+.col-game .case { width: 46px; flex: none; }
+.col-game .case .complete, .col-game .case .tier-badge, .col-game .case .online-badge, .col-game .case .meter { display: none; }
+.col-game span { display: grid; gap: 4px; min-width: 0; }
+.col-game b { font: 600 16px/1.2 var(--display); overflow-wrap: anywhere; }
+.col-game small { color: var(--muted); }
+.col-status { padding-block: 7px; }
+.col-move { display: flex; gap: 4px; }
+.icon-btn { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--muted); font-size: 15px; }
+.icon-btn:hover:not(:disabled) { color: var(--text); background: var(--deck-2); }
+.icon-btn:disabled { opacity: .35; }
+.col-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 340px; overflow-y: auto; }
+.col-found li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.col-pick { display: grid; gap: 8px; margin: 12px 0; }
+.col-pick label { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 860px) {
+  .col-row { grid-template-columns: 26px minmax(0, 1fr); }
+  .col-row > :nth-child(n+3) { grid-column: 2; }
+  .col-card { grid-template-columns: 96px 1fr; }
+}

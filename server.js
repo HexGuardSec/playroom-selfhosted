@@ -12,8 +12,9 @@ import { log, scrub } from './src/util.js';
 import { searchIgdb } from './src/connectors/igdb.js';
 import { readHistory, activityPayload } from './src/history.js';
 import { readNotes, saveNote, splitHidden, validGameId } from './src/notes.js';
+import * as lists from './src/lists.js';
 import { getPresence, pollPresence, setPresence } from './src/presence.js';
-import { demoNotes, demoPresence } from './src/demo.js';
+import { demoNotes, demoPresence, demoCollections, demoWishlist } from './src/demo.js';
 import { buildJsonExport, buildCsvExport, buildBackup, restoreBackup } from './src/portability.js';
 import { send as sendWebhook } from './src/notify.js';
 import { parsePlayniteFile, saveImport, readImport, removeImport, MAX_FILE as PLAYNITE_MAX } from './src/connectors/playnite.js';
@@ -222,6 +223,8 @@ function publicLibrary(owner) {
     // Hidden games are only listed for the owner
     hiddenGames: !owner ? [] : hidden.map((g) => ({ id: g.id, title: g.title, platform: g.platform, system: g.system, cover: g.cover })),
     notes,
+    collections: lists.readCollections(),
+    wishlist: lists.readWishlist(),
     syncing: isSyncing(),
     museumName: config.museumName,
     igdbEnabled: Boolean(config.igdb.clientId && config.igdb.clientSecret),
@@ -459,6 +462,33 @@ async function handle(req, res) {
       }
     }
 
+    // Wishlist and collections: POST adds, PUT changes, DELETE removes
+    const listMatch = pathname.match(/^\/api\/(wishlist|collections)(?:\/([^/]+))?$/);
+    if (listMatch && ['POST', 'PUT', 'DELETE'].includes(m)) {
+      if (!requireOwner(req, res)) return;
+      const [, kind, rawId] = listMatch;
+      const id = rawId ? decodeURIComponent(rawId) : null;
+      const validId = kind === 'wishlist' ? lists.validWishId : lists.validCollectionId;
+      if ((m === 'POST') === Boolean(id) || (id && !validId(id))) return fail(res, 400, 'invalid', 'Missing or invalid id');
+      try {
+        const body = m === 'DELETE' ? null : await readBody(req, 64_000);
+        if (kind === 'wishlist') {
+          if (m === 'POST') return json(res, 200, { wish: lists.addWish(body) });
+          if (m === 'PUT') return json(res, 200, { wish: lists.updateWish(id, body) });
+          lists.removeWish(id);
+        } else {
+          if (m === 'POST') return json(res, 200, { collection: lists.addCollection(body) });
+          if (m === 'PUT') return json(res, 200, { collection: lists.updateCollection(id, body) });
+          lists.removeCollection(id);
+        }
+        return json(res, 200, { ok: true });
+      } catch (e) {
+        if (lists.notFound(e)) return fail(res, 404, 'notFound', 'Unknown item');
+        if (lists.isInvalid(e)) return fail(res, 400, 'invalid', e.message);
+        throw e;
+      }
+    }
+
     // Nintendo games entered from the site
     const ninMatch = pathname.match(/^\/api\/nintendo(?:\/([^/]+))?$/);
     if (ninMatch && ['POST', 'PUT', 'DELETE'].includes(m)) {
@@ -536,8 +566,8 @@ const firstSync = config.syncOnStart || !readLibrary() ? runSync().catch((e) => 
 if (config.demo) {
   firstSync.then(() => {
     setPresence(demoPresence(readLibrary()?.games ?? []));
-    if (!fs.existsSync(path.join(config.dataDir, 'notes.json'))) {
-      fs.writeFileSync(path.join(config.dataDir, 'notes.json'), JSON.stringify(demoNotes(), null, 2));
+    for (const [name, data] of [['notes.json', demoNotes], ['collections.json', demoCollections], ['wishlist.json', demoWishlist]]) {
+      if (!fs.existsSync(path.join(config.dataDir, name))) fs.writeFileSync(path.join(config.dataDir, name), JSON.stringify(data(), null, 2));
     }
   });
 } else if (config.presenceIntervalSec > 0) {

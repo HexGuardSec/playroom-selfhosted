@@ -5,13 +5,14 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { config } from './config.js';
 import { readNotes, validGameId } from './notes.js';
+import { readCollections, readWishlist, collectionsShapeOk, wishlistShapeOk } from './lists.js';
 
 export const BACKUP_FORMAT = 'playroom-backup';
 export const BACKUP_VERSION = 1;
 
 // Files kept in a backup. sessions.json is left out on purpose: a restored backup
 // must not bring back old sign-ins. igdb-cache.json is rebuilt by the next sync.
-export const BACKUP_FILES = ['account.json', 'settings.json', 'notes.json', 'history.json', 'nintendo.json', 'playnite.json', 'webhooks.json', 'library.json'];
+export const BACKUP_FILES = ['account.json', 'settings.json', 'notes.json', 'history.json', 'nintendo.json', 'playnite.json', 'webhooks.json', 'library.json', 'collections.json', 'wishlist.json'];
 // Files that hold secrets: written readable by the server user only
 const PRIVATE_FILES = new Set(['account.json', 'settings.json', 'webhooks.json']);
 
@@ -69,6 +70,8 @@ export function buildJsonExport(lib, history, appVersion) {
     museumName: lib?.museumName ?? config.museumName,
     games: exportRecords(lib?.games ?? [], notes),
     notes,
+    collections: readCollections(),
+    wishlist: readWishlist(),
     history: history ?? null,
   };
 }
@@ -132,6 +135,8 @@ export function validateBackup(archive) {
     'playnite.json': isObject,
     'webhooks.json': isObject,
     'library.json': (v) => isObject(v) && Array.isArray(v.games),
+    'collections.json': collectionsShapeOk,
+    'wishlist.json': wishlistShapeOk,
   };
   for (const [name, ok] of Object.entries(shapes)) {
     if (name in files && !ok(files[name])) throw Object.assign(new Error(`${name} is damaged`), { code: 'content' });
