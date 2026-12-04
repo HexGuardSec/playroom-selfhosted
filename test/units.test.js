@@ -228,7 +228,7 @@ test('notifications: only real changes, mentions off, readable headers', () => {
   assert.match(notify.buildMessage(many).text, /…and 8 more$/);
 });
 
-test('RomM games carry no playtime (null, not 0)', () => {
+test('RomM games carry no playtime before sessions are read (null, not 0)', () => {
   const g = romm.mapRom({ id: 1, name: 'A', platform_id: 1 }, new Map([[1, 'SNES']]));
   assert.equal(g.hours, null);
 });

@@ -9,6 +9,8 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 - **Wishlist**: games you do not own yet, added from an IGDB search (title, cover, release date) or by hand. They are split into coming soon, release date unknown and released, and tagged "In your collection" once the game shows up in your library.
 - **Collections**: a list of games you make yourself and order as you like (a retro Zelda marathon, a saga…). Progress follows each game's status, the next game to play is shown, and you close the collection once it is finished (it moves to the archive and can be reopened). A game's page has a button to add it to a collection and shows the collections it belongs to.
 - The JSON export, the backup and the restore include the wishlist and the collections (`wishlist.json`, `collections.json`).
+- **Playtime for RomM games**, read from RomM's play sessions (RomM 4.9 or later): total hours, last session, and the days in the activity calendar.
+- It needs the `roms.user.read` permission on the RomM token, plus `devices.read` since RomM 5.4 (both read only). Without them the sync works as before, without playtime, and Settings says so.
 
 ## [2.1.1] - 2026-12-03
 
