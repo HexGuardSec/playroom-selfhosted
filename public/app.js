@@ -325,7 +325,7 @@ function renderHome() {
       ${done.length ? `<section class="shelf"><div class="shelf-head"><h2>${t('home.doneShelf')}</h2><a href="#/100">${t('btn.seeAll')}</a></div>
         <div class="row">${done.slice(0, 14).map((g) => tile(g)).join('')}</div></section>` : ''}
       ${shownPlatforms().map((p) => {
-        // Platforms without playtime (RomM) have no "played" game: their shelf shows the latest sessions, then A to Z
+        // Platforms without any playtime (RomM without play sessions) have no "played" game: their shelf shows the latest sessions, then A to Z
         const pool = gamesOf(p);
         const playedList = pool.filter(played);
         const list = (playedList.length
@@ -514,7 +514,7 @@ function renderActivity() {
 }
 
 // ---------- Pile of shame ----------
-// RomM has no playtime: its games never count as forgotten purchases
+// RomM only knows the sessions its apps report: its games never count as forgotten purchases
 const inPile = (g) => g.platform !== 'romm' && !['ignored', 'done', 'dropped'].includes(noteOf(g)?.status) && !g.completed;
 const neverPlayed = () => state.lib.games.filter((g) => g.hours === 0 && inPile(g));
 const forgotten = () => {
@@ -1334,6 +1334,7 @@ function keyFields(current = {}, invalid = [], typed = {}) {
   return PLATFORM_FIELDS.map((p) => `<fieldset class="key-group" style="--c:${p.color}">
       <legend><span class="dot"></span>${p.label}</legend>
       <p class="muted key-help">${t(p.help)} <a href="${p.link}" target="_blank" rel="noopener noreferrer">${esc(p.link.replace('https://', ''))}</a></p>
+      ${p.id === 'romm' && state.lib?.platforms?.romm?.notice === 'playtime-denied' ? `<p class="muted key-help">${t('set.rommNoPlaytime')}</p>` : ''}
       ${p.fields.map(([name, label, secret]) => {
         const cur = current[name];
         const isSet = secret ? Boolean(cur?.set ?? cur) : false;
