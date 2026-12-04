@@ -20,7 +20,7 @@ Each release is tracked by a GitHub milestone of the same name.
 
 ## 2.2 — the collection itself (around mid-December 2026)
 
-- **Game status** ([#11](https://github.com/HexGuardSec/playroom-selfhosted/issues/11), requested by the community): a view or filter listing every game you marked Playing, Finished, To play or Dropped, separate from the 100 % achievements count.
+- **Game status** ([#11](https://github.com/HexGuardSec/playroom-selfhosted/issues/11), requested by the community): a view or filter listing every game you marked Playing, Finished, To play or Dropped, separate from the 100 % achievements count. Shipped early, in 2.1.2, in the new **Lists** tab.
 - **Genres and themes** ([#8](https://github.com/HexGuardSec/playroom-selfhosted/issues/8)): filter by genre (action, RPG, strategy…) and theme (horror, science fiction…), taken from IGDB.
 - **Windows, macOS and Linux badges** on Steam games ([#9](https://github.com/HexGuardSec/playroom-selfhosted/issues/9)), from the Steam store data, with a "plays on Linux" filter.
 - **ProtonDB rating and Steam Deck status** for Steam games ([#10](https://github.com/HexGuardSec/playroom-selfhosted/issues/10)): how well each game runs on Linux through Proton (platinum to borked) and Valve's Steam Deck verdict. ProtonDB has no official API, so this stays optional, cached, and the rest of Playroom keeps working if it stops answering.
@@ -31,7 +31,7 @@ Each release is tracked by a GitHub milestone of the same name.
 - **RetroAchievements**, through its official public API.
 - **GOG and Epic Games connectors** ([#12](https://github.com/HexGuardSec/playroom-selfhosted/issues/12)), optional: sync the library directly, through the unofficial APIs their own launchers use (GOG first). Until then, the Playnite import covers them.
 - **Physical copies**: box, cartridge or disc, edition, condition, where it is stored. Fits the "museum" idea.
-- **Wishlist** and a "next up" list for the backlog.
+- **Wishlist** (shipped early, in 2.1.2, with hand-made **collections** such as a retro Zelda marathon). Still to come: games of the wishlist inside a collection, and a "next up" list for the backlog.
 - **Year in review** page: hours played, games finished, most played platform, best month.
 - Better search and filters (platform, rating, time to beat).
 - **Steam Deck and other emulators**: playtime entered by hand or imported.

@@ -44,7 +44,7 @@ const groupOf = (g) => Object.keys(GROUPS).find((k) => GROUPS[k].members.include
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 const statusLabel = (k) => t(`status.${k}`);
-const EXTRA_PAGES = { activite: 'nav.activity', pile: 'nav.pile', notes: 'nav.notes' };
+const EXTRA_PAGES = { activite: 'nav.activity', listes: 'nav.lists', pile: 'nav.pile', notes: 'nav.notes' };
 const GLOBE = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 
 const state = { me: null, lib: null, notes: {}, activity: null, presence: null, featured: null, view: {}, editing: false };
@@ -660,6 +660,422 @@ function renderHidden() {
   }));
 }
 
+// ---------- Lists: statuses, wishlist and collections ----------
+const LIST_TABS = ['playing', 'todo', 'done', 'dropped', 'wishlist', 'collections'];
+const LIST_LABEL = { wishlist: 'lists.wishlist', collections: 'lists.collections' };
+const todayIso = () => new Date().toLocaleDateString('sv-SE');
+const normT = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[™®©]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const collections = () => state.lib.collections || [];
+const wishlist = () => state.lib.wishlist || [];
+const collectionById = (id) => collections().find((c) => c.id === id);
+/** Finished: marked "Finished" by hand, or 100% */
+const isFinished = (g) => noteOf(g)?.status === 'done' || Boolean(g.completed);
+const isDropped = (g) => !isFinished(g) && noteOf(g)?.status === 'dropped';
+const inCollection = (c, g) => [g.id, ...(g.altIds || [])].some((id) => c.games.includes(id));
+const collectionsOf = (g) => collections().filter((c) => inCollection(c, g));
+
+function collectionProgress(c) {
+  const games = c.games.map(gameById).filter(Boolean);
+  const done = games.filter(isFinished).length;
+  const dropped = games.filter(isDropped).length;
+  return {
+    games, done, dropped,
+    missing: c.games.length - games.length,
+    pct: games.length ? (done / games.length) * 100 : 0,
+    // Next game of the marathon: the first one neither finished nor dropped, in the collection's order
+    next: games.find((g) => !isFinished(g) && !isDropped(g)) || null,
+  };
+}
+
+/** A wished game already in the library (same IGDB game, or same title) */
+const ownedGame = (w) => state.lib.games.find((g) => (w.igdbId && noteOf(g)?.igdbId === w.igdbId) || normT(g.title) === normT(w.title));
+const wishWhen = (w) => (!w.releaseDate ? 'tba' : w.releaseDate > todayIso() ? 'soon' : 'out');
+const dayDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
+
+function listCount(k) {
+  if (k === 'wishlist') return wishlist().length;
+  if (k === 'collections') return collections().filter((c) => !c.closedAt).length;
+  return state.lib.games.filter((g) => noteOf(g)?.status === k).length;
+}
+
+function renderLists(sub) {
+  if (!LIST_TABS.includes(sub)) sub = 'playing';
+  app.innerHTML = `
+    <section class="page-head wrap"><h1>${t('lists.title')}</h1><p>${t('lists.intro')}</p></section>
+    <div class="wrap">
+      <nav class="seg list-tabs" aria-label="${esc(t('lists.title'))}">${LIST_TABS.map((k) => `<a href="#/listes/${k}" ${k === sub ? 'aria-current="page"' : ''}>${LIST_LABEL[k] ? t(LIST_LABEL[k]) : statusLabel(k)} <small>${n(listCount(k))}</small></a>`).join('')}</nav>
+      <div id="listBody"></div>
+    </div>`;
+  if (sub === 'wishlist') drawWishlist();
+  else if (sub === 'collections') drawCollections();
+  else drawStatus(sub);
+}
+
+function drawStatus(k) {
+  const list = state.lib.games.filter((g) => noteOf(g)?.status === k)
+    .sort((a, b) => (noteOf(b).updatedAt || '').localeCompare(noteOf(a).updatedAt || '') || a.title.localeCompare(b.title, loc()));
+  $('#listBody').innerHTML = list.length
+    ? `<p class="count list-count">${t('list.count', { n: n(list.length) })}</p><div class="grid">${list.map((g) => tile(g, { store: true })).join('')}</div>`
+    : `<div class="empty"><strong>${t('lists.emptyStatusT')}</strong>${t('lists.emptyStatus')}</div>`;
+}
+
+// ----- Wishlist -----
+function wishCase(w) {
+  return `<div class="case"><div class="poster"><b>${esc(w.title)}</b><i>${esc(w.system || '')}</i></div>${img(w.cover)}</div>`;
+}
+
+function wishCard(w) {
+  const owned = ownedGame(w);
+  const when = wishWhen(w);
+  return `<div class="review wish">
+    ${wishCase(w)}
+    <div class="review-body">
+      <div class="review-top"><b>${esc(w.title)}</b></div>
+      <div class="gp-tags">${w.system ? `<span class="tag">${esc(w.system)}</span>` : ''}
+        ${when !== 'tba' ? `<span class="tag ${when === 'soon' ? 'soon' : ''}">${t(when === 'soon' ? 'wish.releases' : 'wish.released', { date: dayDate(w.releaseDate) })}</span>` : ''}
+        ${owned ? `<button class="tag gold" data-open="${esc(owned.id)}">${t('wish.owned')}</button>` : ''}</div>
+      ${w.note ? `<p>${esc(w.note)}</p>` : ''}
+      ${isOwner() ? `<div class="row-actions"><button class="link-btn" data-wish-edit="${esc(w.id)}">${t('btn.edit')}</button>
+        <button class="link-btn danger" data-wish-del="${esc(w.id)}">${t('wish.remove')}</button></div>` : ''}
+    </div></div>`;
+}
+
+function wishForm() {
+  const f = state.view.wish;
+  const v = f.values;
+  const res = f.results;
+  return `<form class="panel wish-form" id="wishForm">
+    <h2>${t(f.editing ? 'wish.editTitle' : 'wish.add')}</h2>
+    ${state.lib.igdbEnabled ? `<div class="pick-form"><input class="search" id="wishQ" value="${esc(f.q || '')}" placeholder="${esc(t('wish.searchPh'))}" aria-label="${esc(t('wish.search'))}"><button class="btn ghost" type="button" id="wishSearch">${t('btn.search')}</button></div>
+      ${f.error ? `<p class="form-error">${esc(f.error)}</p>` : ''}
+      ${res === null ? `<p class="muted">${t('pick.searching')}</p>` : ''}
+      ${res && !res.length && !f.error ? `<p class="muted">${t('pick.none')}</p>` : ''}
+      ${res?.length ? `<div class="pick-grid">${res.map((r, i) => `<button type="button" class="pick-item" data-wish-pick="${i}" title="${esc(r.name)}">
+        <div class="case">${img(r.thumb || r.cover, [], { eager: true })}</div><span>${esc(r.name)}</span><em>${r.year || ''}</em></button>`).join('')}</div>` : ''}
+      <p class="muted">${t('wish.manual')}</p>` : ''}
+    <div class="field-row">
+      <label class="field"><span>${t('wish.title')}</span><input class="select" name="title" required maxlength="150" value="${esc(v.title || '')}"></label>
+      <label class="field"><span>${t('wish.system')}</span><input class="select" name="system" maxlength="60" value="${esc(v.system || '')}" placeholder="PS5, Switch 2, PC…"></label>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>${t('wish.date')}</span><input class="select" type="date" name="releaseDate" value="${esc(v.releaseDate || '')}"></label>
+      <label class="field"><span>${t('wish.note')}</span><input class="select" name="note" maxlength="500" value="${esc(v.note || '')}"></label>
+    </div>
+    ${v.cover ? `<p class="muted wish-cover">${img(v.cover, [], { eager: true })}${t('wish.coverPicked')} <button type="button" class="link-btn" id="wishNoCover">${t('wish.noCover')}</button></p>` : ''}
+    <p class="form-error" id="wishError" hidden></p>
+    <div class="reel-actions"><button class="btn" type="submit">${t('btn.save')}</button><button class="btn ghost" type="button" id="wishCancel">${t('btn.cancel')}</button></div>
+  </form>`;
+}
+
+function drawWishlist() {
+  const list = wishlist();
+  const groups = { soon: [], tba: [], out: [] };
+  for (const w of list) groups[wishWhen(w)].push(w);
+  groups.soon.sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
+  groups.out.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+  groups.tba.sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''));
+  const f = state.view.wish;
+  $('#listBody').innerHTML = `
+    ${isOwner() && !f ? `<div class="toolbar"><button class="btn add-btn" id="wishAdd">${t('wish.add')}</button></div>` : ''}
+    ${f ? wishForm() : ''}
+    ${Object.entries(groups).filter(([, g]) => g.length).map(([k, g]) => `<section class="shelf"><div class="shelf-head"><h2>${t(`wish.${k}`)}</h2><span class="muted">${n(g.length)}</span></div>
+      <div class="reviews">${g.map(wishCard).join('')}</div></section>`).join('')}
+    ${!list.length && !f ? `<div class="empty"><strong>${t('wish.emptyT')}</strong>${t('wish.empty')}</div>` : ''}`;
+
+  $('#wishAdd')?.addEventListener('click', () => {
+    state.view.wish = { editing: null, values: {}, q: '', results: undefined };
+    drawWishlist();
+    $('#wishForm [name=title]')?.focus();
+  });
+  app.querySelectorAll('[data-wish-edit]').forEach((b) => b.addEventListener('click', () => {
+    const w = list.find((x) => x.id === b.dataset.wishEdit);
+    state.view.wish = { editing: w.id, values: { ...w }, q: w.title, results: undefined };
+    drawWishlist();
+    $('#wishForm').scrollIntoView({ block: 'nearest' });
+  }));
+  app.querySelectorAll('[data-wish-del]').forEach((b) => b.addEventListener('click', async () => {
+    const w = list.find((x) => x.id === b.dataset.wishDel);
+    if (!confirm(t('wish.removeQ', { t: w.title }))) return;
+    try {
+      await api('DELETE', `api/wishlist/${encodeURIComponent(w.id)}`);
+    } catch (e) {
+      return alert(e.message);
+    }
+    state.lib.wishlist = list.filter((x) => x.id !== w.id);
+    chrome();
+    renderLists('wishlist');
+  }));
+  const form = $('#wishForm');
+  if (!form) return;
+  // Keep what was typed when the form is drawn again (search results, cover removed)
+  const keep = () => {
+    const fd = new FormData(form);
+    for (const k of ['title', 'system', 'releaseDate', 'note']) f.values[k] = fd.get(k);
+    f.q = $('#wishQ')?.value ?? f.q;
+  };
+  const search = async () => {
+    keep();
+    if (!f.q.trim()) return;
+    f.results = null;
+    f.error = null;
+    drawWishlist();
+    try {
+      f.results = (await api('GET', `api/covers?q=${encodeURIComponent(f.q)}&system=${encodeURIComponent(f.values.system || '')}`)).results;
+    } catch (e) {
+      f.results = [];
+      f.error = e.message;
+    }
+    if (state.view.wish === f) drawWishlist();
+  };
+  $('#wishSearch')?.addEventListener('click', search);
+  $('#wishQ')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      search();
+    }
+  });
+  form.querySelectorAll('[data-wish-pick]').forEach((b) => b.addEventListener('click', () => {
+    keep();
+    const r = f.results[Number(b.dataset.wishPick)];
+    Object.assign(f.values, { title: r.name, cover: r.cover || null, igdbId: r.id, releaseDate: r.released || f.values.releaseDate || '' });
+    f.results = undefined;
+    drawWishlist();
+  }));
+  $('#wishNoCover')?.addEventListener('click', () => {
+    keep();
+    Object.assign(f.values, { cover: null, igdbId: null });
+    drawWishlist();
+  });
+  $('#wishCancel').addEventListener('click', () => {
+    state.view.wish = null;
+    drawWishlist();
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    keep();
+    const v = f.values;
+    const body = { title: v.title, system: v.system || null, releaseDate: v.releaseDate || null, note: v.note || null, cover: v.cover || null, igdbId: v.igdbId ?? null };
+    try {
+      const { wish } = f.editing
+        ? await api('PUT', `api/wishlist/${encodeURIComponent(f.editing)}`, body)
+        : await api('POST', 'api/wishlist', body);
+      state.lib.wishlist = f.editing ? wishlist().map((x) => (x.id === wish.id ? wish : x)) : [...wishlist(), wish];
+    } catch (ex) {
+      const err = $('#wishError');
+      err.hidden = false;
+      err.textContent = ex.message;
+      return;
+    }
+    state.view.wish = null;
+    chrome();
+    renderLists('wishlist');
+  });
+}
+
+// ----- Collections -----
+function collectionCard(c) {
+  const p = collectionProgress(c);
+  const covers = p.games.filter((g) => g.cover).slice(0, 4);
+  return `<a class="col-card ${c.closedAt ? 'closed' : ''}" href="#/listes/collection/${esc(c.id)}">
+    <div class="col-covers">${covers.map((g) => `<div class="case">${img(g.cover, [g.coverFallback])}</div>`).join('') || '<div class="case"></div>'}</div>
+    <div class="col-info"><b>${esc(c.name)}</b>
+      <span class="muted">${c.closedAt ? t('col.closedOn', { date: date(c.closedAt) }) : t('col.progress', { a: n(p.done), b: n(p.games.length) })}</span>
+      <div class="xpbar"><span style="width:${p.pct}%"></span></div></div>
+  </a>`;
+}
+
+function drawCollections() {
+  const open = collections().filter((c) => !c.closedAt).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  const closed = collections().filter((c) => c.closedAt).sort((a, b) => b.closedAt.localeCompare(a.closedAt));
+  const creating = state.view.colNew;
+  $('#listBody').innerHTML = `
+    ${isOwner() && !creating ? `<div class="toolbar"><button class="btn add-btn" id="colAdd">${t('col.new')}</button></div>` : ''}
+    ${creating ? collectionForm({}) : ''}
+    ${open.length ? `<div class="col-grid">${open.map(collectionCard).join('')}</div>` : ''}
+    ${!open.length && !creating ? `<div class="empty"><strong>${t('col.emptyT')}</strong>${t('col.empty')}</div>` : ''}
+    ${closed.length ? `<section class="shelf"><div class="shelf-head"><h2>${t('col.archived')}</h2><span class="muted">${n(closed.length)}</span></div>
+      <div class="col-grid">${closed.map(collectionCard).join('')}</div></section>` : ''}`;
+  $('#colAdd')?.addEventListener('click', () => {
+    state.view.colNew = true;
+    drawCollections();
+    $('#colForm [name=name]')?.focus();
+  });
+  bindCollectionForm(null, async (body) => {
+    const { collection } = await api('POST', 'api/collections', body);
+    state.lib.collections = [...collections(), collection];
+    location.hash = `#/listes/collection/${collection.id}`;
+  }, () => {
+    state.view.colNew = false;
+    drawCollections();
+  });
+}
+
+function collectionForm(c) {
+  return `<form class="panel col-form" id="colForm">
+    <label class="field"><span>${t('col.name')}</span><input class="select" name="name" required maxlength="80" value="${esc(c.name || '')}" placeholder="${esc(t('col.namePh'))}"></label>
+    <label class="field"><span>${t('col.desc')}</span><textarea class="select" name="description" rows="2" maxlength="500">${esc(c.description || '')}</textarea></label>
+    <p class="form-error" id="colError" hidden></p>
+    <div class="reel-actions"><button class="btn" type="submit">${t('btn.save')}</button><button class="btn ghost" type="button" id="colCancel">${t('btn.cancel')}</button></div>
+  </form>`;
+}
+
+function bindCollectionForm(c, save, cancel) {
+  const form = $('#colForm');
+  if (!form) return;
+  $('#colCancel').addEventListener('click', cancel);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    try {
+      await save({ name: fd.get('name'), description: fd.get('description') });
+    } catch (ex) {
+      const err = $('#colError');
+      err.hidden = false;
+      err.textContent = ex.message;
+    }
+  });
+}
+
+/** Saves a change to a collection and keeps the local copy in step */
+async function patchCollection(c, body) {
+  const { collection } = await api('PUT', `api/collections/${encodeURIComponent(c.id)}`, body);
+  state.lib.collections = collections().map((x) => (x.id === collection.id ? collection : x));
+  return collection;
+}
+
+function renderCollection(id) {
+  const c = collectionById(id);
+  if (!c) {
+    app.innerHTML = `<div class="empty"><strong>${t('col.goneT')}</strong><a href="#/listes/collections">${t('lists.collections')}</a></div>`;
+    return;
+  }
+  const p = collectionProgress(c);
+  const owner = isOwner();
+  const v = state.view;
+  const allDone = p.games.length > 0 && !p.next;
+  const showcase = p.next?.hero ? p.next : p.games.find((g) => g.hero) || p.games[0];
+  const row = (g, i) => {
+    const st = noteOf(g)?.status || '';
+    return `<li class="col-row ${isFinished(g) ? 'is-done' : ''} ${p.next?.id === g.id ? 'is-next' : ''}" style="--c:${PLATFORMS[g.platform].color}">
+      <span class="col-num">${n(i + 1)}</span>
+      <button class="col-game" data-open="${esc(g.id)}">${caseArt(g)}<span><b>${esc(g.title)}</b><small>${esc(g.system || PLATFORMS[g.platform].label)}${g.hours ? `, ${hoursText(g.hours)}` : ''}</small></span></button>
+      ${owner && !c.closedAt
+        ? `<select class="select col-status" data-status="${esc(g.id)}" aria-label="${esc(t('col.status'))}"><option value="">${t('note.none')}</option>${STATUS_KEYS.filter((k) => k !== 'ignored').map((k) => `<option value="${k}" ${st === k ? 'selected' : ''}>${statusLabel(k)}</option>`).join('')}</select>
+          <span class="col-move"><button class="icon-btn" data-move="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="${esc(t('col.up'))}">↑</button><button class="icon-btn" data-move="${i}" data-dir="1" ${i === p.games.length - 1 ? 'disabled' : ''} aria-label="${esc(t('col.down'))}">↓</button><button class="icon-btn" data-drop="${esc(g.id)}" aria-label="${esc(t('col.removeGame'))}" title="${esc(t('col.removeGame'))}">✕</button></span>`
+        : `<span>${isFinished(g) ? `<span class="tag gold">${statusLabel('done')}</span>` : st ? `<span class="tag">${statusLabel(st)}</span>` : ''}</span>`}
+    </li>`;
+  };
+  const q = (v.colQ || '').trim().toLowerCase();
+  const found = v.colAdding && q ? state.lib.games.filter((g) => g.title.toLowerCase().includes(q)).slice(0, 30) : [];
+
+  app.innerHTML = `
+    <section class="banner" style="--c:var(--xp)">
+      ${bannerArt(p.games, showcase)}
+      <div class="banner-inner">
+        <div><h1>${esc(c.name)}</h1>${c.description ? `<div class="who">${esc(c.description)}</div>` : ''}
+          ${c.closedAt ? `<div class="who">${t('col.closedOn', { date: date(c.closedAt) })}</div>` : ''}</div>
+        <div class="banner-stats">
+          <div><div class="big">${n(p.games.length)}</div><div class="big-label">${t('home.games')}</div></div>
+          <div><div class="big" style="color:var(--xp)">${n(p.done)}</div><div class="big-label">${t('col.finished')}</div></div>
+          <div><div class="big">${n(p.pct)}<small>%</small></div><div class="big-label">${t('hero.complete')}</div></div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="xpbar col-bar"><span style="width:${p.pct}%"></span></div>
+      <p class="muted">${t('col.progress', { a: n(p.done), b: n(p.games.length) })}${p.dropped ? `, ${t('col.dropped', { n: n(p.dropped) })}` : ''}</p>
+      ${owner ? `<div class="toolbar col-tools">
+        ${!c.closedAt ? `<button class="btn" id="colAddGames">${t('col.addGames')}</button>` : ''}
+        <button class="btn ghost" id="colEdit">${t('col.edit')}</button>
+        <button class="btn ghost" id="colToggle">${t(c.closedAt ? 'col.reopen' : 'col.close')}</button>
+        <button class="btn ghost danger" id="colDelete">${t('col.delete')}</button>
+      </div>` : ''}
+      ${v.colEditing ? collectionForm(c) : ''}
+      ${owner && allDone && !c.closedAt ? `<div class="notice info col-done">${t('col.allDone')} <button class="btn" id="colCloseNow">${t('col.close')}</button></div>` : ''}
+      ${v.colAdding ? `<div class="panel col-add">
+        <div class="progress-top"><b>${t('col.addGames')}</b><button class="link-btn" id="colAddClose">${t('btn.close')}</button></div>
+        <input class="search" id="colQ" type="search" value="${esc(v.colQ || '')}" placeholder="${esc(t('col.searchPh'))}" aria-label="${esc(t('col.searchPh'))}">
+        ${found.length ? `<ul class="col-found">${found.map((g) => `<li><span>${esc(g.title)} <small class="muted">${esc(g.system || PLATFORMS[g.platform].label)}</small></span>
+          ${inCollection(c, g) ? `<span class="muted">${t('col.added')}</span>` : `<button class="btn ghost" data-add="${esc(g.id)}">${t('col.add')}</button>`}</li>`).join('')}</ul>` : q ? `<p class="muted">${t('pick.none')}</p>` : ''}
+      </div>` : ''}
+      ${p.next && !c.closedAt ? `<p class="col-next-label">${t('col.next')}: <button class="link-btn" data-open="${esc(p.next.id)}">${esc(p.next.title)}</button></p>` : ''}
+      ${p.games.length ? `<ol class="col-list">${p.games.map(row).join('')}</ol>` : `<div class="empty">${t('col.noGames')}</div>`}
+      ${p.missing ? `<p class="muted shelf-note">${t('col.missing', { n: n(p.missing) })}</p>` : ''}
+      <p class="shelf-note"><a class="link-btn" href="#/listes/collections">${t('col.back')}</a></p>
+    </div>`;
+
+  const redraw = () => renderCollection(id);
+  const act = async (fn) => {
+    try {
+      await fn();
+    } catch (e) {
+      return alert(e.message);
+    }
+    chrome();
+    redraw();
+  };
+  $('#colAddGames')?.addEventListener('click', () => { v.colAdding = true; redraw(); $('#colQ')?.focus(); });
+  $('#colAddClose')?.addEventListener('click', () => { v.colAdding = false; v.colQ = ''; redraw(); });
+  let timer;
+  $('#colQ')?.addEventListener('input', (e) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      v.colQ = e.target.value;
+      redraw();
+      const box = $('#colQ');
+      box.focus();
+      box.setSelectionRange(box.value.length, box.value.length);
+    }, 150);
+  });
+  app.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => act(() => patchCollection(c, { games: [...c.games, b.dataset.add] }))));
+  app.querySelectorAll('[data-drop]').forEach((b) => b.addEventListener('click', () => {
+    const g = gameById(b.dataset.drop);
+    act(() => patchCollection(c, { games: c.games.filter((x) => ![g.id, ...(g.altIds || [])].includes(x)) }));
+  }));
+  app.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('click', () => {
+    // Order of the games still in the library; ids no longer found stay at the end
+    const ids = p.games.map((g) => c.games.find((x) => [g.id, ...(g.altIds || [])].includes(x)));
+    const i = Number(b.dataset.move);
+    const j = i + Number(b.dataset.dir);
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    act(() => patchCollection(c, { games: [...ids, ...c.games.filter((x) => !ids.includes(x))] }));
+  }));
+  app.querySelectorAll('[data-status]').forEach((s) => s.addEventListener('change', () => {
+    const g = gameById(s.dataset.status);
+    act(() => storeNote(g, { ...(noteOf(g) || {}), status: s.value || null }));
+  }));
+  $('#colEdit')?.addEventListener('click', () => { v.colEditing = true; redraw(); });
+  bindCollectionForm(c, async (body) => {
+    await patchCollection(c, body);
+    v.colEditing = false;
+    redraw();
+  }, () => { v.colEditing = false; redraw(); });
+  const toggle = () => act(() => patchCollection(c, { closed: !c.closedAt }));
+  $('#colToggle')?.addEventListener('click', toggle);
+  $('#colCloseNow')?.addEventListener('click', toggle);
+  $('#colDelete')?.addEventListener('click', async () => {
+    if (!confirm(t('col.deleteQ', { t: c.name }))) return;
+    try {
+      await api('DELETE', `api/collections/${encodeURIComponent(c.id)}`);
+    } catch (e) {
+      return alert(e.message);
+    }
+    state.lib.collections = collections().filter((x) => x.id !== c.id);
+    location.hash = '#/listes/collections';
+  });
+}
+
+/** Game page: the open collections, with a box to add the game to each one or take it out */
+function collectionPickBlock(g) {
+  const open = collections().filter((c) => !c.closedAt);
+  return `<div class="progress picker-panel">
+    <div class="progress-top"><b>${t('col.addTo')}</b><button class="link-btn" id="colPickClose">${t('btn.close')}</button></div>
+    ${open.length ? `<div class="col-pick">${open.map((c) => `<label><input type="checkbox" data-col="${esc(c.id)}" ${inCollection(c, g) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('')}</div>`
+      : `<p class="muted">${t('col.none')}</p>`}
+    <a class="link-btn" href="#/listes/collections">${t('col.new')}</a>
+  </div>`;
+}
+
 // ---------- Platform pages and 100% ----------
 const SORTS = {
   hours: ['sort.hours', (a, b) => (b.hours ?? -1) - (a.hours ?? -1)],
@@ -841,6 +1257,7 @@ function openGame(id) {
   if (!g) return;
   state.editing = false;
   state.picking = false;
+  state.colPicking = false;
   drawGame(g);
   const d = $('#gamepage');
   if (!d.open) d.showModal();
@@ -865,6 +1282,7 @@ function drawGame(g) {
   if (isCoop(g)) tags.push(`<span class="tag online">${t('f.coop')}</span>`);
   if (g.completed) tags.push(`<span class="tag gold">${esc(g.completedAt ? t('gp.doneOn', { date: date(g.completedAt) }) : t('gp.done'))}</span>`);
   if (tr?.platinum) tags.push(`<span class="tag gold">${t('gp.plat')}</span>`);
+  for (const c of collectionsOf(g)) tags.push(`<a class="tag col-tag" href="#/listes/collection/${esc(c.id)}">${esc(c.name)}</a>`);
 
   $('#gpBody').innerHTML = `
     <div class="gp-top" style="--c:${P.color}">${heroArt(g)}${g.logo ? img(g.logo, [], { cls: 'hero-logo', eager: true }) : ''}</div>
@@ -890,17 +1308,33 @@ function drawGame(g) {
           </div>` : ''}
         </div>` : g.platform === 'nintendo' ? `<div class="progress"><div class="progress-top"><b>${t('ach.Word')}</b><span>${t('gp.noNinAch')}</span></div></div>` : ''}
         ${state.picking ? pickerBlock(g) : ''}
+        ${state.colPicking ? collectionPickBlock(g) : ''}
         ${ttbBlock(g)}
         ${noteBlock(g)}
         <div class="gp-actions">
           ${g.url ? `<a class="btn ghost" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(t('gp.openOn', { p: P.label }))}</a>` : ''}
           ${g.platform === 'nintendo' && isOwner() ? `<button class="btn ghost" id="editNintendo">${t('gp.editGame')}</button>` : ''}
+          ${isOwner() && !state.colPicking ? `<button class="btn ghost" id="colPick">${t('col.addTo')}</button>` : ''}
           ${isOwner() ? `<button class="btn ghost danger" id="hideGame" title="${esc(t('gp.hideHint'))}">${t('gp.hide')}</button>` : ''}
         </div>
       </div>
     </div>`;
 
   $('#hideGame')?.addEventListener('click', () => setHidden(g, true));
+  $('#colPick')?.addEventListener('click', () => { state.colPicking = true; drawGame(g); $('.col-pick, #colPickClose')?.scrollIntoView({ block: 'nearest' }); });
+  $('#colPickClose')?.addEventListener('click', () => { state.colPicking = false; drawGame(g); });
+  document.querySelectorAll('[data-col]').forEach((box) => box.addEventListener('change', async () => {
+    const c = collectionById(box.dataset.col);
+    const games = box.checked ? [...c.games, g.id] : c.games.filter((x) => ![g.id, ...(g.altIds || [])].includes(x));
+    try {
+      await patchCollection(c, { games });
+    } catch (e) {
+      box.checked = !box.checked;
+      return alert(e.message);
+    }
+    drawGame(g);
+    renderPage();
+  }));
   $('#editNintendo')?.addEventListener('click', () => openNintendoForm(g));
   $('#coverPick')?.addEventListener('click', () => {
     state.picking = true;
@@ -1165,7 +1599,7 @@ document.addEventListener('click', (e) => {
 /** Translated API error: the server returns a stable code (auth, rate, exists…) */
 const ERR_KEYS = { auth: 'err.auth', login: 'err.login', setupCode: 'err.setupCode', username: 'err.username', password: 'err.password', origin: 'err.origin', private: 'err.auth', rate: 'err.rate', demo: 'err.demo', exists: 'err.exists', igdb: 'err.igdb', igdbOff: 'err.igdbOff', server: 'err.server', invalid: 'err.invalid',
   'backup.format': 'err.backup.format', 'backup.version': 'err.backup.version', 'backup.account': 'err.backup.account', 'backup.content': 'err.backup.content',
-  'playnite.format': 'err.pn.format', 'playnite.columns': 'err.pn.columns', 'playnite.empty': 'err.pn.empty', webhookOff: 'err.whOff' };
+  'playnite.format': 'err.pn.format', 'playnite.columns': 'err.pn.columns', 'playnite.empty': 'err.pn.empty', webhookOff: 'err.whOff', notFound: 'err.notFound' };
 function apiError(status, data) {
   const key = ERR_KEYS[data?.error];
   return new Error(key ? t(key) : t('err.http', { n: status }));
@@ -1212,7 +1646,7 @@ function chrome() {
   $('#tabs').innerHTML =
     tabs.map((tab) => (GROUPS[tab[0]] ? groupTab(tab, route) : tabLink(tab))).join('') +
     '<span class="tab-sep" aria-hidden="true"></span>' +
-    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route === href ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
+    extras.map(([href, label]) => `<a class="tab" href="#/${href}" ${route === href || route.startsWith(`${href}/`) ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
     ((lib.hiddenGames || []).length ? `<a class="tab" href="#/masques" ${route === 'masques' ? 'aria-current="page"' : ''}>${t('nav.hidden')}<span class="n">${n(lib.hiddenGames.length)}</span></a>` : '');
 
   const notes = [];
@@ -1292,7 +1726,10 @@ function renderPage() {
     state.view.store = r;
     renderList(group);
   } else if (PLATFORMS[r] || LIST_PAGES[r]) renderList(r);
-  else if (r === 'activite') renderActivity();
+  else if (base === 'listes') {
+    if (sub === 'collection') renderCollection(r.split('/')[2]);
+    else renderLists(sub);
+  } else if (r === 'activite') renderActivity();
   else if (r === 'pile') renderPile();
   else if (r === 'notes') renderNotes();
   else if (r === 'masques') renderHidden();
