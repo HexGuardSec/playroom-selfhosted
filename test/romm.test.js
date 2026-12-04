@@ -39,7 +39,7 @@ const ROMS = Array.from({ length: 620 }, (_, i) => ({
   platform_id: i % 2 ? 2 : 1,
   url_cover: i === 0 ? 'https://images.igdb.com/igdb/image/upload/t_cover_big/abc.jpg' : i === 1 ? 'http://lan.example/cover.jpg' : null,
   igdb_id: i === 0 ? 1234 : null,
-  siblings: i === 4 ? [{ id: 901 }, { id: 6 }] : [],
+  sibling_roms: i === 4 ? [{ id: 901 }, { id: 6 }] : [],
   rom_user: i === 2 ? { hidden: true } : i === 3 ? { status: 'completed_100', last_played: '2026-10-01T12:00:00Z' } : i === 4 ? { completion: 100 } : {},
 }));
 

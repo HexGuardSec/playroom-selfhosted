@@ -143,7 +143,7 @@ export async function syncRomm({ url, token }, previous = []) {
     // A grouped game also counts the time of its other versions, unless they are listed on their own
     const claimed = new Set(roms.map(([, r]) => r.id));
     for (const [g, r] of roms) {
-      const others = (Array.isArray(r.siblings) ? r.siblings : []).map((s) => s?.id).filter((id) => Number.isInteger(id) && !claimed.has(id));
+      const others = (Array.isArray(r.sibling_roms) ? r.sibling_roms : []).map((s) => s?.id).filter((id) => Number.isInteger(id) && !claimed.has(id));
       for (const id of others) claimed.add(id);
       addPlaytime(g, [r.id, ...others], sessions);
     }
