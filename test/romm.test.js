@@ -18,6 +18,20 @@ let romm;
 let rommUrl;
 const seen = [];
 
+// Play sessions: 'ok', 403 (token without the permission), 404 (RomM before 4.9) or 500
+let playMode = 403;
+const session_ = (id, rom_id, start_time, minutes) => ({ id, rom_id, start_time, end_time: new Date(Date.parse(`${start_time.replace(/Z$/, '')}Z`) + minutes * 60000).toISOString(), duration_ms: minutes * 60000 });
+// Two pages: 1000 one-minute sessions on ROM 6, then the rest
+const SESSIONS = [
+  ...Array.from({ length: 1000 }, (_, i) => session_(i + 1, 6, '2026-09-10T12:00:00Z', 1)),
+  session_(1001, 4, '2026-11-02T12:00:00Z', 90),
+  session_(1002, 4, '2026-11-03T12:00:00', 30), // no time zone: UTC
+  session_(1003, 901, '2026-11-04T12:00:00Z', 60), // another version of ROM 5
+  session_(1004, 7, '2026-11-05T12:00:00Z', 1),
+  session_(1005, null, '2026-11-05T12:00:00Z', 60),
+  session_(1001, 4, '2026-11-02T12:00:00Z', 90), // shifted between two pages
+];
+
 // 620 games: two pages of 500 on a recent RomM
 const ROMS = Array.from({ length: 620 }, (_, i) => ({
   id: i + 1,
@@ -25,6 +39,7 @@ const ROMS = Array.from({ length: 620 }, (_, i) => ({
   platform_id: i % 2 ? 2 : 1,
   url_cover: i === 0 ? 'https://images.igdb.com/igdb/image/upload/t_cover_big/abc.jpg' : i === 1 ? 'http://lan.example/cover.jpg' : null,
   igdb_id: i === 0 ? 1234 : null,
+  sibling_roms: i === 4 ? [{ id: 901 }, { id: 6 }] : [],
   rom_user: i === 2 ? { hidden: true } : i === 3 ? { status: 'completed_100', last_played: '2026-10-01T12:00:00Z' } : i === 4 ? { completion: 100 } : {},
 }));
 
@@ -55,6 +70,12 @@ before(async () => {
       const limit = Number(u.searchParams.get('limit'));
       const offset = Number(u.searchParams.get('offset'));
       return send(200, { items: ROMS.slice(offset, offset + limit), total: ROMS.length, limit, offset });
+    }
+    if (u.pathname === '/api/play-sessions') {
+      if (playMode !== 'ok') return send(playMode, { detail: 'no' });
+      const limit = Number(u.searchParams.get('limit'));
+      const offset = Number(u.searchParams.get('offset'));
+      return send(200, SESSIONS.slice(offset, offset + limit));
     }
     send(404, { detail: 'Not Found' });
   });
@@ -110,6 +131,54 @@ test('RomM sync: every page, platforms, covers, completion, hidden games skipped
   const pages = seen.filter((s) => s.url.startsWith('/api/roms'));
   assert.equal(pages.length, 2);
   assert.match(pages[0].url, /group_by_meta_id=true/);
+});
+
+test('RomM token without the play session permission: games synced as before, with a notice', async () => {
+  const lib = await syncAndRead(); // playMode is 403 since the first sync
+  assert.equal(lib.platforms.romm.ok, true);
+  assert.equal(lib.platforms.romm.error, undefined);
+  assert.equal(lib.platforms.romm.notice, 'playtime-denied');
+  const games = lib.games.filter((g) => g.platform === 'romm');
+  assert.equal(games.length, 619);
+  assert.ok(games.every((g) => g.hours === null && !('_sessions' in g)));
+});
+
+test('RomM play sessions: every page, totals per game, last session, activity days', async () => {
+  playMode = 'ok';
+  seen.length = 0;
+  const lib = await syncAndRead();
+  assert.equal(lib.platforms.romm.notice, undefined);
+  assert.deepEqual(seen.filter((s) => s.url.startsWith('/api/play-sessions')).map((s) => s.url), [
+    '/api/play-sessions?limit=1000&offset=0',
+    '/api/play-sessions?limit=1000&offset=1000',
+  ]);
+  const byId = Object.fromEntries(lib.games.map((g) => [g.id, g]));
+  assert.equal(byId['romm-4'].hours, 2, 'a session seen twice counts once');
+  assert.equal(byId['romm-4'].lastPlayed, '2026-11-03T12:30:00.000Z');
+  assert.equal(byId['romm-5'].hours, 1, 'time of another version, not of a listed ROM');
+  assert.equal(byId['romm-6'].hours, 16.7);
+  assert.equal(byId['romm-7'].hours, 0.1, 'one minute is not "never launched"');
+  assert.equal(byId['romm-1'].hours, null);
+  assert.ok(!('_sessions' in byId['romm-4']));
+
+  const daysOf = async (id) => Object.entries((await (await req('GET', '/api/activity')).json()).days).filter(([, d]) => id in d).map(([day, d]) => [day, d[id]]);
+  const local = (iso) => new Date(iso).toLocaleDateString('sv-SE');
+  assert.deepEqual(await daysOf('romm-4'), [[local('2026-11-02T12:00:00Z'), 1.5], [local('2026-11-03T12:00:00Z'), 0.5]]);
+  await syncAndRead();
+  assert.deepEqual(await daysOf('romm-6'), [[local('2026-09-10T12:00:00Z'), 16.7]], 'not added twice');
+});
+
+test('RomM play sessions failing: the previous playtime is kept; before RomM 4.9, none and no notice', async () => {
+  playMode = 500;
+  const lib = await syncAndRead();
+  assert.equal(lib.platforms.romm.ok, true);
+  assert.equal(lib.games.find((g) => g.id === 'romm-4').hours, 2);
+  assert.ok(!logs.includes(TOKEN) && !logs.includes(rommUrl));
+  playMode = 404;
+  const old = await syncAndRead();
+  assert.equal(old.platforms.romm.ok, true);
+  assert.equal(old.platforms.romm.notice, undefined);
+  assert.equal(old.games.find((g) => g.id === 'romm-4').hours, null);
 });
 
 test('RomM errors: a clear message, without the address or the token', async () => {

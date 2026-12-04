@@ -1,4 +1,5 @@
-// History: playtime per day (from the difference between two syncs) and dated achievements.
+// History: playtime per day (from the difference between two syncs, or from dated sessions
+// when the platform has them) and dated achievements.
 // File data/history.json:
 //   since        date of the first reading
 //   last         { gameId: hours at the last reading }
@@ -44,8 +45,10 @@ export function recordSnapshot(games, { steamFresh = false, partial = false } = 
   // Hours since the previous reading: nobody can have played longer than that
   const elapsed = lastSync ? (now - lastSync) / 3600000 : 0;
 
+  recordSessions(h, games.filter((g) => g._sessions));
+
   for (const g of games) {
-    if (typeof g.hours !== 'number') continue;
+    if (g._sessions || typeof g.hours !== 'number') continue;
     // Old id (format change): carry its value over
     let prev = h.last[g.id];
     if (typeof prev !== 'number') {
@@ -93,6 +96,27 @@ export function recordSnapshot(games, { steamFresh = false, partial = false } = 
 
   write(h);
   return h;
+}
+
+/** Games with dated sessions (RomM): their days are rebuilt from them on every sync */
+function recordSessions(h, games) {
+  if (!games.length) return;
+  const ids = new Set(games.map((g) => g.id));
+  for (const [day, bucket] of Object.entries(h.days)) {
+    for (const id of Object.keys(bucket)) if (ids.has(id)) delete bucket[id];
+    if (!Object.keys(bucket).length) delete h.days[day];
+  }
+  for (const g of games) {
+    const perDay = {};
+    for (const [start, hours] of g._sessions) {
+      const day = localDay(new Date(start));
+      perDay[day] = (perDay[day] || 0) + hours;
+    }
+    for (const [day, hours] of Object.entries(perDay)) {
+      if (hours >= 0.05) (h.days[day] ??= {})[g.id] = round1(hours);
+    }
+    if (typeof g.hours === 'number') h.last[g.id] = g.hours;
+  }
 }
 
 /** Data sent to the site: the last 400 days */

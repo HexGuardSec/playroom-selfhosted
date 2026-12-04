@@ -85,7 +85,7 @@ async function doSync() {
     playstation: config.psn.npsso ? () => syncPlayStation(config.psn) : null,
     xbox: config.xbox.openxblKey ? () => syncXbox(config.xbox, prevGames('xbox')) : null,
     nintendo: () => syncNintendo(config.dataDir),
-    romm: config.romm.url && config.romm.token ? () => syncRomm(config.romm) : null,
+    romm: config.romm.url && config.romm.token ? () => syncRomm(config.romm, prevGames('romm')) : null,
     pc: readImport(config.dataDir) ? () => syncPlaynite(config.dataDir) : null,
   };
 
@@ -100,7 +100,7 @@ async function doSync() {
     try {
       log('sync', `${name}: start`);
       const res = await task();
-      platforms[name] = { enabled: true, ok: true, profile: res.profile, syncedAt: new Date().toISOString() };
+      platforms[name] = { enabled: true, ok: true, profile: res.profile, syncedAt: new Date().toISOString(), ...(res.notice ? { notice: res.notice } : {}) };
       games.push(...res.games);
       log('sync', `${name}: ${res.games.length} games in ${((Date.now() - started) / 1000).toFixed(1)} s`);
     } catch (e) {
@@ -127,7 +127,10 @@ async function doSync() {
   } catch (e) {
     log('history', e.message);
   }
-  for (const g of games) delete g._unlocks;
+  for (const g of games) {
+    delete g._unlocks;
+    delete g._sessions;
+  }
 
   const lib = {
     museumName: config.museumName,

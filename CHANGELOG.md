@@ -2,6 +2,12 @@
 
 All notable changes to Playroom are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Playtime for RomM games**, read from RomM's play sessions (RomM 4.9 or later): total hours, last session, and the days in the activity calendar.
+- It needs the `roms.user.read` permission on the RomM token, plus `devices.read` since RomM 5.4 (both read only). Without them the sync works as before, without playtime, and Settings says so.
+
 ## [2.1.1] - 2026-12-03
 
 ### Added
