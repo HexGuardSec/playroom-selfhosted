@@ -216,6 +216,7 @@ D.en = {
   'col.goneT': 'This collection no longer exists', 'col.addTo': 'Add to a collection', 'col.none': 'No open collection yet.',
   'err.notFound': 'This item no longer exists: reload the page.',
   'format.label': 'Format', 'format.physical': 'Physical copy', 'format.digital': 'Digital', 'format.subscription': 'Subscription (PS Plus, Game Pass…)', 'wish.price': 'Price', 'wish.url': 'Link to the store or a price page', 'wish.link': 'See the price page',
+  'romm.hours': 'Hours played (by hand)', 'romm.last': 'Last session (by hand)', 'romm.done': 'Finished', 'romm.followRomm': 'As RomM says', 'romm.yes': 'Yes, finished', 'romm.no': 'No, not finished', 'romm.hint': 'These values win over RomM at every sync. Leave them empty to follow RomM.',
 };
 
 D.fr = {
@@ -411,6 +412,7 @@ D.fr = {
   'col.goneT': 'Cette collection n’existe plus', 'col.addTo': 'Ajouter à une collection', 'col.none': 'Aucune collection ouverte pour l’instant.',
   'err.notFound': 'Cet élément n’existe plus : recharge la page.',
   'format.label': 'Format', 'format.physical': 'Boîte', 'format.digital': 'Dématérialisé', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prix', 'wish.url': 'Lien vers la boutique ou une page de prix', 'wish.link': 'Voir la page de prix',
+  'romm.hours': 'Heures de jeu (à la main)', 'romm.last': 'Dernière session (à la main)', 'romm.done': 'Terminé', 'romm.followRomm': 'Comme RomM', 'romm.yes': 'Oui, terminé', 'romm.no': 'Non, pas terminé', 'romm.hint': 'Ces valeurs passent avant celles de RomM à chaque synchro. Laisse vide pour suivre RomM.',
 };
 
 // ---------- Engine ----------

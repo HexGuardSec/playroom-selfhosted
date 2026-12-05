@@ -222,4 +222,5 @@ export default {
   'col.goneT': '这个合集已不存在', 'col.addTo': '添加到合集', 'col.none': '还没有进行中的合集。',
   'err.notFound': '此项目已不存在：请刷新页面。',
   'format.label': '形式', 'format.physical': '实体版', 'format.digital': '数字版', 'format.subscription': '订阅（PS Plus、Game Pass 等）', 'wish.price': '价格', 'wish.url': '商店或价格页面链接', 'wish.link': '查看价格页面',
+  'romm.hours': '游戏时长（手动）', 'romm.last': '最近一次游玩（手动）', 'romm.done': '已通关', 'romm.followRomm': '以 RomM 为准', 'romm.yes': '是，已通关', 'romm.no': '否，未通关', 'romm.hint': '每次同步时，这些值优先于 RomM 的数据。留空则以 RomM 为准。',
 };

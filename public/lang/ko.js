@@ -222,4 +222,5 @@ export default {
   'col.goneT': '이 컬렉션은 더 이상 없습니다', 'col.addTo': '컬렉션에 추가', 'col.none': '아직 열린 컬렉션이 없습니다.',
   'err.notFound': '이 항목은 더 이상 없습니다. 페이지를 새로 고치세요.',
   'format.label': '형태', 'format.physical': '패키지', 'format.digital': '디지털', 'format.subscription': '구독(PS Plus, Game Pass 등)', 'wish.price': '가격', 'wish.url': '스토어 또는 가격 페이지 링크', 'wish.link': '가격 페이지 보기',
+  'romm.hours': '플레이 시간(직접 입력)', 'romm.last': '마지막 세션(직접 입력)', 'romm.done': '완료', 'romm.followRomm': 'RomM 기준', 'romm.yes': '예, 완료', 'romm.no': '아니요, 미완료', 'romm.hint': '동기화할 때마다 이 값이 RomM 값보다 우선합니다. RomM을 따르려면 비워 두세요.',
 };

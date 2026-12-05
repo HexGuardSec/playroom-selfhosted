@@ -222,4 +222,5 @@ export default {
   'col.goneT': 'このコレクションは存在しません', 'col.addTo': 'コレクションに追加', 'col.none': '開いているコレクションはまだありません。',
   'err.notFound': 'この項目は存在しません。ページを再読み込みしてください。',
   'format.label': '形式', 'format.physical': 'パッケージ版', 'format.digital': 'ダウンロード版', 'format.subscription': 'サブスクリプション（PS Plus、Game Passなど）', 'wish.price': '価格', 'wish.url': 'ストアまたは価格ページへのリンク', 'wish.link': '価格ページを見る',
+  'romm.hours': 'プレイ時間（手入力）', 'romm.last': '最後のセッション（手入力）', 'romm.done': 'クリア済み', 'romm.followRomm': 'RomMに従う', 'romm.yes': 'はい、クリア済み', 'romm.no': 'いいえ、未クリア', 'romm.hint': '同期のたびに、これらの値がRomMの値より優先されます。RomMに従う場合は空のままにしてください。',
 };

@@ -773,6 +773,12 @@ function wishForm() {
       <label class="field"><span>${t('wish.note')}</span><input class="select" name="note" maxlength="500" value="${esc(v.note || '')}"></label>
     </div>
     <div class="field-row">
+      ${g.platform === 'romm' ? `<div class="field-row">
+        <label class="field"><span>${t('romm.hours')}</span><input class="select" type="number" name="manualHours" min="0" max="100000" step="0.1" value="${v.manualHours ?? ''}" placeholder="${g.hours ? esc(n1(g.hours)) : '—'}"></label>
+        <label class="field"><span>${t('romm.last')}</span><input class="select" type="date" name="manualLastPlayed" value="${esc(v.manualLastPlayed || '')}"></label>
+      </div>
+      <label class="field"><span>${t('romm.done')}</span><select class="select" name="manualCompleted"><option value="">${t('romm.followRomm')}</option><option value="true" ${v.manualCompleted === true ? 'selected' : ''}>${t('romm.yes')}</option><option value="false" ${v.manualCompleted === false ? 'selected' : ''}>${t('romm.no')}</option></select></label>
+      <p class="muted">${t('romm.hint')}</p>` : ''}
       <label class="field"><span>${t('format.label')}</span><select class="select" name="format"><option value="">${t('note.none')}</option>${FORMAT_KEYS.map((k) => `<option value="${k}" ${v.format === k ? 'selected' : ''}>${formatLabel(k)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('wish.price')}</span><input class="select" name="price" maxlength="40" value="${esc(v.price || '')}" placeholder="59,99 €"></label>
     </div>
@@ -1389,11 +1395,22 @@ function drawGame(g) {
       e.preventDefault();
       const fd = new FormData(form);
       const prev = noteOf(g) || {};
-      const body = { cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null };
+      const body = { cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null,
+        manualHours: prev.manualHours ?? null, manualLastPlayed: prev.manualLastPlayed || null, manualCompleted: prev.manualCompleted ?? null };
+      if (g.platform === 'romm') {
+        body.manualHours = fd.get('manualHours') === '' ? null : Number(fd.get('manualHours'));
+        body.manualLastPlayed = fd.get('manualLastPlayed') || null;
+        body.manualCompleted = fd.get('manualCompleted') === '' ? null : fd.get('manualCompleted') === 'true';
+      }
       const err = $('#noteError');
       try {
         await storeNote(g, body);
         state.editing = false;
+        // The hours and the finished mark come from the server: reload, then reopen the game
+        if (g.platform === 'romm') {
+          await load();
+          return openGame(g.id);
+        }
         drawGame(g);
         chrome(); // the number of online games may have changed
         renderPage(); // refresh the page behind the dialog

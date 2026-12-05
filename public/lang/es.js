@@ -222,4 +222,5 @@ export default {
   'col.goneT': 'Esta colección ya no existe', 'col.addTo': 'Añadir a una colección', 'col.none': 'Aún no hay ninguna colección abierta.',
   'err.notFound': 'Este elemento ya no existe: recarga la página.',
   'format.label': 'Formato', 'format.physical': 'Copia física', 'format.digital': 'Digital', 'format.subscription': 'Suscripción (PS Plus, Game Pass…)', 'wish.price': 'Precio', 'wish.url': 'Enlace a la tienda o a una página de precios', 'wish.link': 'Ver la página de precios',
+  'romm.hours': 'Horas jugadas (a mano)', 'romm.last': 'Última sesión (a mano)', 'romm.done': 'Terminado', 'romm.followRomm': 'Según RomM', 'romm.yes': 'Sí, terminado', 'romm.no': 'No, sin terminar', 'romm.hint': 'Estos valores prevalecen sobre los de RomM en cada sincronización. Déjalos vacíos para seguir a RomM.',
 };

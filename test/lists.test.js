@@ -170,3 +170,26 @@ test('game format is saved in the notes and exported', async () => {
   const csv = await (await req('GET', '/api/export?format=csv')).text();
   assert.match(csv, /status,format,tier/);
 });
+
+test('RomM games: hours, last session and finished typed by hand', async () => {
+  const id = 'romm-manual-1';
+  const put = (b) => req('PUT', `/api/notes/${id}`, b);
+  const note = (await (await put({ manualHours: '12.34', manualLastPlayed: '2026-11-30', manualCompleted: true })).json()).note;
+  assert.deepEqual([note.manualHours, note.manualLastPlayed, note.manualCompleted], [12.3, '2026-11-30', true]);
+  const bad = (await (await put({ manualHours: -5, manualLastPlayed: '2026-02-30', manualCompleted: 'yes' })).json()).note;
+  assert.deepEqual([bad.manualHours, bad.manualLastPlayed, bad.manualCompleted], [0, null, null], 'negative hours stop at 0, impossible date and non-boolean dropped');
+  assert.equal((await put({ manualHours: 'abc' })).status, 400);
+  assert.equal((await (await put({})).json()).note, null, 'an empty note is removed');
+
+  const { withManual } = await import('../src/notes.js');
+  const romm = { id, platform: 'romm', hours: 2, lastPlayed: '2026-01-01T00:00:00.000Z', completed: false };
+  const notes = { [id]: { manualHours: 40.5, manualLastPlayed: '2026-11-30', manualCompleted: true } };
+  const out = withManual(romm, notes);
+  assert.equal(out.hours, 40.5);
+  assert.equal(out.lastPlayed.slice(0, 10), '2026-11-30');
+  assert.equal(out.completed, true);
+  assert.equal(romm.hours, 2, 'the library entry is not changed');
+  const steam = { id: 'steam-1', platform: 'steam', hours: 2 };
+  assert.equal(withManual(steam, { 'steam-1': { manualHours: 99 } }), steam, 'only RomM games');
+  assert.equal(withManual(romm, { [id]: { manualCompleted: false } }).hours, 2, 'a value left empty follows RomM');
+});
