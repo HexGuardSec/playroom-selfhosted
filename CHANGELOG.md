@@ -2,7 +2,7 @@
 
 All notable changes to Playroom are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.1.2] - 2026-12-05
 
 ### Added
 - **Lists** tab: your games by status (Playing, To play, Finished, Dropped), a wishlist and your own collections, requested by the community.
