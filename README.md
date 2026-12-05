@@ -31,6 +31,7 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 - **Activity**: GitHub-style calendar, hours per week, streaks and the games of the month.
 - **Pile of shame**: games you bought and never launched, how long they take to beat, and a roulette for when you cannot decide.
 - **Ratings**: S-to-D tier list, score out of 10 and short reviews.
+- **Lists and collections**: your games by status (playing, to play, finished, dropped), a wishlist with release dates (coming soon, released), and collections you build yourself, such as a retro Zelda marathon: ordered games, progress, next game to play, then close the collection once it is finished.
 - **Notifications**: new achievements, platinum trophies, 100% completions and sync failures sent to Discord, ntfy, Gotify or any webhook.
 - **Your data stays yours**: export to JSON or CSV, and a one-file backup you can restore on a new server.
 - **Now playing**: a live badge when you are in game on Steam, PlayStation or Xbox.
@@ -197,7 +198,7 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 ## Backups and maintenance
 
-- **Back up from Settings › Your data.** **Download a backup** saves everything needed to rebuild the installation (account, keys, ratings, Nintendo games, Playnite import, history) in one `.json.gz` file. **Restore** loads it on a new server and asks for the current password first. The file contains your API keys: keep it somewhere safe.
+- **Back up from Settings › Your data.** **Download a backup** saves everything needed to rebuild the installation (account, keys, ratings, wishlist, collections, Nintendo games, Playnite import, history) in one `.json.gz` file. **Restore** loads it on a new server and asks for the current password first. The file contains your API keys: keep it somewhere safe.
 - **Export**: **Download JSON** or **Download CSV** gives your collection with ratings and notes, without any key, to keep or open in a spreadsheet.
 - **Or back up the `data/` folder** directly. History cannot be rebuilt, so keep a copy.
 - **Update**: `docker compose pull && docker compose up -d` (or `git pull && docker compose up -d --build` if you build it yourself).
@@ -215,6 +216,7 @@ src/notify.js             notifications after each sync
 src/portability.js        export, backup and restore
 src/history.js            activity history (playtime per day)
 src/notes.js              ratings, picked covers, hidden games
+src/lists.js              wishlist and collections
 src/presence.js           "now playing"
 public/                   the website: index.html, app.js, styles.css, i18n.js, lang/
 test/                     automated tests

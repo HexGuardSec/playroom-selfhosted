@@ -23,6 +23,7 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 - **Activité** : calendrier façon GitHub, heures par semaine, séries et jeux du mois.
 - **Pile de la honte** : les jeux achetés jamais lancés, leur durée pour les finir, et une roue pour choisir quoi lancer ce soir.
 - **Notes** : tier list de S à D, note sur 10 et avis.
+- **Listes et collections** : tes jeux par statut (en cours, à faire, terminés, abandonnés), une wishlist avec les dates de sortie (à venir, sortis), et des collections que tu crées toi-même, comme un marathon Zelda rétro : jeux ordonnés, progression, prochain jeu à lancer, puis tu clôtures la collection une fois terminée.
 - **Notifications** : nouveaux succès, platines, jeux à 100 % et échecs de synchronisation envoyés sur Discord, ntfy, Gotify ou n'importe quel webhook.
 - **Tes données restent à toi** : export JSON ou CSV, et une sauvegarde en un seul fichier à restaurer sur un nouveau serveur.
 - **En train de jouer** : un badge en direct quand tu joues sur Steam, PlayStation ou Xbox.
@@ -112,7 +113,7 @@ Dans **Paramètres › Notifications**, choisis un service et colle son adresse 
 
 ## Entretien
 
-- **Sauvegarde depuis Paramètres › Tes données** : **Télécharger une sauvegarde** enregistre tout ce qu'il faut pour reconstruire l'installation (compte, clés, notes, jeux Nintendo, import Playnite, historique) dans un seul fichier `.json.gz`. **Restaurer** le recharge sur un nouveau serveur, après avoir redemandé le mot de passe. Le fichier contient tes clés d'API : garde-le en lieu sûr.
+- **Sauvegarde depuis Paramètres › Tes données** : **Télécharger une sauvegarde** enregistre tout ce qu'il faut pour reconstruire l'installation (compte, clés, notes, wishlist, collections, jeux Nintendo, import Playnite, historique) dans un seul fichier `.json.gz`. **Restaurer** le recharge sur un nouveau serveur, après avoir redemandé le mot de passe. Le fichier contient tes clés d'API : garde-le en lieu sûr.
 - **Export** : **Télécharger en JSON** ou **en CSV** donne ta collection avec tes notes, sans aucune clé.
 - **Ou sauvegarde directement le dossier `data/`** : l'historique ne peut pas être reconstruit.
 - **Mise à jour** : `docker compose pull && docker compose up -d` (ou `git pull && docker compose up -d --build` si tu construis l'image toi-même).
