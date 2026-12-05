@@ -773,12 +773,6 @@ function wishForm() {
       <label class="field"><span>${t('wish.note')}</span><input class="select" name="note" maxlength="500" value="${esc(v.note || '')}"></label>
     </div>
     <div class="field-row">
-      ${g.platform === 'romm' ? `<div class="field-row">
-        <label class="field"><span>${t('romm.hours')}</span><input class="select" type="number" name="manualHours" min="0" max="100000" step="0.1" value="${v.manualHours ?? ''}" placeholder="${g.hours ? esc(n1(g.hours)) : '—'}"></label>
-        <label class="field"><span>${t('romm.last')}</span><input class="select" type="date" name="manualLastPlayed" value="${esc(v.manualLastPlayed || '')}"></label>
-      </div>
-      <label class="field"><span>${t('romm.done')}</span><select class="select" name="manualCompleted"><option value="">${t('romm.followRomm')}</option><option value="true" ${v.manualCompleted === true ? 'selected' : ''}>${t('romm.yes')}</option><option value="false" ${v.manualCompleted === false ? 'selected' : ''}>${t('romm.no')}</option></select></label>
-      <p class="muted">${t('romm.hint')}</p>` : ''}
       <label class="field"><span>${t('format.label')}</span><select class="select" name="format"><option value="">${t('note.none')}</option>${FORMAT_KEYS.map((k) => `<option value="${k}" ${v.format === k ? 'selected' : ''}>${formatLabel(k)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('wish.price')}</span><input class="select" name="price" maxlength="40" value="${esc(v.price || '')}" placeholder="59,99 €"></label>
     </div>
@@ -1261,6 +1255,12 @@ function noteBlock(g) {
       <label class="field"><span>${t('note.type')}</span><select class="select" name="mode">
         <option value="">${t('note.auto', { x: t(g.online === true ? 'note.detOnline' : g.online === false ? 'note.detSolo' : 'note.detNone') })}</option>
         ${MODES.map((k) => `<option value="${k}" ${v.mode === k ? 'selected' : ''}>${t(MODE_LABEL[k])}</option>`).join('')}</select></label>
+      ${g.platform === 'romm' ? `<div class="field-row">
+        <label class="field"><span>${t('romm.hours')}</span><input class="select" type="number" name="manualHours" min="0" max="100000" step="0.1" value="${v.manualHours ?? ''}" placeholder="${g.hours ? esc(n1(g.hours)) : '—'}"></label>
+        <label class="field"><span>${t('romm.last')}</span><input class="select" type="date" name="manualLastPlayed" value="${esc(v.manualLastPlayed || '')}"></label>
+      </div>
+      <label class="field"><span>${t('romm.done')}</span><select class="select" name="manualCompleted"><option value="">${t('romm.followRomm')}</option><option value="true" ${v.manualCompleted === true ? 'selected' : ''}>${t('romm.yes')}</option><option value="false" ${v.manualCompleted === false ? 'selected' : ''}>${t('romm.no')}</option></select></label>
+      <p class="muted">${t('romm.hint')}</p>` : ''}
       <label class="field"><span>${t('format.label')}</span><select class="select" name="format"><option value="">${t('note.none')}</option>${FORMAT_KEYS.map((k) => `<option value="${k}" ${v.format === k ? 'selected' : ''}>${formatLabel(k)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('note.mine')}</span><textarea class="select" name="review" rows="4" maxlength="2000" placeholder="${esc(t('note.ph'))}">${esc(v.review || '')}</textarea></label>
       <p class="form-error" id="noteError" hidden></p>
