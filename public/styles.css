@@ -784,6 +784,7 @@ a.tag { text-decoration: none; }
 .col-num { font: 700 18px/1 var(--display); color: var(--muted); text-align: center; }
 .col-game { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; }
 .col-game .case { width: 46px; flex: none; }
+.col-game .poster b { display: none; }
 .col-game .case .complete, .col-game .case .tier-badge, .col-game .case .online-badge, .col-game .case .meter { display: none; }
 .col-game span { display: grid; gap: 4px; min-width: 0; }
 .col-game b { font: 600 16px/1.2 var(--display); overflow-wrap: anywhere; }

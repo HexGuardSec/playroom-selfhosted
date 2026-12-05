@@ -1004,13 +1004,16 @@ function renderCollection(id) {
       <p class="shelf-note"><a class="link-btn" href="#/listes/collections">${t('col.back')}</a></p>
     </div>`;
 
-  const redraw = () => renderCollection(id);
+  // The answer can come after the user went to another page: only draw this one if it is still open
+  const stillHere = () => currentRoute() === `listes/collection/${id}`;
+  const redraw = () => stillHere() && renderCollection(id);
   const act = async (fn) => {
     try {
       await fn();
     } catch (e) {
       return alert(e.message);
     }
+    if (!stillHere()) return;
     chrome();
     redraw();
   };
@@ -1021,8 +1024,10 @@ function renderCollection(id) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       v.colQ = e.target.value;
+      if (!v.colAdding) return;
       redraw();
       const box = $('#colQ');
+      if (!box) return;
       box.focus();
       box.setSelectionRange(box.value.length, box.value.length);
     }, 150);
