@@ -221,4 +221,6 @@ export default {
   'col.status': 'الحالة', 'col.missing': 'ألعاب لم تعد في المكتبة (مخفية أو محذوفة): {n}', 'col.back': 'كل المجموعات',
   'col.goneT': 'هذه المجموعة لم تعد موجودة', 'col.addTo': 'إضافة إلى مجموعة', 'col.none': 'لا توجد مجموعة مفتوحة بعد.',
   'err.notFound': 'هذا العنصر لم يعد موجودًا: أعد تحميل الصفحة.',
+  'format.label': 'الصيغة', 'format.physical': 'نسخة فعلية', 'format.digital': 'رقمية', 'format.subscription': 'اشتراك (PS Plus، Game Pass…)', 'wish.price': 'السعر', 'wish.url': 'رابط المتجر أو صفحة الأسعار', 'wish.link': 'عرض صفحة الأسعار',
+  'romm.hours': 'ساعات اللعب (يدويًا)', 'romm.last': 'آخر جلسة (يدويًا)', 'romm.done': 'منتهية', 'romm.followRomm': 'كما في RomM', 'romm.yes': 'نعم، منتهية', 'romm.no': 'لا، غير منتهية', 'romm.hint': 'تتقدم هذه القيم على قيم RomM عند كل مزامنة. اتركها فارغة لاتباع RomM.',
 };

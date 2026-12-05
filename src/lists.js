@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { config } from './config.js';
-import { validGameId } from './notes.js';
+import { validGameId, FORMATS } from './notes.js';
 
 export const MAX_WISHES = 1000;
 export const MAX_COLLECTIONS = 200;
@@ -61,6 +61,9 @@ function cleanWish(input, prev = {}) {
     cover: pick('cover', httpsUrl),
     igdbId: pick('igdbId', (v) => (Number.isInteger(v) && v > 0 ? v : null)),
     releaseDate: pick('releaseDate', validDate),
+    format: pick('format', (v) => (FORMATS.includes(v) ? v : null)),
+    price: pick('price', (v) => text(v, 40) || null),
+    url: pick('url', httpsUrl),
     note: pick('note', (v) => longText(v, 500) || null),
   };
 }

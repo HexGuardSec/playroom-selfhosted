@@ -11,7 +11,7 @@ import { upsertNintendo, removeNintendo, ensureNintendoFile } from './src/connec
 import { log, scrub } from './src/util.js';
 import { searchIgdb } from './src/connectors/igdb.js';
 import { readHistory, activityPayload } from './src/history.js';
-import { readNotes, saveNote, splitHidden, validGameId } from './src/notes.js';
+import { readNotes, saveNote, splitHidden, validGameId, withManual } from './src/notes.js';
 import * as lists from './src/lists.js';
 import { getPresence, pollPresence, setPresence } from './src/presence.js';
 import { demoNotes, demoPresence, demoCollections, demoWishlist } from './src/demo.js';
@@ -215,7 +215,7 @@ function publicLibrary(owner) {
   const lib = readLibrary();
   if (!lib) return null;
   const notes = readNotes();
-  const { visible, hidden } = splitHidden(lib.games, notes);
+  const { visible, hidden } = splitHidden(lib.games.map((g) => withManual(g, notes)), notes);
   return {
     ...lib,
     games: visible,
@@ -236,7 +236,7 @@ function widget() {
   const pres = getPresence();
   const playing = pres.playing?.[0] || null;
   const online = Object.values(pres.online || {}).some(Boolean);
-  const st = lib ? computeStats(splitHidden(lib.games).visible) : {};
+  const st = lib ? computeStats(splitHidden(lib.games.map((g) => withManual(g))).visible) : {};
   return {
     name: lib?.museumName ?? config.museumName,
     games: st.games ?? 0,
