@@ -221,4 +221,5 @@ export default {
   'col.status': 'Статус', 'col.missing': 'Игр больше нет в библиотеке (скрыты или удалены): {n}', 'col.back': 'Все коллекции',
   'col.goneT': 'Этой коллекции больше нет', 'col.addTo': 'Добавить в коллекцию', 'col.none': 'Открытых коллекций пока нет.',
   'err.notFound': 'Этого элемента больше нет: обновите страницу.',
+  'format.label': 'Формат', 'format.physical': 'Физическая копия', 'format.digital': 'Цифровая', 'format.subscription': 'Подписка (PS Plus, Game Pass…)', 'wish.price': 'Цена', 'wish.url': 'Ссылка на магазин или страницу с ценами', 'wish.link': 'Открыть страницу с ценами',
 };

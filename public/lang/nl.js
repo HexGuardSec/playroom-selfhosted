@@ -221,4 +221,5 @@ export default {
   'col.status': 'Status', 'col.missing': 'Games die niet meer in de bibliotheek staan (verborgen of verwijderd): {n}', 'col.back': 'Alle collecties',
   'col.goneT': 'Deze collectie bestaat niet meer', 'col.addTo': 'Aan een collectie toevoegen', 'col.none': 'Nog geen open collectie.',
   'err.notFound': 'Dit item bestaat niet meer: laad de pagina opnieuw.',
+  'format.label': 'Formaat', 'format.physical': 'Fysieke versie', 'format.digital': 'Digitaal', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prijs', 'wish.url': 'Link naar de winkel of een prijspagina', 'wish.link': 'Prijspagina bekijken',
 };

@@ -215,6 +215,7 @@ D.en = {
   'col.status': 'Status', 'col.missing': 'Games no longer in the library (hidden or removed): {n}', 'col.back': 'All collections',
   'col.goneT': 'This collection no longer exists', 'col.addTo': 'Add to a collection', 'col.none': 'No open collection yet.',
   'err.notFound': 'This item no longer exists: reload the page.',
+  'format.label': 'Format', 'format.physical': 'Physical copy', 'format.digital': 'Digital', 'format.subscription': 'Subscription (PS Plus, Game Pass…)', 'wish.price': 'Price', 'wish.url': 'Link to the store or a price page', 'wish.link': 'See the price page',
 };
 
 D.fr = {
@@ -409,6 +410,7 @@ D.fr = {
   'col.status': 'Statut', 'col.missing': 'Jeux qui ne sont plus dans la bibliothèque (masqués ou retirés) : {n}', 'col.back': 'Toutes les collections',
   'col.goneT': 'Cette collection n’existe plus', 'col.addTo': 'Ajouter à une collection', 'col.none': 'Aucune collection ouverte pour l’instant.',
   'err.notFound': 'Cet élément n’existe plus : recharge la page.',
+  'format.label': 'Format', 'format.physical': 'Boîte', 'format.digital': 'Dématérialisé', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prix', 'wish.url': 'Lien vers la boutique ou une page de prix', 'wish.link': 'Voir la page de prix',
 };
 
 // ---------- Engine ----------

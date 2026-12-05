@@ -221,4 +221,5 @@ export default {
   'col.status': 'Durum', 'col.missing': 'Artık kütüphanede olmayan oyunlar (gizlenmiş ya da kaldırılmış): {n}', 'col.back': 'Tüm koleksiyonlar',
   'col.goneT': 'Bu koleksiyon artık yok', 'col.addTo': 'Koleksiyona ekle', 'col.none': 'Henüz açık koleksiyon yok.',
   'err.notFound': 'Bu öğe artık yok: sayfayı yenile.',
+  'format.label': 'Biçim', 'format.physical': 'Fiziksel kopya', 'format.digital': 'Dijital', 'format.subscription': 'Abonelik (PS Plus, Game Pass…)', 'wish.price': 'Fiyat', 'wish.url': 'Mağazaya veya fiyat sayfasına bağlantı', 'wish.link': 'Fiyat sayfasına bak',
 };

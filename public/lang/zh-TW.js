@@ -221,4 +221,5 @@ export default {
   'col.status': '狀態', 'col.missing': '已不在遊戲庫中的遊戲（已隱藏或移除）：{n}', 'col.back': '全部合集',
   'col.goneT': '這個合集已不存在', 'col.addTo': '新增到合集', 'col.none': '還沒有進行中的合集。',
   'err.notFound': '此項目已不存在：請重新整理頁面。',
+  'format.label': '形式', 'format.physical': '實體版', 'format.digital': '數位版', 'format.subscription': '訂閱（PS Plus、Game Pass 等）', 'wish.price': '價格', 'wish.url': '商店或價格頁面連結', 'wish.link': '查看價格頁面',
 };

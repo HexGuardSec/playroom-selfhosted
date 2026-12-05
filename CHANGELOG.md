@@ -2,6 +2,12 @@
 
 All notable changes to Playroom are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Game format**: mark a game as a physical copy, digital, or a subscription game (PS Plus, Game Pass…) from its rating form. It shows as a tag on the game page, can be used as a filter in the Lists views, and is included in the JSON and CSV exports.
+- **Wishlist**: each wish can now have a format, a price (free text, for example `59,99 €`) and a link to the store or a price page. Nothing is read from those sites.
+
 ## [2.1.2] - 2026-12-05
 
 ### Added

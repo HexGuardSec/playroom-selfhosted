@@ -60,6 +60,9 @@ test('wishlist: add, validate, edit, appear in the library, remove', async () =>
   assert.equal(wish.releaseDate, null, 'an impossible date is dropped');
   assert.equal(wish.cover, null, 'only https covers');
   assert.equal(wish.igdbId, 12);
+  assert.equal(wish.format, null);
+  assert.equal(wish.price, null);
+  assert.equal(wish.url, null);
 
   const put = await req('PUT', `/api/wishlist/${wishId}`, { releaseDate: '2030-01-15', note: null });
   assert.equal(put.status, 200);
@@ -70,6 +73,13 @@ test('wishlist: add, validate, edit, appear in the library, remove', async () =>
 
   const lib = await (await req('GET', '/api/library')).json();
   assert.deepEqual(lib.wishlist.map((w) => w.id), [wishId]);
+
+  // Format, price and link: only known formats and https links are kept
+  const priced = (await (await req('PUT', `/api/wishlist/${wishId}`, { format: 'subscription', price: '  59,99 €  ', url: 'https://example.com/p' })).json()).wish;
+  assert.deepEqual([priced.format, priced.price, priced.url], ['subscription', '59,99 €', 'https://example.com/p']);
+  const bad = (await (await req('PUT', `/api/wishlist/${wishId}`, { format: 'cartridge', url: 'javascript:alert(1)' })).json()).wish;
+  assert.deepEqual([bad.format, bad.url], [null, null]);
+  assert.equal(bad.price, '59,99 €', 'untouched fields are kept');
 
   assert.equal((await req('PUT', '/api/wishlist/wish-ffffffffffff', { title: 'x' })).status, 404);
   assert.equal((await req('PUT', '/api/wishlist/not-an-id', { title: 'x' })).status, 400);
@@ -144,4 +154,19 @@ test('delete', async () => {
   assert.equal((await req('DELETE', `/api/collections/${colId}`)).status, 404);
   const after = await (await req('GET', '/api/library')).json();
   assert.deepEqual([after.wishlist, after.collections], [[], []]);
+});
+
+test('game format is saved in the notes and exported', async () => {
+  assert.equal((await req('POST', '/api/nintendo', { title: 'Format test', system: 'Switch', hours: 1 })).status, 200);
+  const lib0 = await (await req('GET', '/api/library')).json();
+  const id = lib0.games.find((g) => g.title === 'Format test').id;
+  const put = await req('PUT', `/api/notes/${encodeURIComponent(id)}`, { format: 'physical' });
+  assert.equal(put.status, 200);
+  assert.equal((await put.json()).note.format, 'physical', 'a format alone is enough to keep a note');
+  assert.equal((await (await req('PUT', `/api/notes/${encodeURIComponent(id)}`, { format: 'cartridge' })).json()).note, null, 'unknown format is dropped, empty note deleted');
+  await req('PUT', `/api/notes/${encodeURIComponent(id)}`, { format: 'digital' });
+  const exp = await (await req('GET', '/api/export')).json();
+  assert.equal(exp.games.find((g) => g.id === id).format, 'digital');
+  const csv = await (await req('GET', '/api/export?format=csv')).text();
+  assert.match(csv, /status,format,tier/);
 });

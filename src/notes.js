@@ -9,6 +9,8 @@ export const validGameId = (id) => typeof id === 'string' && /^[a-z]+-[\w.:-]{1,
 
 export const TIERS = ['S', 'A', 'B', 'C', 'D'];
 // ignored = taken out of the pile of shame
+// How the owner has the game: box, digital, or free with a subscription (PS Plus Essential, Game Pass...)
+export const FORMATS = ['physical', 'digital', 'subscription'];
 export const STATUSES = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 
 const file = () => path.join(config.dataDir, 'notes.json');
@@ -35,6 +37,7 @@ export function saveNote(gameId, input) {
   const status = STATUSES.includes(input?.status) ? input.status : null;
   const review = typeof input?.review === 'string' ? input.review.trim().slice(0, 2000) : '';
   // Game type set by hand (otherwise detected automatically)
+  const format = FORMATS.includes(input?.format) ? input.format : null;
   const mode = ['solo', 'online', 'both', 'coop'].includes(input?.mode) ? input.mode : null;
   // Cover and background picked by hand
   const url = (v) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]{4,500}$/.test(v) ? v : null);
@@ -45,8 +48,8 @@ export function saveNote(gameId, input) {
   const igdbId = Number.isInteger(input?.igdbId) && input.igdbId > 0 ? input.igdbId : null;
 
   const notes = readNotes();
-  if (!tier && rating === null && !status && !review && !mode && !cover && !hidden) delete notes[gameId];
-  else notes[gameId] = { tier, rating, status, review, mode, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
+  if (!tier && rating === null && !status && !review && !mode && !format && !cover && !hidden) delete notes[gameId];
+  else notes[gameId] = { tier, rating, status, review, mode, format, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
 
   const tmp = `${file()}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));

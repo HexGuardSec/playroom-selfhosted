@@ -221,4 +221,5 @@ export default {
   'col.status': 'Estado', 'col.missing': 'Juegos que ya no están en la biblioteca (ocultos o eliminados): {n}', 'col.back': 'Todas las colecciones',
   'col.goneT': 'Esta colección ya no existe', 'col.addTo': 'Añadir a una colección', 'col.none': 'Aún no hay ninguna colección abierta.',
   'err.notFound': 'Este elemento ya no existe: recarga la página.',
+  'format.label': 'Formato', 'format.physical': 'Copia física', 'format.digital': 'Digital', 'format.subscription': 'Suscripción (PS Plus, Game Pass…)', 'wish.price': 'Precio', 'wish.url': 'Enlace a la tienda o a una página de precios', 'wish.link': 'Ver la página de precios',
 };

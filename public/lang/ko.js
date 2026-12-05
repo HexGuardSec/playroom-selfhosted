@@ -221,4 +221,5 @@ export default {
   'col.status': '상태', 'col.missing': '라이브러리에 더 이상 없는 게임(숨김 또는 삭제): {n}', 'col.back': '모든 컬렉션',
   'col.goneT': '이 컬렉션은 더 이상 없습니다', 'col.addTo': '컬렉션에 추가', 'col.none': '아직 열린 컬렉션이 없습니다.',
   'err.notFound': '이 항목은 더 이상 없습니다. 페이지를 새로 고치세요.',
+  'format.label': '형태', 'format.physical': '패키지', 'format.digital': '디지털', 'format.subscription': '구독(PS Plus, Game Pass 등)', 'wish.price': '가격', 'wish.url': '스토어 또는 가격 페이지 링크', 'wish.link': '가격 페이지 보기',
 };

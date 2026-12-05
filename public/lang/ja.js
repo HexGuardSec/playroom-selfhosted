@@ -221,4 +221,5 @@ export default {
   'col.status': 'ステータス', 'col.missing': 'ライブラリにないゲーム（非表示または削除）: {n}', 'col.back': 'すべてのコレクション',
   'col.goneT': 'このコレクションは存在しません', 'col.addTo': 'コレクションに追加', 'col.none': '開いているコレクションはまだありません。',
   'err.notFound': 'この項目は存在しません。ページを再読み込みしてください。',
+  'format.label': '形式', 'format.physical': 'パッケージ版', 'format.digital': 'ダウンロード版', 'format.subscription': 'サブスクリプション（PS Plus、Game Passなど）', 'wish.price': '価格', 'wish.url': 'ストアまたは価格ページへのリンク', 'wish.link': '価格ページを見る',
 };

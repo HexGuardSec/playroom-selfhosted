@@ -221,4 +221,5 @@ export default {
   'col.status': 'Status', 'col.missing': 'Gry, których nie ma już w bibliotece (ukryte lub usunięte): {n}', 'col.back': 'Wszystkie kolekcje',
   'col.goneT': 'Ta kolekcja już nie istnieje', 'col.addTo': 'Dodaj do kolekcji', 'col.none': 'Brak otwartej kolekcji.',
   'err.notFound': 'Ten element już nie istnieje: odśwież stronę.',
+  'format.label': 'Format', 'format.physical': 'Wersja pudełkowa', 'format.digital': 'Cyfrowa', 'format.subscription': 'Abonament (PS Plus, Game Pass…)', 'wish.price': 'Cena', 'wish.url': 'Link do sklepu lub strony z cenami', 'wish.link': 'Zobacz stronę z cenami',
 };
