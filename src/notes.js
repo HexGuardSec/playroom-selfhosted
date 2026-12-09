@@ -9,6 +9,8 @@ export const validGameId = (id) => typeof id === 'string' && /^[a-z]+-[\w.:-]{1,
 
 export const TIERS = ['S', 'A', 'B', 'C', 'D'];
 // ignored = taken out of the pile of shame
+// How the owner has the game: box, digital, or free with a subscription (PS Plus Essential, Game Pass...)
+export const FORMATS = ['physical', 'digital', 'subscription'];
 export const STATUSES = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 
 const file = () => path.join(config.dataDir, 'notes.json');
@@ -35,6 +37,15 @@ export function saveNote(gameId, input) {
   const status = STATUSES.includes(input?.status) ? input.status : null;
   const review = typeof input?.review === 'string' ? input.review.trim().slice(0, 2000) : '';
   // Game type set by hand (otherwise detected automatically)
+  const format = FORMATS.includes(input?.format) ? input.format : null;
+  // Corrections by hand for games whose source does not know (RomM): hours, last session, finished
+  const manualHours = input?.manualHours === null || input?.manualHours === undefined || input?.manualHours === ''
+    ? null
+    : Math.max(0, Math.min(100000, Math.round(Number(input.manualHours) * 10) / 10));
+  if (manualHours !== null && Number.isNaN(manualHours)) throw new Error('Invalid hours');
+  const day = typeof input?.manualLastPlayed === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.manualLastPlayed) && !Number.isNaN(Date.parse(input.manualLastPlayed))
+    && new Date(input.manualLastPlayed).toISOString().slice(0, 10) === input.manualLastPlayed ? input.manualLastPlayed : null;
+  const manualCompleted = typeof input?.manualCompleted === 'boolean' ? input.manualCompleted : null;
   const mode = ['solo', 'online', 'both', 'coop'].includes(input?.mode) ? input.mode : null;
   // Cover and background picked by hand
   const url = (v) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]{4,500}$/.test(v) ? v : null);
@@ -45,8 +56,8 @@ export function saveNote(gameId, input) {
   const igdbId = Number.isInteger(input?.igdbId) && input.igdbId > 0 ? input.igdbId : null;
 
   const notes = readNotes();
-  if (!tier && rating === null && !status && !review && !mode && !cover && !hidden) delete notes[gameId];
-  else notes[gameId] = { tier, rating, status, review, mode, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
+  if (!tier && rating === null && !status && !review && !mode && !format && manualHours === null && !day && manualCompleted === null && !cover && !hidden) delete notes[gameId];
+  else notes[gameId] = { tier, rating, status, review, mode, format, manualHours, manualLastPlayed: day, manualCompleted, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
 
   const tmp = `${file()}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));
@@ -58,4 +69,19 @@ export function saveNote(gameId, input) {
 export function splitHidden(games, notes = readNotes()) {
   const isHidden = (g) => [g.id, ...(g.altIds || [])].some((id) => notes[id]?.hidden);
   return { visible: games.filter((g) => !isHidden(g)), hidden: games.filter(isHidden) };
+}
+
+/**
+ * RomM games: hours, last session and "finished" typed by hand win over what RomM reports.
+ * Returns a copy; the stored library is never changed.
+ */
+export function withManual(g, notes = readNotes()) {
+  if (g.platform !== 'romm') return g;
+  const n = [g.id, ...(g.altIds || [])].map((id) => notes[id]).find(Boolean);
+  if (!n) return g;
+  const out = { ...g };
+  if (typeof n.manualHours === 'number') out.hours = n.manualHours;
+  if (n.manualLastPlayed) out.lastPlayed = new Date(`${n.manualLastPlayed}T12:00:00Z`).toISOString();
+  if (typeof n.manualCompleted === 'boolean') out.completed = n.manualCompleted;
+  return out;
 }

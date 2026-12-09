@@ -803,3 +803,4 @@ a.tag { text-decoration: none; }
   .col-row > :nth-child(n+3) { grid-column: 2; }
   .col-card { grid-template-columns: 96px 1fr; }
 }
+.tag.price { color: var(--xp); background: rgba(255,201,60,.12); }

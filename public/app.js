@@ -43,6 +43,8 @@ const GROUPS = {
 const groupOf = (g) => Object.keys(GROUPS).find((k) => GROUPS[k].members.includes(g.platform)) || null;
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
+const FORMAT_KEYS = ['physical', 'digital', 'subscription'];
+const formatLabel = (k) => t(`format.${k}`);
 const statusLabel = (k) => t(`status.${k}`);
 const EXTRA_PAGES = { activite: 'nav.activity', listes: 'nav.lists', pile: 'nav.pile', notes: 'nav.notes' };
 const GLOBE = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
@@ -712,11 +714,17 @@ function renderLists(sub) {
 }
 
 function drawStatus(k) {
-  const list = state.lib.games.filter((g) => noteOf(g)?.status === k)
+  const fmt = state.view.format || '';
+  const all = state.lib.games.filter((g) => noteOf(g)?.status === k);
+  const list = all.filter((g) => !fmt || noteOf(g)?.format === fmt)
     .sort((a, b) => (noteOf(b).updatedAt || '').localeCompare(noteOf(a).updatedAt || '') || a.title.localeCompare(b.title, loc()));
-  $('#listBody').innerHTML = list.length
+  const chips = all.some((g) => noteOf(g)?.format)
+    ? `<div class="seg" role="group" aria-label="${esc(t('format.label'))}"><button data-fmt="" aria-pressed="${!fmt}">${t('f.all')}</button>${FORMAT_KEYS.map((x) => `<button data-fmt="${x}" aria-pressed="${fmt === x}">${formatLabel(x)} <small>${n(all.filter((g) => noteOf(g)?.format === x).length)}</small></button>`).join('')}</div>`
+    : '';
+  $('#listBody').innerHTML = `${chips ? `<div class="toolbar">${chips}</div>` : ''}${list.length
     ? `<p class="count list-count">${t('list.count', { n: n(list.length) })}</p><div class="grid">${list.map((g) => tile(g, { store: true })).join('')}</div>`
-    : `<div class="empty"><strong>${t('lists.emptyStatusT')}</strong>${t('lists.emptyStatus')}</div>`;
+    : `<div class="empty"><strong>${t('lists.emptyStatusT')}</strong>${t(fmt ? 'empty.match' : 'lists.emptyStatus')}</div>`}`;
+  app.querySelectorAll('[data-fmt]').forEach((b) => b.addEventListener('click', () => { state.view.format = b.dataset.fmt; drawStatus(k); }));
 }
 
 // ----- Wishlist -----
@@ -732,9 +740,12 @@ function wishCard(w) {
     <div class="review-body">
       <div class="review-top"><b>${esc(w.title)}</b></div>
       <div class="gp-tags">${w.system ? `<span class="tag">${esc(w.system)}</span>` : ''}
+        ${w.format ? `<span class="tag">${formatLabel(w.format)}</span>` : ''}
+        ${w.price ? `<span class="tag price">${esc(w.price)}</span>` : ''}
         ${when !== 'tba' ? `<span class="tag ${when === 'soon' ? 'soon' : ''}">${t(when === 'soon' ? 'wish.releases' : 'wish.released', { date: dayDate(w.releaseDate) })}</span>` : ''}
         ${owned ? `<button class="tag gold" data-open="${esc(owned.id)}">${t('wish.owned')}</button>` : ''}</div>
       ${w.note ? `<p>${esc(w.note)}</p>` : ''}
+      ${w.url ? `<p><a class="link-btn" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${t('wish.link')}</a></p>` : ''}
       ${isOwner() ? `<div class="row-actions"><button class="link-btn" data-wish-edit="${esc(w.id)}">${t('btn.edit')}</button>
         <button class="link-btn danger" data-wish-del="${esc(w.id)}">${t('wish.remove')}</button></div>` : ''}
     </div></div>`;
@@ -761,6 +772,11 @@ function wishForm() {
       <label class="field"><span>${t('wish.date')}</span><input class="select" type="date" name="releaseDate" value="${esc(v.releaseDate || '')}"></label>
       <label class="field"><span>${t('wish.note')}</span><input class="select" name="note" maxlength="500" value="${esc(v.note || '')}"></label>
     </div>
+    <div class="field-row">
+      <label class="field"><span>${t('format.label')}</span><select class="select" name="format"><option value="">${t('note.none')}</option>${FORMAT_KEYS.map((k) => `<option value="${k}" ${v.format === k ? 'selected' : ''}>${formatLabel(k)}</option>`).join('')}</select></label>
+      <label class="field"><span>${t('wish.price')}</span><input class="select" name="price" maxlength="40" value="${esc(v.price || '')}" placeholder="59,99 €"></label>
+    </div>
+    <label class="field"><span>${t('wish.url')}</span><input class="select" type="url" name="url" maxlength="500" value="${esc(v.url || '')}" placeholder="https://"></label>
     ${v.cover ? `<p class="muted wish-cover">${img(v.cover, [], { eager: true })}${t('wish.coverPicked')} <button type="button" class="link-btn" id="wishNoCover">${t('wish.noCover')}</button></p>` : ''}
     <p class="form-error" id="wishError" hidden></p>
     <div class="reel-actions"><button class="btn" type="submit">${t('btn.save')}</button><button class="btn ghost" type="button" id="wishCancel">${t('btn.cancel')}</button></div>
@@ -810,7 +826,7 @@ function drawWishlist() {
   // Keep what was typed when the form is drawn again (search results, cover removed)
   const keep = () => {
     const fd = new FormData(form);
-    for (const k of ['title', 'system', 'releaseDate', 'note']) f.values[k] = fd.get(k);
+    for (const k of ['title', 'system', 'releaseDate', 'note', 'format', 'price', 'url']) f.values[k] = fd.get(k);
     f.q = $('#wishQ')?.value ?? f.q;
   };
   const search = async () => {
@@ -854,7 +870,7 @@ function drawWishlist() {
     e.preventDefault();
     keep();
     const v = f.values;
-    const body = { title: v.title, system: v.system || null, releaseDate: v.releaseDate || null, note: v.note || null, cover: v.cover || null, igdbId: v.igdbId ?? null };
+    const body = { title: v.title, system: v.system || null, releaseDate: v.releaseDate || null, note: v.note || null, format: v.format || null, price: v.price || null, url: v.url || null, cover: v.cover || null, igdbId: v.igdbId ?? null };
     try {
       const { wish } = f.editing
         ? await api('PUT', `api/wishlist/${encodeURIComponent(f.editing)}`, body)
@@ -1239,6 +1255,13 @@ function noteBlock(g) {
       <label class="field"><span>${t('note.type')}</span><select class="select" name="mode">
         <option value="">${t('note.auto', { x: t(g.online === true ? 'note.detOnline' : g.online === false ? 'note.detSolo' : 'note.detNone') })}</option>
         ${MODES.map((k) => `<option value="${k}" ${v.mode === k ? 'selected' : ''}>${t(MODE_LABEL[k])}</option>`).join('')}</select></label>
+      ${g.platform === 'romm' ? `<div class="field-row">
+        <label class="field"><span>${t('romm.hours')}</span><input class="select" type="number" name="manualHours" min="0" max="100000" step="0.1" value="${v.manualHours ?? ''}" placeholder="${g.hours ? esc(n1(g.hours)) : '—'}"></label>
+        <label class="field"><span>${t('romm.last')}</span><input class="select" type="date" name="manualLastPlayed" value="${esc(v.manualLastPlayed || '')}"></label>
+      </div>
+      <label class="field"><span>${t('romm.done')}</span><select class="select" name="manualCompleted"><option value="">${t('romm.followRomm')}</option><option value="true" ${v.manualCompleted === true ? 'selected' : ''}>${t('romm.yes')}</option><option value="false" ${v.manualCompleted === false ? 'selected' : ''}>${t('romm.no')}</option></select></label>
+      <p class="muted">${t('romm.hint')}</p>` : ''}
+      <label class="field"><span>${t('format.label')}</span><select class="select" name="format"><option value="">${t('note.none')}</option>${FORMAT_KEYS.map((k) => `<option value="${k}" ${v.format === k ? 'selected' : ''}>${formatLabel(k)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('note.mine')}</span><textarea class="select" name="review" rows="4" maxlength="2000" placeholder="${esc(t('note.ph'))}">${esc(v.review || '')}</textarea></label>
       <p class="form-error" id="noteError" hidden></p>
       <div class="reel-actions"><button class="btn" type="submit">${t('btn.save')}</button><button class="btn ghost" type="button" id="noteCancel">${t('btn.cancel')}</button></div>
@@ -1252,6 +1275,7 @@ function noteBlock(g) {
       ${nt.rating !== null ? `<span class="rating">${n1(nt.rating)}<small>/10</small></span>` : ''}
       ${nt.status ? `<span class="tag">${statusLabel(nt.status)}</span>` : ''}
       ${MODE_TAG[nt.mode] ? `<span class="tag">${t(MODE_TAG[nt.mode])}</span>` : ''}
+      ${nt.format ? `<span class="tag">${formatLabel(nt.format)}</span>` : ''}
     </div>
     ${nt.review ? `<p class="note">${esc(nt.review)}</p>` : ''}
   </div>`;
@@ -1287,6 +1311,7 @@ function drawGame(g) {
   if (isCoop(g)) tags.push(`<span class="tag online">${t('f.coop')}</span>`);
   if (g.completed) tags.push(`<span class="tag gold">${esc(g.completedAt ? t('gp.doneOn', { date: date(g.completedAt) }) : t('gp.done'))}</span>`);
   if (tr?.platinum) tags.push(`<span class="tag gold">${t('gp.plat')}</span>`);
+  if (noteOf(g)?.format) tags.push(`<span class="tag">${formatLabel(noteOf(g).format)}</span>`);
   for (const c of collectionsOf(g)) tags.push(`<a class="tag col-tag" href="#/listes/collection/${esc(c.id)}">${esc(c.name)}</a>`);
 
   $('#gpBody').innerHTML = `
@@ -1370,11 +1395,22 @@ function drawGame(g) {
       e.preventDefault();
       const fd = new FormData(form);
       const prev = noteOf(g) || {};
-      const body = { cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null };
+      const body = { cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null,
+        manualHours: prev.manualHours ?? null, manualLastPlayed: prev.manualLastPlayed || null, manualCompleted: prev.manualCompleted ?? null };
+      if (g.platform === 'romm') {
+        body.manualHours = fd.get('manualHours') === '' ? null : Number(fd.get('manualHours'));
+        body.manualLastPlayed = fd.get('manualLastPlayed') || null;
+        body.manualCompleted = fd.get('manualCompleted') === '' ? null : fd.get('manualCompleted') === 'true';
+      }
       const err = $('#noteError');
       try {
         await storeNote(g, body);
         state.editing = false;
+        // The hours and the finished mark come from the server: reload, then reopen the game
+        if (g.platform === 'romm') {
+          await load();
+          return openGame(g.id);
+        }
         drawGame(g);
         chrome(); // the number of online games may have changed
         renderPage(); // refresh the page behind the dialog

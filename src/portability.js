@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { config } from './config.js';
-import { readNotes, validGameId } from './notes.js';
+import { readNotes, validGameId, withManual } from './notes.js';
 import { readCollections, readWishlist, collectionsShapeOk, wishlistShapeOk } from './lists.js';
 
 export const BACKUP_FORMAT = 'playroom-backup';
@@ -34,8 +34,9 @@ function writeAtomic(file, data) {
 
 /** One flat record per game: what the collection holds, joined with the owner's notes */
 export function exportRecords(games, notes = readNotes()) {
-  return games.map((g) => {
-    const note = notes[g.id] || {};
+  return games.map((game) => {
+    const note = notes[game.id] || {};
+    const g = withManual(game, notes);
     return {
       id: g.id,
       title: g.title,
@@ -51,6 +52,7 @@ export function exportRecords(games, notes = readNotes()) {
       gamerscore: g.gamerscore?.current ?? null,
       timeToBeat: g.timeToBeat ?? null,
       status: note.status || '',
+      format: note.format || '',
       tier: note.tier || '',
       rating: note.rating ?? null,
       review: note.review || '',
@@ -90,7 +92,7 @@ function csvCell(v) {
 export function buildCsvExport(lib) {
   const records = exportRecords(lib?.games ?? []);
   const cols = ['title', 'platform', 'system', 'hours', 'lastPlayed', 'achievementsUnlocked', 'achievementsTotal', 'completed', 'completedAt',
-    'platinum', 'gamerscore', 'timeToBeat', 'status', 'tier', 'rating', 'review', 'hidden', 'id'];
+    'platinum', 'gamerscore', 'timeToBeat', 'status', 'format', 'tier', 'rating', 'review', 'hidden', 'id'];
   const lines = [cols.join(',')];
   for (const r of records) lines.push(cols.map((c) => csvCell(r[c])).join(','));
   // BOM: Excel then reads accents correctly
