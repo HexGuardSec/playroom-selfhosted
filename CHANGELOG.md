@@ -4,6 +4,8 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+## [2.1.3] - 2026-12-09
+
 ### Added
 - **Game format**: mark a game as a physical copy, digital, or a subscription game (PS Plus, Game Pass…) from its rating form. It shows as a tag on the game page, can be used as a filter in the Lists views, and is included in the JSON and CSV exports.
 - **RomM games**: hours, last session and "finished" can be typed by hand from the rating form of a RomM game. They win over what RomM reports at every sync (and count in the totals and the exports); leave them empty to follow RomM again.
