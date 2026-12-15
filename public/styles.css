@@ -200,7 +200,8 @@ img { display: block; }
 .tile-os span.proton-platinum, .tag.proton-platinum { color: #b9f5d3; }
 .tile-os span.proton-gold, .tag.proton-gold { color: var(--xp); }
 .tile-os span.proton-borked, .tag.proton-borked { color: #ff8a8a; }
-.tile-sub { margin-top: 3px; font-size: 14px; color: var(--muted); display: flex; gap: 10px; font-variant-numeric: tabular-nums; }
+.tile-sub { margin-top: 3px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 10px; font-variant-numeric: tabular-nums; }
+.tile-sub span { white-space: nowrap; }
 
 /* Fallback poster when no artwork exists */
 .poster {
