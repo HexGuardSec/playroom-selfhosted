@@ -1,4 +1,9 @@
 <?xml version="1.0"?>
-<Profile>
-  <WebPage>https://nillume.com</WebPage>
-</Profile>
+<CommunityApplications>
+  <Profile>
+    Playroom is a self-hosted video game collection: Steam, PlayStation, Xbox, Nintendo and RomM in one place, with covers, playtime, achievements, an activity calendar and a backlog. This repository holds the Playroom Unraid template (deploy/unraid/playroom.xml). Support: open an issue on GitHub or join the Nillume Discord.
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/HexGuardSec/playroom-selfhosted/main/docs/brand/playroom-icon-512.png</Icon>
+  <WebPage>https://github.com/HexGuardSec/playroom-selfhosted</WebPage>
+  <Discord>https://discord.gg/xy9nYXxRvW</Discord>
+</CommunityApplications>
