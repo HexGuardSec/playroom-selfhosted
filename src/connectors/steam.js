@@ -1,5 +1,6 @@
 // Steam: Valve's official Web API
 // Doc : https://developer.valvesoftware.com/wiki/Steam_Web_API
+import { protonRatings } from './protondb.js';
 import { fetchJson, mapPool, round1, percent, log, HttpError } from '../util.js';
 
 const API = 'https://api.steampowered.com';
@@ -81,7 +82,7 @@ function detectOnline(item) {
   return players.some((c) => ONLINE_CATEGORIES.includes(c)) && !players.includes(2);
 }
 
-export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPlayed }) {
+export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPlayed, protondb }) {
   const id = await resolveSteamId(apiKey, steamId);
 
   const [summary, owned] = await Promise.all([
@@ -126,6 +127,7 @@ export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPl
     return new Map();
   });
 
+  const proton = protondb ? await protonRatings(games.map((g) => g.appid)) : new Map();
   const items = games.map((g, i) => {
     const ach = achievements[i] && !achievements[i].__error ? achievements[i] : null;
     const pct = ach ? percent(ach.unlocked, ach.total) : null;
@@ -138,6 +140,7 @@ export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPl
       online: a.online ?? null,
       os: a.os ?? null,
       deck: a.deck ?? null,
+      proton: proton.get(g.appid) ?? null,
       cover: a.cover || `${CDN}/${g.appid}/library_600x900.jpg`,
       coverFallback: a.header || `${CDN}/${g.appid}/header.jpg`,
       hero: a.hero || `${CDN}/${g.appid}/library_hero.jpg`,

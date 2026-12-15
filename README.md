@@ -33,7 +33,7 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 - **Ratings**: S-to-D tier list, score out of 10 and short reviews.
 - **Lists and collections**: your games by status (playing, to play, finished, dropped), a wishlist with release dates (coming soon, released), and collections you build yourself, such as a retro Zelda marathon: ordered games, progress, next game to play, then close the collection once it is finished.
 - **Windows, macOS, Linux**: see which systems each Steam game runs on natively, and filter the ones that run on Linux.
-- **Steam Deck**: Valve's verdict (verified, playable, unsupported) on each Steam game.
+- **Steam Deck**: Valve's verdict (verified, playable, unsupported) on each Steam game, and optionally its ProtonDB rating (`STEAM_PROTONDB=true`).
 - **Genres and themes**: filter any list by genre or theme, taken from IGDB.
 - **Notifications**: new achievements, platinum trophies, 100% completions and sync failures sent to Discord, ntfy, Gotify or any webhook.
 - **Your data stays yours**: export to JSON or CSV, and a one-file backup you can restore on a new server.

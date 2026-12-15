@@ -24,6 +24,7 @@ Your server contacts these services only to fetch **your own** data, with the ke
 
 | Service | Why | Address |
 |---|---|---|
+| ProtonDB | Linux rating of your Steam games (optional, off by default); only game ids are sent | `www.protondb.com` |
 | Steam (Valve) | library, playtime, achievements, covers | `api.steampowered.com`, `store.steampowered.com`, `steamcommunity.com`, Steam CDNs |
 | PlayStation Network (Sony) | trophies and profile, through the NPSSO token | `ca.account.sony.com`, `m.np.playstation.com`, `us-prof.np.community.playstation.net` |
 | OpenXBL | Xbox history and achievements | `xbl.io` |

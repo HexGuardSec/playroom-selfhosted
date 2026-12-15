@@ -197,6 +197,9 @@ img { display: block; }
 .tile-os span { padding: 3px 6px; border-radius: 4px; border: 1px solid var(--line); font: 600 11px/1 var(--display); color: var(--muted); }
 .tile-os span.deck-verified, .tag.deck-verified { color: #b9f5d3; }
 .tile-os span.deck-playable, .tag.deck-playable { color: var(--xp); }
+.tile-os span.proton-platinum, .tag.proton-platinum { color: #b9f5d3; }
+.tile-os span.proton-gold, .tag.proton-gold { color: var(--xp); }
+.tile-os span.proton-borked, .tag.proton-borked { color: #ff8a8a; }
 .tile-sub { margin-top: 3px; font-size: 14px; color: var(--muted); display: flex; gap: 10px; font-variant-numeric: tabular-nums; }
 
 /* Fallback poster when no artwork exists */

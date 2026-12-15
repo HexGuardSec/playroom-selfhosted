@@ -33,6 +33,8 @@ export function buildDemoLibrary(config) {
   const LINUX = [367520, 413150, 620, 504230, 646570, 588650, 105600, 220, 730];
   // Valve's Steam Deck verdicts (checked December 2026); the others are verified
   const DECK = { 252490: 'unsupported', 1172470: 'unsupported', 1174180: 'playable', 730: 'playable' };
+  // ProtonDB ratings (checked December 2026); the others are platinum
+  const PROTON = { 252490: 'gold', 1172470: 'silver', 1174180: 'gold', 730: 'gold', 1091500: 'silver' };
   const RPG = 'Role-playing (RPG)';
   const TAGS = {
     1245620: [[RPG, 'Adventure'], ['Fantasy', 'Open world']], 1086940: [[RPG, 'Strategy'], ['Fantasy']],
@@ -50,6 +52,7 @@ export function buildDemoLibrary(config) {
       id: `steam-${appid}`, platform: 'steam', system: 'PC', title, ...steamCover(appid),
       os: ['windows', MAC.includes(appid) && 'mac', LINUX.includes(appid) && 'linux'].filter(Boolean),
       deck: DECK[appid] || 'verified',
+      proton: PROTON[appid] || 'platinum',
       genres: TAGS[appid]?.[0] || [], themes: TAGS[appid]?.[1] || [],
       hours, recentHours: i < 3 ? Math.round(r() * 12) : 0, lastPlayed: hours ? daysAgo(i * 9 + Math.round(r() * 5)) : null,
       achievements: total ? { unlocked, total, percent: pct } : null, completed: pct === 100,

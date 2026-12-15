@@ -50,6 +50,8 @@ export const config = {
     apiKey: env('STEAM_API_KEY'),
     steamId: env('STEAM_ID'),
     includeFreeGames: bool('STEAM_INCLUDE_FREE_GAMES', true),
+    // ProtonDB rating on each game (unofficial source, so off by default)
+    protondb: bool('STEAM_PROTONDB', false),
     hideNeverPlayed: bool('STEAM_HIDE_NEVER_PLAYED', false),
   },
   psn: {

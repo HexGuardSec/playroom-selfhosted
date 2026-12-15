@@ -4,6 +4,14 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+### Added
+- **Genres and themes** from IGDB: filter any list by genre or theme (#8).
+- **Windows, macOS, Linux** badges on Steam games, with a "Runs on Linux" filter (#9).
+- **Steam Deck** verdict on Steam games (#10).
+- **ProtonDB** rating on Steam games, optional and off by default (`STEAM_PROTONDB=true`). ProtonDB has no official API: results are cached 14 days and a failure never blocks a sync (#10).
+- **Editable title**: rename any game from its rating form. The original title is kept; empty the field to restore it (#25).
+- **PS4 / PS5** shown on PlayStation games instead of "PlayStation" (#26).
+
 ## [2.1.3] - 2026-12-09
 
 ### Added

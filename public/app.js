@@ -154,6 +154,7 @@ const ICON = {
   dice: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/><circle cx="8" cy="16" r="1.6" fill="currentColor"/></svg>`,
 };
 
+const protonLabel = (k) => `ProtonDB ${k[0].toUpperCase()}${k.slice(1)}`;
 const poster = (g) => `<div class="poster"><b>${esc(g.title)}</b><i>${esc(g.platform === 'pc' && g.store ? storeLabel(g.store) : g.system || PLATFORMS[g.platform].label)}</i></div>`;
 function caseArt(g, { eager = false, ttb = false } = {}) {
   const note = noteOf(g);
@@ -197,7 +198,7 @@ function tile(g, opts = {}) {
     ${caseArt(g, opts)}
     <div class="tile-name">${esc(g.title)}</div>
     <div class="tile-sub">${sub.join('')}</div>
-    ${g.os || g.deck ? `<div class="tile-os">${osLabels(g).map((o) => `<span>${o}</span>`).join('')}${g.deck ? `<span class="deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>` : ''}</div>` : ''}
+    ${g.os || g.deck || g.proton ? `<div class="tile-os">${osLabels(g).map((o) => `<span>${o}</span>`).join('')}${g.deck ? `<span class="deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>` : ''}${g.proton ? `<span class="proton-${esc(g.proton)}">${protonLabel(g.proton)}</span>` : ''}</div>` : ''}
   </button>`;
 }
 const SCORE_ICONS = {
@@ -1323,6 +1324,7 @@ function drawGame(g) {
   // "PC (Windows)" says nothing more next to the store; an emulated system (Nintendo 64…) does
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
   for (const o of osLabels(g)) tags.push(`<span class="tag">${o}</span>`);
+  if (g.proton) tags.push(`<span class="tag proton-${esc(g.proton)}">${protonLabel(g.proton)}</span>`);
   if (g.deck) tags.push(`<span class="tag deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>`);
   for (const v of [...(g.genres || []), ...(g.themes || [])]) tags.push(`<span class="tag">${esc(v)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);

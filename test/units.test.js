@@ -333,3 +333,22 @@ test('PlayStation generation: PS4, PS5 or both, bare label only as a last resort
   assert.equal(psSystem('', 'ps4_game'), 'PS4');
   assert.equal(psSystem('', ''), 'PlayStation');
 });
+
+test('ProtonDB: only known tiers are kept, answers are cached, a failure never throws', async () => {
+  const { tierOf, protonRatings } = await import('../src/connectors/protondb.js');
+  assert.equal(tierOf({ tier: 'gold' }), 'gold');
+  assert.equal(tierOf({ tier: 'pending' }), null);
+  assert.equal(tierOf(null), null);
+  const real = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async (url) => { calls++; return url.includes('/10.json') ? new Response('{"tier":"platinum"}') : new Response('', { status: 404 }); };
+  try {
+    const first = await protonRatings([10, 20], 1000);
+    assert.deepEqual([...first], [[10, 'platinum'], [20, null]]);
+    const n = calls;
+    await protonRatings([10, 20], 2000);
+    assert.equal(calls, n, 'second sync uses the cache');
+    globalThis.fetch = async () => { throw new Error('offline'); };
+    assert.deepEqual([...(await protonRatings([30], 3000))], [[30, null]]);
+  } finally { globalThis.fetch = real; }
+});
