@@ -35,6 +35,7 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 - **Windows, macOS, Linux**: see which systems each Steam game runs on natively, and filter the ones that run on Linux.
 - **Steam Deck**: Valve's verdict (verified, playable, unsupported) on each Steam game, and optionally its ProtonDB rating (`STEAM_PROTONDB=true`).
 - **Genres and themes**: filter any list by genre or theme, taken from IGDB.
+- **Your own titles**: rename any game from its rating form (store names can be ugly). The original is kept and comes back when you empty the field.
 - **Notifications**: new achievements, platinum trophies, 100% completions and sync failures sent to Discord, ntfy, Gotify or any webhook.
 - **Your data stays yours**: export to JSON or CSV, and a one-file backup you can restore on a new server.
 - **Now playing**: a live badge when you are in game on Steam, PlayStation or Xbox.
@@ -138,6 +139,7 @@ Everything you need is set from the website. The optional `.env` file only holds
 | `PRESENCE_INTERVAL_SECONDS` | `120` | "Now playing" check interval, `0` to disable |
 | `TRUST_PROXY` | `false` | Set to `true` behind a reverse proxy that handles HTTPS |
 | `DEMO` | `false` | Fake read-only collection |
+| `STEAM_PROTONDB` | `false` | Show the ProtonDB rating on Steam games (unofficial source, cached for 14 days) |
 | `UPDATE_CHECK` | `true` | Once a day, ask GitHub whether a newer release exists (shown to you only), `false` to disable |
 
 API keys can also be set there (`STEAM_API_KEY`, `PSN_NPSSO`, `ROMM_URL`, `ROMM_TOKEN`, `WEBHOOK_TYPE`, `WEBHOOK_URL`, `WEBHOOK_EVENTS`…). Values saved from the website take precedence.

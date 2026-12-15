@@ -18,12 +18,13 @@ Each release is tracked by a GitHub milestone of the same name.
 - **Import from Playnite**: read the file produced by Playnite's library exporter (titles, platforms, playtime, completion status). Covers are fetched by Playroom from IGDB or Steam, never copied from Playnite. Playroom stays independent from Playnite.
 - **RomM connector** ([#6](https://github.com/HexGuardSec/playroom-selfhosted/issues/6), requested by the community): enter your RomM URL and a read-only Client API Token in Settings, and Playroom syncs your RomM games and platforms with their covers, with a manual "Sync" button and a clear message when the connection fails. The token is stored like the other API keys. Shipped in 2.1.
 
-## 2.2 — the collection itself (around mid-December 2026)
+## 2.2 — the collection itself (shipped on 15 December 2026, version 2.2.1)
 
-- **Game status** ([#11](https://github.com/HexGuardSec/playroom-selfhosted/issues/11), requested by the community): a view or filter listing every game you marked Playing, Finished, To play or Dropped, separate from the 100 % achievements count. Shipped early, in 2.1.2, in the new **Lists** tab.
-- **Genres and themes** ([#8](https://github.com/HexGuardSec/playroom-selfhosted/issues/8)): filter by genre (action, RPG, strategy…) and theme (horror, science fiction…), taken from IGDB.
-- **Windows, macOS and Linux badges** on Steam games ([#9](https://github.com/HexGuardSec/playroom-selfhosted/issues/9)), from the Steam store data, with a "plays on Linux" filter.
-- **ProtonDB rating and Steam Deck status** for Steam games ([#10](https://github.com/HexGuardSec/playroom-selfhosted/issues/10)): how well each game runs on Linux through Proton (platinum to borked) and Valve's Steam Deck verdict. ProtonDB has no official API, so this stays optional, cached, and the rest of Playroom keeps working if it stops answering.
+- **Game status** (done in 2.1.2 by the Lists tab; [#11](https://github.com/HexGuardSec/playroom-selfhosted/issues/11), requested by the community): a view or filter listing every game you marked Playing, Finished, To play or Dropped, separate from the 100 % achievements count. Shipped early, in 2.1.2, in the new **Lists** tab.
+- **Genres and themes** (done) ([#8](https://github.com/HexGuardSec/playroom-selfhosted/issues/8)): filter by genre (action, RPG, strategy…) and theme (horror, science fiction…), taken from IGDB.
+- **Windows, macOS and Linux badges** (done) on Steam games ([#9](https://github.com/HexGuardSec/playroom-selfhosted/issues/9)), from the Steam store data, with a "plays on Linux" filter.
+- **ProtonDB rating and Steam Deck status** (done; ProtonDB is optional) for Steam games ([#10](https://github.com/HexGuardSec/playroom-selfhosted/issues/10)): how well each game runs on Linux through Proton (platinum to borked) and Valve's Steam Deck verdict. ProtonDB has no official API, so this stays optional, cached, and the rest of Playroom keeps working if it stops answering.
+- **Editable title** ([#25](https://github.com/HexGuardSec/playroom-selfhosted/issues/25), from the community) and **PS4 / PS5 badges** ([#26](https://github.com/HexGuardSec/playroom-selfhosted/issues/26)) (done).
 
 ## 2.3 — more platforms and the museum (January 2027)
 
@@ -32,6 +33,7 @@ Each release is tracked by a GitHub milestone of the same name.
 - **GOG and Epic Games connectors** ([#12](https://github.com/HexGuardSec/playroom-selfhosted/issues/12)), optional: sync the library directly, through the unofficial APIs their own launchers use (GOG first). Until then, the Playnite import covers them.
 - **Physical copies**: box, cartridge or disc, edition, condition, where it is stored. Fits the "museum" idea.
 - **Wishlist** (shipped early, in 2.1.2, with hand-made **collections** such as a retro Zelda marathon). Still to come: games of the wishlist inside a collection, and a "next up" list for the backlog.
+- From the community: **ownership state and dates** ([#27](https://github.com/HexGuardSec/playroom-selfhosted/issues/27)), a **customizable home** ([#28](https://github.com/HexGuardSec/playroom-selfhosted/issues/28)), **OpenCritic scores** ([#29](https://github.com/HexGuardSec/playroom-selfhosted/issues/29)) and a **subscription badge** on the poster ([#30](https://github.com/HexGuardSec/playroom-selfhosted/issues/30)).
 - **Year in review** page: hours played, games finished, most played platform, best month.
 - Better search and filters (platform, rating, time to beat).
 - **Steam Deck and other emulators**: playtime entered by hand or imported.
