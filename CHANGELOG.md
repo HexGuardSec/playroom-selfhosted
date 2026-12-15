@@ -4,6 +4,8 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-15
+
 ### Added
 - **Genres and themes** from IGDB: filter any list by genre or theme (#8).
 - **Windows, macOS, Linux** badges on Steam games, with a "Runs on Linux" filter (#9).
