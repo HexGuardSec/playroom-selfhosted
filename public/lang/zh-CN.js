@@ -1,4 +1,8 @@
 export default {
+  'f.genre': '全部类型', 'f.theme': '全部主题',
+  'deck.verified': 'Deck 已验证', 'deck.playable': 'Deck 可玩', 'deck.unsupported': 'Deck 不支持',
+  'f.linux': '支持 Linux',
+  'nav.status': '状态', 'stview.intro': '你手动标记的游戏，与 100% 成就统计分开。', 'stview.emptyT': '没有此状态的游戏', 'stview.empty': '打开游戏页面，评价并选择状态。',
   'nav.home': '首页', 'nav.activity': '动态', 'nav.pile': '游戏库存', 'nav.notes': '我的评分', 'nav.online': '在线', 'nav.hidden': '已隐藏', 'nav.platforms': '平台',
   'lang': '语言', 'pct100': '100%',
   'status.todo': '待玩', 'status.playing': '在玩', 'status.done': '已通关', 'status.dropped': '已弃坑', 'status.ignored': '移出库存',
@@ -221,6 +225,7 @@ export default {
   'col.status': '状态', 'col.missing': '已不在游戏库中的游戏（已隐藏或移除）：{n}', 'col.back': '全部合集',
   'col.goneT': '这个合集已不存在', 'col.addTo': '添加到合集', 'col.none': '还没有进行中的合集。',
   'err.notFound': '此项目已不存在：请刷新页面。',
+  'note.title': '标题（留空则使用原标题）',
   'format.label': '形式', 'format.physical': '实体版', 'format.digital': '数字版', 'format.subscription': '订阅（PS Plus、Game Pass 等）', 'wish.price': '价格', 'wish.url': '商店或价格页面链接', 'wish.link': '查看价格页面',
   'romm.hours': '游戏时长（手动）', 'romm.last': '最近一次游玩（手动）', 'romm.done': '已通关', 'romm.followRomm': '以 RomM 为准', 'romm.yes': '是，已通关', 'romm.no': '否，未通关', 'romm.hint': '每次同步时，这些值优先于 RomM 的数据。留空则以 RomM 为准。',
 };

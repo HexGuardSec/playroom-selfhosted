@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'Tüm türler', 'f.theme': 'Tüm temalar',
+  'deck.verified': 'Deck onaylı', 'deck.playable': 'Deck’te oynanabilir', 'deck.unsupported': 'Deck desteklemiyor',
+  'f.linux': 'Linux’ta çalışır',
+  'nav.status': 'Durumlar', 'stview.intro': 'Kendi işaretlediğin oyunlar; %100 başarım sayımından ayrıdır.', 'stview.emptyT': 'Bu durumda oyun yok', 'stview.empty': 'Bir oyunu aç, puanla ve bir durum seç.',
   'nav.home': 'Ana sayfa', 'nav.activity': 'Etkinlik', 'nav.pile': 'Utanç yığını', 'nav.notes': 'Puanlarım', 'nav.online': 'Çevrim içi', 'nav.hidden': 'Gizli', 'nav.platforms': 'Platformlar',
   'lang': 'Dil', 'pct100': '%100',
   'status.todo': 'Oynanacak', 'status.playing': 'Oynanıyor', 'status.done': 'Bitirildi', 'status.dropped': 'Bırakıldı', 'status.ignored': 'Yığından çıkarıldı',
@@ -221,6 +225,7 @@ export default {
   'col.status': 'Durum', 'col.missing': 'Artık kütüphanede olmayan oyunlar (gizlenmiş ya da kaldırılmış): {n}', 'col.back': 'Tüm koleksiyonlar',
   'col.goneT': 'Bu koleksiyon artık yok', 'col.addTo': 'Koleksiyona ekle', 'col.none': 'Henüz açık koleksiyon yok.',
   'err.notFound': 'Bu öğe artık yok: sayfayı yenile.',
+  'note.title': 'Başlık (boş = özgün başlık)',
   'format.label': 'Biçim', 'format.physical': 'Fiziksel kopya', 'format.digital': 'Dijital', 'format.subscription': 'Abonelik (PS Plus, Game Pass…)', 'wish.price': 'Fiyat', 'wish.url': 'Mağazaya veya fiyat sayfasına bağlantı', 'wish.link': 'Fiyat sayfasına bak',
   'romm.hours': 'Oynama saati (elle)', 'romm.last': 'Son oturum (elle)', 'romm.done': 'Bitti', 'romm.followRomm': 'RomM’un dediği gibi', 'romm.yes': 'Evet, bitti', 'romm.no': 'Hayır, bitmedi', 'romm.hint': 'Bu değerler her eşitlemede RomM’unkilerin önüne geçer. RomM’u izlemek için boş bırak.',
 };

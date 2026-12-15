@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'كل الأنواع', 'f.theme': 'كل المواضيع',
+  'deck.verified': 'مُعتمد على Deck', 'deck.playable': 'قابل للعب على Deck', 'deck.unsupported': 'غير مدعوم على Deck',
+  'f.linux': 'يعمل على Linux',
+  'nav.status': 'الحالات', 'stview.intro': 'الألعاب التي صنّفتها بنفسك، بشكل منفصل عن عدّاد الإنجازات 100 %.', 'stview.emptyT': 'لا توجد لعبة بهذه الحالة', 'stview.empty': 'افتح صفحة لعبة، ثم قيّمها واختر حالة.',
   'nav.home': 'الرئيسية', 'nav.activity': 'النشاط', 'nav.pile': 'كومة العار', 'nav.notes': 'تقييماتي', 'nav.online': 'عبر الإنترنت', 'nav.hidden': 'المخفية', 'nav.platforms': 'المنصات',
   'lang': 'اللغة', 'pct100': '100%',
   'status.todo': 'للعب لاحقًا', 'status.playing': 'قيد اللعب', 'status.done': 'منتهية', 'status.dropped': 'متروكة', 'status.ignored': 'خارج الكومة',
@@ -221,6 +225,7 @@ export default {
   'col.status': 'الحالة', 'col.missing': 'ألعاب لم تعد في المكتبة (مخفية أو محذوفة): {n}', 'col.back': 'كل المجموعات',
   'col.goneT': 'هذه المجموعة لم تعد موجودة', 'col.addTo': 'إضافة إلى مجموعة', 'col.none': 'لا توجد مجموعة مفتوحة بعد.',
   'err.notFound': 'هذا العنصر لم يعد موجودًا: أعد تحميل الصفحة.',
+  'note.title': 'العنوان (اتركه فارغًا للعنوان الأصلي)',
   'format.label': 'الصيغة', 'format.physical': 'نسخة فعلية', 'format.digital': 'رقمية', 'format.subscription': 'اشتراك (PS Plus، Game Pass…)', 'wish.price': 'السعر', 'wish.url': 'رابط المتجر أو صفحة الأسعار', 'wish.link': 'عرض صفحة الأسعار',
   'romm.hours': 'ساعات اللعب (يدويًا)', 'romm.last': 'آخر جلسة (يدويًا)', 'romm.done': 'منتهية', 'romm.followRomm': 'كما في RomM', 'romm.yes': 'نعم، منتهية', 'romm.no': 'لا، غير منتهية', 'romm.hint': 'تتقدم هذه القيم على قيم RomM عند كل مزامنة. اتركها فارغة لاتباع RomM.',
 };

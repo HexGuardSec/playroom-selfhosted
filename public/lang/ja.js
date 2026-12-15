@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'すべてのジャンル', 'f.theme': 'すべてのテーマ',
+  'deck.verified': 'Deck 確認済み', 'deck.playable': 'Deck プレイ可能', 'deck.unsupported': 'Deck 非対応',
+  'f.linux': 'Linux対応',
+  'nav.status': 'ステータス', 'stview.intro': '自分で設定したステータス別のゲーム一覧です。実績100%の集計とは別です。', 'stview.emptyT': 'このステータスのゲームはありません', 'stview.empty': 'ゲームを開いて評価し、ステータスを選んでください。',
   'nav.home': 'ホーム', 'nav.activity': 'アクティビティ', 'nav.pile': '積みゲー', 'nav.notes': 'マイ評価', 'nav.online': 'オンライン', 'nav.hidden': '非表示', 'nav.platforms': 'プラットフォーム',
   'lang': '言語', 'pct100': '100%',
   'status.todo': '未プレイ', 'status.playing': 'プレイ中', 'status.done': 'クリア', 'status.dropped': '中断', 'status.ignored': '積みゲーから除外',
@@ -221,6 +225,7 @@ export default {
   'col.status': 'ステータス', 'col.missing': 'ライブラリにないゲーム（非表示または削除）: {n}', 'col.back': 'すべてのコレクション',
   'col.goneT': 'このコレクションは存在しません', 'col.addTo': 'コレクションに追加', 'col.none': '開いているコレクションはまだありません。',
   'err.notFound': 'この項目は存在しません。ページを再読み込みしてください。',
+  'note.title': 'タイトル（空欄で元のタイトル）',
   'format.label': '形式', 'format.physical': 'パッケージ版', 'format.digital': 'ダウンロード版', 'format.subscription': 'サブスクリプション（PS Plus、Game Passなど）', 'wish.price': '価格', 'wish.url': 'ストアまたは価格ページへのリンク', 'wish.link': '価格ページを見る',
   'romm.hours': 'プレイ時間（手入力）', 'romm.last': '最後のセッション（手入力）', 'romm.done': 'クリア済み', 'romm.followRomm': 'RomMに従う', 'romm.yes': 'はい、クリア済み', 'romm.no': 'いいえ、未クリア', 'romm.hint': '同期のたびに、これらの値がRomMの値より優先されます。RomMに従う場合は空のままにしてください。',
 };

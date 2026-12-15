@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'Alle Genres', 'f.theme': 'Alle Themen',
+  'deck.verified': 'Deck verifiziert', 'deck.playable': 'Deck spielbar', 'deck.unsupported': 'Deck nicht unterstützt',
+  'f.linux': 'Läuft unter Linux',
+  'nav.status': 'Status', 'stview.intro': 'Die Spiele, die du selbst markiert hast, getrennt von der 100-%-Zählung.', 'stview.emptyT': 'Kein Spiel mit diesem Status', 'stview.empty': 'Öffne ein Spiel, bewerte es und wähle einen Status.',
   'nav.home': 'Start', 'nav.activity': 'Aktivität', 'nav.pile': 'Pile of Shame', 'nav.notes': 'Meine Wertungen', 'nav.online': 'Online', 'nav.hidden': 'Ausgeblendet', 'nav.platforms': 'Plattformen',
   'lang': 'Sprache', 'pct100': '100 %',
   'status.todo': 'Zu spielen', 'status.playing': 'Am Spielen', 'status.done': 'Beendet', 'status.dropped': 'Abgebrochen', 'status.ignored': 'Nicht mehr auf dem Stapel',
@@ -221,6 +225,7 @@ export default {
   'col.status': 'Status', 'col.missing': 'Spiele, die nicht mehr in der Bibliothek sind (ausgeblendet oder entfernt): {n}', 'col.back': 'Alle Sammlungen',
   'col.goneT': 'Diese Sammlung gibt es nicht mehr', 'col.addTo': 'Zu einer Sammlung hinzufügen', 'col.none': 'Noch keine offene Sammlung.',
   'err.notFound': 'Dieses Element gibt es nicht mehr: lade die Seite neu.',
+  'note.title': 'Titel (leer lassen für das Original)',
   'format.label': 'Format', 'format.physical': 'Physische Kopie', 'format.digital': 'Digital', 'format.subscription': 'Abo (PS Plus, Game Pass…)', 'wish.price': 'Preis', 'wish.url': 'Link zum Shop oder zu einer Preisseite', 'wish.link': 'Preisseite ansehen',
   'romm.hours': 'Spielstunden (von Hand)', 'romm.last': 'Letzte Sitzung (von Hand)', 'romm.done': 'Beendet', 'romm.followRomm': 'Wie in RomM', 'romm.yes': 'Ja, beendet', 'romm.no': 'Nein, nicht beendet', 'romm.hint': 'Diese Werte haben bei jeder Synchronisierung Vorrang vor RomM. Leer lassen, um RomM zu folgen.',
 };

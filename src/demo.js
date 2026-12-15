@@ -28,12 +28,32 @@ export function buildDemoLibrary(config) {
     [268910, 'Cuphead', 0, 28, 0], [220, 'Half-Life 2', 0, 33, 0], [2050650, 'Resident Evil 4', 0, 39, 0], [632470, 'Disco Elysium', 1.2, 45, 2],
     [252490, 'Rust', 412, 116, 47], [730, 'Counter-Strike 2', 268, 0, 0], [252950, 'Rocket League', 131, 88, 51], [1172470, 'Apex Legends', 74, 0, 0],
   ];
+  // Native systems as listed by the Steam store (checked December 2026)
+  const MAC = [1086940, 367520, 413150, 1145360, 504230, 646570, 1091500, 588650, 105600, 1794680, 435150, 268910, 632470, 252490];
+  const LINUX = [367520, 413150, 620, 504230, 646570, 588650, 105600, 220, 730];
+  // Valve's Steam Deck verdicts (checked December 2026); the others are verified
+  const DECK = { 252490: 'unsupported', 1172470: 'unsupported', 1174180: 'playable', 730: 'playable' };
+  // ProtonDB ratings (checked December 2026); the others are platinum
+  const PROTON = { 252490: 'gold', 1172470: 'silver', 1174180: 'gold', 730: 'gold', 1091500: 'silver' };
+  const RPG = 'Role-playing (RPG)';
+  const TAGS = {
+    1245620: [[RPG, 'Adventure'], ['Fantasy', 'Open world']], 1086940: [[RPG, 'Strategy'], ['Fantasy']],
+    367520: [['Platform', 'Adventure'], ['Fantasy']], 413150: [[RPG, 'Simulator'], ['Sandbox']],
+    620: [['Puzzle', 'Platform'], ['Science fiction', 'Comedy']], 292030: [[RPG, 'Adventure'], ['Fantasy', 'Open world']],
+    504230: [['Platform'], ['Fantasy']], 1091500: [[RPG, 'Shooter'], ['Science fiction', 'Open world']],
+    105600: [['Platform', 'Adventure'], ['Sandbox', 'Survival']], 2050650: [['Shooter', 'Adventure'], ['Horror', 'Survival']],
+    252490: [['Shooter'], ['Survival', 'Open world']], 730: [['Shooter'], ['Action']],
+  };
   const ONLINE = [230410, 252490, 730, 252950, 1172470];
   const TTB = { 1174180: 50, 990080: 26, 435150: 60, 268910: 11, 220: 13, 2050650: 16, 632470: 22, 230410: null };
   steam.forEach(([appid, title, hours, total, unlocked], i) => {
     const pct = total ? Math.round((unlocked / total) * 1000) / 10 : null;
     games.push({
       id: `steam-${appid}`, platform: 'steam', system: 'PC', title, ...steamCover(appid),
+      os: ['windows', MAC.includes(appid) && 'mac', LINUX.includes(appid) && 'linux'].filter(Boolean),
+      deck: DECK[appid] || 'verified',
+      proton: PROTON[appid] || 'platinum',
+      genres: TAGS[appid]?.[0] || [], themes: TAGS[appid]?.[1] || [],
       hours, recentHours: i < 3 ? Math.round(r() * 12) : 0, lastPlayed: hours ? daysAgo(i * 9 + Math.round(r() * 5)) : null,
       achievements: total ? { unlocked, total, percent: pct } : null, completed: pct === 100,
       ...(appid === 632470 ? { lastPlayed: daysAgo(260) } : {}),

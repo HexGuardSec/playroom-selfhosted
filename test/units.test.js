@@ -263,3 +263,92 @@ test('update check: reads the latest release tag, ignores bad answers, sends no 
   u._setLatest(u.CURRENT);
   assert.equal(u.updateInfo().available, false);
 });
+
+test('Steam systems: only native support is kept, unknown stays empty', async () => {
+  const { osFromPlatforms } = await import('../src/connectors/steam.js');
+  const { runsOnLinux, osLabels } = await import('../public/os.js');
+  assert.deepEqual(osFromPlatforms({ windows: true, mac: true, steamos_linux: true, steam_deck_compat_category: 3 }), ['windows', 'mac', 'linux']);
+  assert.deepEqual(osFromPlatforms({ windows: true, steam_deck_compat_category: 3 }), ['windows']);
+  assert.equal(osFromPlatforms(undefined), null);
+  assert.equal(osFromPlatforms({}), null);
+  assert.equal(runsOnLinux({ os: ['windows', 'linux'] }), true);
+  assert.equal(runsOnLinux({ os: ['windows'] }), false);
+  assert.equal(runsOnLinux({}), false);
+  assert.deepEqual(osLabels({ os: ['windows', 'mac', 'linux', 'amiga'] }), ['Windows', 'macOS', 'Linux']);
+});
+
+test('Steam Deck verdict: Valve categories 1 to 3, anything else is unknown', async () => {
+  const { deckFromPlatforms } = await import('../src/connectors/steam.js');
+  const of = (c) => deckFromPlatforms({ steam_deck_compat_category: c });
+  assert.deepEqual([of(3), of(2), of(1)], ['verified', 'playable', 'unsupported']);
+  assert.deepEqual([of(0), of(9), of(undefined), deckFromPlatforms(undefined)], [null, null, null, null]);
+});
+
+test('IGDB genres: old cache entries are completed, online Steam games included, without time to beat', async () => {
+  const { enrichFromIgdb } = await import('../src/connectors/igdb.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'playroom-igdb-'));
+  fs.writeFileSync(path.join(dir, 'igdb-cache.json'), JSON.stringify({
+    'solo game': { v: 2, id: 1, ttb: 5, ttbDetail: null },
+    'online game': { v: 2, id: 2, ttb: 9, ttbDetail: null },
+  }));
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, o = {}) => {
+    const body = String(url).includes('oauth2') ? { access_token: 'x', expires_in: 3600 }
+      : String(o.body).startsWith('fields genres.name') ? [
+        { id: 1, genres: [{ name: 'Puzzle' }], themes: [{ name: 'Horror' }] },
+        { id: 2, genres: [{ name: 'Shooter' }] },
+      ] : [];
+    return new Response(JSON.stringify(body), { status: 200 });
+  };
+  const games = [
+    { id: 'steam-1', platform: 'steam', title: 'Solo Game', online: false },
+    { id: 'steam-2', platform: 'steam', title: 'Online Game', online: true },
+  ];
+  try {
+    await enrichFromIgdb(games, { clientId: 'genres-test', clientSecret: 's' }, dir);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.deepEqual([games[0].genres, games[0].themes], [['Puzzle'], ['Horror']]);
+  assert.deepEqual([games[1].genres, games[1].themes], [['Shooter'], []]);
+  assert.equal(games[0].timeToBeat, 5);
+  assert.equal(games[1].timeToBeat, undefined);
+});
+
+test('title by hand: wins on any platform, original kept, empty restores', async () => {
+  const { withManual } = await import('../src/notes.js');
+  const g = { id: 'psn-1', platform: 'playstation', title: 'STAR WARS™ Battlefront™ II Trophies' };
+  const out = withManual(g, { 'psn-1': { title: 'Battlefront II' } });
+  assert.equal(out.title, 'Battlefront II');
+  assert.equal(out.originalTitle, g.title);
+  assert.equal(g.title, 'STAR WARS™ Battlefront™ II Trophies');
+  assert.equal(withManual(g, { 'psn-1': { title: null } }).title, g.title);
+});
+
+test('PlayStation generation: PS4, PS5 or both, bare label only as a last resort', async () => {
+  const { psSystem } = await import('../src/connectors/playstation.js');
+  assert.equal(psSystem('PS5', ''), 'PS5');
+  assert.equal(psSystem('PS5,PS4', ''), 'PS4, PS5');
+  assert.equal(psSystem('', 'ps5_native_game'), 'PS5');
+  assert.equal(psSystem('', 'ps4_game'), 'PS4');
+  assert.equal(psSystem('', ''), 'PlayStation');
+});
+
+test('ProtonDB: only known tiers are kept, answers are cached, a failure never throws', async () => {
+  const { tierOf, protonRatings } = await import('../src/connectors/protondb.js');
+  assert.equal(tierOf({ tier: 'gold' }), 'gold');
+  assert.equal(tierOf({ tier: 'pending' }), null);
+  assert.equal(tierOf(null), null);
+  const real = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async (url) => { calls++; return url.includes('/10.json') ? new Response('{"tier":"platinum"}') : new Response('', { status: 404 }); };
+  try {
+    const first = await protonRatings([10, 20], 1000);
+    assert.deepEqual([...first], [[10, 'platinum'], [20, null]]);
+    const n = calls;
+    await protonRatings([10, 20], 2000);
+    assert.equal(calls, n, 'second sync uses the cache');
+    globalThis.fetch = async () => { throw new Error('offline'); };
+    assert.deepEqual([...(await protonRatings([30], 3000))], [[30, null]]);
+  } finally { globalThis.fetch = real; }
+});

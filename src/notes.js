@@ -51,13 +51,15 @@ export function saveNote(gameId, input) {
   const url = (v) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]{4,500}$/.test(v) ? v : null);
   const cover = url(input?.cover);
   const hero = url(input?.hero);
+  // Title typed by hand (store names can be ugly); the original title stays stored in the library
+  const title = typeof input?.title === 'string' ? input.title.replace(/\s+/g, ' ').trim().slice(0, 150) : '';
   const hidden = input?.hidden === true;
   // IGDB game picked with the cover: also used for the time to beat
   const igdbId = Number.isInteger(input?.igdbId) && input.igdbId > 0 ? input.igdbId : null;
 
   const notes = readNotes();
-  if (!tier && rating === null && !status && !review && !mode && !format && manualHours === null && !day && manualCompleted === null && !cover && !hidden) delete notes[gameId];
-  else notes[gameId] = { tier, rating, status, review, mode, format, manualHours, manualLastPlayed: day, manualCompleted, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
+  if (!tier && rating === null && !status && !review && !mode && !format && manualHours === null && !day && manualCompleted === null && !cover && !hidden && !title) delete notes[gameId];
+  else notes[gameId] = { tier, rating, status, review, mode, format, manualHours, manualLastPlayed: day, manualCompleted, title: title || null, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
 
   const tmp = `${file()}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));
@@ -76,10 +78,11 @@ export function splitHidden(games, notes = readNotes()) {
  * Returns a copy; the stored library is never changed.
  */
 export function withManual(g, notes = readNotes()) {
-  if (g.platform !== 'romm') return g;
   const n = [g.id, ...(g.altIds || [])].map((id) => notes[id]).find(Boolean);
   if (!n) return g;
   const out = { ...g };
+  if (n.title) { out.originalTitle = g.title; out.title = n.title; }
+  if (g.platform !== 'romm') return n.title ? out : g;
   if (typeof n.manualHours === 'number') out.hours = n.manualHours;
   if (n.manualLastPlayed) out.lastPlayed = new Date(`${n.manualLastPlayed}T12:00:00Z`).toISOString();
   if (typeof n.manualCompleted === 'boolean') out.completed = n.manualCompleted;

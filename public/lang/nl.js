@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'Alle genres', 'f.theme': 'Alle thema’s',
+  'deck.verified': 'Deck geverifieerd', 'deck.playable': 'Deck speelbaar', 'deck.unsupported': 'Deck niet ondersteund',
+  'f.linux': 'Werkt op Linux',
+  'nav.status': 'Statussen', 'stview.intro': 'De games die je zelf hebt gemarkeerd, los van de 100 %-telling.', 'stview.emptyT': 'Geen game met deze status', 'stview.empty': 'Open een game, beoordeel die en kies een status.',
   'nav.home': 'Start', 'nav.activity': 'Activiteit', 'nav.pile': 'Stapel der schande', 'nav.notes': 'Mijn cijfers', 'nav.online': 'Online', 'nav.hidden': 'Verborgen', 'nav.platforms': 'Platforms',
   'lang': 'Taal', 'pct100': '100%',
   'status.todo': 'Nog spelen', 'status.playing': 'Bezig', 'status.done': 'Uitgespeeld', 'status.dropped': 'Gestopt', 'status.ignored': 'Van de stapel',
@@ -221,6 +225,7 @@ export default {
   'col.status': 'Status', 'col.missing': 'Games die niet meer in de bibliotheek staan (verborgen of verwijderd): {n}', 'col.back': 'Alle collecties',
   'col.goneT': 'Deze collectie bestaat niet meer', 'col.addTo': 'Aan een collectie toevoegen', 'col.none': 'Nog geen open collectie.',
   'err.notFound': 'Dit item bestaat niet meer: laad de pagina opnieuw.',
+  'note.title': 'Titel (leeg = origineel)',
   'format.label': 'Formaat', 'format.physical': 'Fysieke versie', 'format.digital': 'Digitaal', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prijs', 'wish.url': 'Link naar de winkel of een prijspagina', 'wish.link': 'Prijspagina bekijken',
   'romm.hours': 'Speeluren (met de hand)', 'romm.last': 'Laatste sessie (met de hand)', 'romm.done': 'Uitgespeeld', 'romm.followRomm': 'Zoals RomM zegt', 'romm.yes': 'Ja, uitgespeeld', 'romm.no': 'Nee, niet uitgespeeld', 'romm.hint': 'Deze waarden gaan bij elke synchronisatie voor op die van RomM. Laat leeg om RomM te volgen.',
 };

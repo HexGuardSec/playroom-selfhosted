@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'Todos os gêneros', 'f.theme': 'Todos os temas',
+  'deck.verified': 'Verificado no Deck', 'deck.playable': 'Jogável no Deck', 'deck.unsupported': 'Sem suporte no Deck',
+  'f.linux': 'Roda no Linux',
+  'nav.status': 'Status', 'stview.intro': 'Os jogos que você marcou, separados da contagem de conquistas em 100 %.', 'stview.emptyT': 'Nenhum jogo com este status', 'stview.empty': 'Abra um jogo, avalie e escolha um status.',
   'nav.home': 'Início', 'nav.activity': 'Atividade', 'nav.pile': 'Pilha da vergonha', 'nav.notes': 'Minhas notas', 'nav.online': 'Online', 'nav.hidden': 'Ocultos', 'nav.platforms': 'Plataformas',
   'lang': 'Idioma', 'pct100': '100%',
   'status.todo': 'Para jogar', 'status.playing': 'Jogando', 'status.done': 'Terminado', 'status.dropped': 'Abandonado', 'status.ignored': 'Fora da pilha',
@@ -221,6 +225,7 @@ export default {
   'col.status': 'Status', 'col.missing': 'Jogos que não estão mais na biblioteca (ocultos ou removidos): {n}', 'col.back': 'Todas as coleções',
   'col.goneT': 'Esta coleção não existe mais', 'col.addTo': 'Adicionar a uma coleção', 'col.none': 'Nenhuma coleção aberta ainda.',
   'err.notFound': 'Este item não existe mais: recarregue a página.',
+  'note.title': 'Título (vazio = o original)',
   'format.label': 'Formato', 'format.physical': 'Cópia física', 'format.digital': 'Digital', 'format.subscription': 'Assinatura (PS Plus, Game Pass…)', 'wish.price': 'Preço', 'wish.url': 'Link da loja ou de uma página de preços', 'wish.link': 'Ver a página de preços',
   'romm.hours': 'Horas jogadas (à mão)', 'romm.last': 'Última sessão (à mão)', 'romm.done': 'Concluído', 'romm.followRomm': 'Como no RomM', 'romm.yes': 'Sim, concluído', 'romm.no': 'Não, não concluído', 'romm.hint': 'Estes valores têm prioridade sobre os do RomM a cada sincronização. Deixe vazio para seguir o RomM.',
 };

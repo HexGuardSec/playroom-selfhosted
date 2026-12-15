@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'Все жанры', 'f.theme': 'Все темы',
+  'deck.verified': 'Проверено на Deck', 'deck.playable': 'Играбельно на Deck', 'deck.unsupported': 'Не поддерживается на Deck',
+  'f.linux': 'Работает на Linux',
+  'nav.status': 'Статусы', 'stview.intro': 'Игры, которые вы отметили сами, отдельно от счётчика достижений на 100 %.', 'stview.emptyT': 'Нет игр с этим статусом', 'stview.empty': 'Откройте игру, оцените её и выберите статус.',
   'nav.home': 'Главная', 'nav.activity': 'Активность', 'nav.pile': 'Куча позора', 'nav.notes': 'Мои оценки', 'nav.online': 'Онлайн', 'nav.hidden': 'Скрытые', 'nav.platforms': 'Платформы',
   'lang': 'Язык', 'pct100': '100%',
   'status.todo': 'В планах', 'status.playing': 'Играю', 'status.done': 'Пройдено', 'status.dropped': 'Заброшено', 'status.ignored': 'Убрано из кучи',
@@ -221,6 +225,7 @@ export default {
   'col.status': 'Статус', 'col.missing': 'Игр больше нет в библиотеке (скрыты или удалены): {n}', 'col.back': 'Все коллекции',
   'col.goneT': 'Этой коллекции больше нет', 'col.addTo': 'Добавить в коллекцию', 'col.none': 'Открытых коллекций пока нет.',
   'err.notFound': 'Этого элемента больше нет: обновите страницу.',
+  'note.title': 'Название (пусто = оригинальное)',
   'format.label': 'Формат', 'format.physical': 'Физическая копия', 'format.digital': 'Цифровая', 'format.subscription': 'Подписка (PS Plus, Game Pass…)', 'wish.price': 'Цена', 'wish.url': 'Ссылка на магазин или страницу с ценами', 'wish.link': 'Открыть страницу с ценами',
   'romm.hours': 'Часы игры (вручную)', 'romm.last': 'Последняя сессия (вручную)', 'romm.done': 'Пройдено', 'romm.followRomm': 'Как в RomM', 'romm.yes': 'Да, пройдено', 'romm.no': 'Нет, не пройдено', 'romm.hint': 'Эти значения важнее данных RomM при каждой синхронизации. Оставьте пустыми, чтобы следовать RomM.',
 };

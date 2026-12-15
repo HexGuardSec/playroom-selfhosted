@@ -1,5 +1,6 @@
 // Steam: Valve's official Web API
 // Doc : https://developer.valvesoftware.com/wiki/Steam_Web_API
+import { protonRatings } from './protondb.js';
 import { fetchJson, mapPool, round1, percent, log, HttpError } from '../util.js';
 
 const API = 'https://api.steampowered.com';
@@ -23,6 +24,16 @@ async function resolveVanity(apiKey, idOrVanity) {
   return data.response.steamid;
 }
 
+/** Native systems from the store data; null when Steam does not say */
+export function osFromPlatforms(p) {
+  const os = [p?.windows && 'windows', p?.mac && 'mac', p?.steamos_linux && 'linux'].filter(Boolean);
+  return os.length ? os : null;
+}
+
+// Valve's Steam Deck verdict; 0 or missing means not tested
+const DECK = { 1: 'unsupported', 2: 'playable', 3: 'verified' };
+export const deckFromPlatforms = (p) => DECK[p?.steam_deck_compat_category] ?? null;
+
 /**
  * Gets the exact names of the official artwork (cover, banner, logo) from IStoreBrowseService.
  * Since 2024, new games use hashed URLs: the "classic" URLs sometimes return 404.
@@ -34,7 +45,7 @@ async function fetchAssets(apiKey, appids) {
     const input = {
       ids: appids.slice(i, i + 100).map((appid) => ({ appid })),
       context: { language: 'french', country_code: 'FR' },
-      data_request: { include_assets: true, include_basic_info: true, include_tag_count: 20 },
+      data_request: { include_assets: true, include_basic_info: true, include_tag_count: 20, include_platforms: true },
     };
     const data = await fetchJson(
       `${API}/IStoreBrowseService/GetItems/v1/?key=${apiKey}&input_json=${encodeURIComponent(JSON.stringify(input))}`
@@ -45,10 +56,12 @@ async function fetchAssets(apiKey, appids) {
       const url = (file) => (file && a?.asset_url_format ? BASE + a.asset_url_format.replace('${FILENAME}', file) : null);
       out.set(item.appid, {
         online: detectOnline(item),
-        cover: url(a.library_capsule_2x || a.library_capsule),
-        header: url(a.header),
-        hero: url(a.library_hero_2x || a.library_hero),
-        logo: url(a.library_logo_2x || a.library_logo),
+        os: osFromPlatforms(item.platforms),
+        deck: deckFromPlatforms(item.platforms),
+        cover: url(a?.library_capsule_2x || a?.library_capsule),
+        header: url(a?.header),
+        hero: url(a?.library_hero_2x || a?.library_hero),
+        logo: url(a?.library_logo_2x || a?.library_logo),
       });
     }
   }
@@ -69,7 +82,7 @@ function detectOnline(item) {
   return players.some((c) => ONLINE_CATEGORIES.includes(c)) && !players.includes(2);
 }
 
-export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPlayed }) {
+export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPlayed, protondb }) {
   const id = await resolveSteamId(apiKey, steamId);
 
   const [summary, owned] = await Promise.all([
@@ -114,6 +127,7 @@ export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPl
     return new Map();
   });
 
+  const proton = protondb ? await protonRatings(games.map((g) => g.appid)) : new Map();
   const items = games.map((g, i) => {
     const ach = achievements[i] && !achievements[i].__error ? achievements[i] : null;
     const pct = ach ? percent(ach.unlocked, ach.total) : null;
@@ -124,6 +138,9 @@ export async function syncSteam({ apiKey, steamId, includeFreeGames, hideNeverPl
       system: 'PC',
       title: g.name,
       online: a.online ?? null,
+      os: a.os ?? null,
+      deck: a.deck ?? null,
+      proton: proton.get(g.appid) ?? null,
       cover: a.cover || `${CDN}/${g.appid}/library_600x900.jpg`,
       coverFallback: a.header || `${CDN}/${g.appid}/header.jpg`,
       hero: a.hero || `${CDN}/${g.appid}/library_hero.jpg`,

@@ -1,4 +1,8 @@
 export default {
+  'f.genre': '모든 장르', 'f.theme': '모든 테마',
+  'deck.verified': 'Deck 완벽 호환', 'deck.playable': 'Deck 플레이 가능', 'deck.unsupported': 'Deck 지원 안 됨',
+  'f.linux': 'Linux 지원',
+  'nav.status': '상태', 'stview.intro': '직접 상태를 지정한 게임입니다. 도전 과제 100% 집계와는 별개입니다.', 'stview.emptyT': '이 상태의 게임이 없습니다', 'stview.empty': '게임을 열고 평가한 뒤 상태를 선택하세요.',
   'nav.home': '홈', 'nav.activity': '활동', 'nav.pile': '쌓아둔 게임', 'nav.notes': '내 평가', 'nav.online': '온라인', 'nav.hidden': '숨김', 'nav.platforms': '플랫폼',
   'lang': '언어', 'pct100': '100%',
   'status.todo': '할 예정', 'status.playing': '플레이 중', 'status.done': '완료', 'status.dropped': '중단', 'status.ignored': '목록에서 제외',
@@ -221,6 +225,7 @@ export default {
   'col.status': '상태', 'col.missing': '라이브러리에 더 이상 없는 게임(숨김 또는 삭제): {n}', 'col.back': '모든 컬렉션',
   'col.goneT': '이 컬렉션은 더 이상 없습니다', 'col.addTo': '컬렉션에 추가', 'col.none': '아직 열린 컬렉션이 없습니다.',
   'err.notFound': '이 항목은 더 이상 없습니다. 페이지를 새로 고치세요.',
+  'note.title': '제목 (비우면 원래 제목)',
   'format.label': '형태', 'format.physical': '패키지', 'format.digital': '디지털', 'format.subscription': '구독(PS Plus, Game Pass 등)', 'wish.price': '가격', 'wish.url': '스토어 또는 가격 페이지 링크', 'wish.link': '가격 페이지 보기',
   'romm.hours': '플레이 시간(직접 입력)', 'romm.last': '마지막 세션(직접 입력)', 'romm.done': '완료', 'romm.followRomm': 'RomM 기준', 'romm.yes': '예, 완료', 'romm.no': '아니요, 미완료', 'romm.hint': '동기화할 때마다 이 값이 RomM 값보다 우선합니다. RomM을 따르려면 비워 두세요.',
 };

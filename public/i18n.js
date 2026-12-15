@@ -23,6 +23,10 @@ const RTL = ['ar'];
 const D = {};
 
 D.en = {
+  'f.genre': 'All genres', 'f.theme': 'All themes',
+  'deck.verified': 'Deck verified', 'deck.playable': 'Deck playable', 'deck.unsupported': 'Deck unsupported',
+  'f.linux': 'Runs on Linux',
+  'nav.status': 'Statuses', 'stview.intro': 'The games you marked yourself. This is separate from the 100 % achievements count.', 'stview.emptyT': 'No game with this status', 'stview.empty': 'Open a game, click “Rate this game” and pick a status.',
   'nav.home': 'Home', 'nav.activity': 'Activity', 'nav.pile': 'Pile of shame', 'nav.notes': 'My ratings', 'nav.online': 'Online', 'nav.hidden': 'Hidden', 'nav.platforms': 'Platforms',
   'lang': 'Language',
   'pct100': '100%',
@@ -215,11 +219,16 @@ D.en = {
   'col.status': 'Status', 'col.missing': 'Games no longer in the library (hidden or removed): {n}', 'col.back': 'All collections',
   'col.goneT': 'This collection no longer exists', 'col.addTo': 'Add to a collection', 'col.none': 'No open collection yet.',
   'err.notFound': 'This item no longer exists: reload the page.',
+  'note.title': 'Title (leave empty for the original)',
   'format.label': 'Format', 'format.physical': 'Physical copy', 'format.digital': 'Digital', 'format.subscription': 'Subscription (PS Plus, Game Pass…)', 'wish.price': 'Price', 'wish.url': 'Link to the store or a price page', 'wish.link': 'See the price page',
   'romm.hours': 'Hours played (by hand)', 'romm.last': 'Last session (by hand)', 'romm.done': 'Finished', 'romm.followRomm': 'As RomM says', 'romm.yes': 'Yes, finished', 'romm.no': 'No, not finished', 'romm.hint': 'These values win over RomM at every sync. Leave them empty to follow RomM.',
 };
 
 D.fr = {
+  'f.genre': 'Tous les genres', 'f.theme': 'Tous les thèmes',
+  'deck.verified': 'Deck vérifié', 'deck.playable': 'Deck jouable', 'deck.unsupported': 'Deck non pris en charge',
+  'f.linux': 'Tourne sous Linux',
+  'nav.status': 'Statuts', 'stview.intro': 'Les jeux que tu as classés toi-même. C’est distinct du compteur des succès à 100 %.', 'stview.emptyT': 'Aucun jeu avec ce statut', 'stview.empty': 'Ouvre la fiche d’un jeu, clique sur « Noter ce jeu » et choisis un statut.',
   'nav.home': 'Accueil', 'nav.activity': 'Activité', 'nav.pile': 'Pile de la honte', 'nav.notes': 'Mes notes', 'nav.online': 'En ligne', 'nav.hidden': 'Masqués', 'nav.platforms': 'Plateformes',
   'lang': 'Langue', 'pct100': '100 %',
   'status.todo': 'À faire', 'status.playing': 'En cours', 'status.done': 'Terminé', 'status.dropped': 'Abandonné', 'status.ignored': 'Sorti de la pile',
@@ -411,6 +420,7 @@ D.fr = {
   'col.status': 'Statut', 'col.missing': 'Jeux qui ne sont plus dans la bibliothèque (masqués ou retirés) : {n}', 'col.back': 'Toutes les collections',
   'col.goneT': 'Cette collection n’existe plus', 'col.addTo': 'Ajouter à une collection', 'col.none': 'Aucune collection ouverte pour l’instant.',
   'err.notFound': 'Cet élément n’existe plus : recharge la page.',
+  'note.title': 'Titre (vide = titre d’origine)',
   'format.label': 'Format', 'format.physical': 'Boîte', 'format.digital': 'Dématérialisé', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prix', 'wish.url': 'Lien vers la boutique ou une page de prix', 'wish.link': 'Voir la page de prix',
   'romm.hours': 'Heures de jeu (à la main)', 'romm.last': 'Dernière session (à la main)', 'romm.done': 'Terminé', 'romm.followRomm': 'Comme RomM', 'romm.yes': 'Oui, terminé', 'romm.no': 'Non, pas terminé', 'romm.hint': 'Ces valeurs passent avant celles de RomM à chaque synchro. Laisse vide pour suivre RomM.',
 };
