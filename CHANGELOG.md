@@ -4,6 +4,11 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-15
+
+### Changed
+- **New update signing key**: the previous private key was lost. Portable copies installed before 2.2.1 cannot update themselves to this version: download it once by hand, later updates work again.
+
 ## [2.2.0] - 2026-12-15
 
 ### Added
