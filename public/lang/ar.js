@@ -1,4 +1,8 @@
 export default {
+  'f.genre': 'كل الأنواع', 'f.theme': 'كل المواضيع',
+  'deck.verified': 'مُعتمد على Deck', 'deck.playable': 'قابل للعب على Deck', 'deck.unsupported': 'غير مدعوم على Deck',
+  'f.linux': 'يعمل على Linux',
+  'nav.status': 'الحالات', 'stview.intro': 'الألعاب التي صنّفتها بنفسك، بشكل منفصل عن عدّاد الإنجازات 100 %.', 'stview.emptyT': 'لا توجد لعبة بهذه الحالة', 'stview.empty': 'افتح صفحة لعبة، ثم قيّمها واختر حالة.',
   'nav.home': 'الرئيسية', 'nav.activity': 'النشاط', 'nav.pile': 'كومة العار', 'nav.notes': 'تقييماتي', 'nav.online': 'عبر الإنترنت', 'nav.hidden': 'المخفية', 'nav.platforms': 'المنصات',
   'lang': 'اللغة', 'pct100': '100%',
   'status.todo': 'للعب لاحقًا', 'status.playing': 'قيد اللعب', 'status.done': 'منتهية', 'status.dropped': 'متروكة', 'status.ignored': 'خارج الكومة',

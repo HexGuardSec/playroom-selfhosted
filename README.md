@@ -32,6 +32,9 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 - **Pile of shame**: games you bought and never launched, how long they take to beat, and a roulette for when you cannot decide.
 - **Ratings**: S-to-D tier list, score out of 10 and short reviews.
 - **Lists and collections**: your games by status (playing, to play, finished, dropped), a wishlist with release dates (coming soon, released), and collections you build yourself, such as a retro Zelda marathon: ordered games, progress, next game to play, then close the collection once it is finished.
+- **Windows, macOS, Linux**: see which systems each Steam game runs on natively, and filter the ones that run on Linux.
+- **Steam Deck**: Valve's verdict (verified, playable, unsupported) on each Steam game.
+- **Genres and themes**: filter any list by genre or theme, taken from IGDB.
 - **Notifications**: new achievements, platinum trophies, 100% completions and sync failures sent to Discord, ntfy, Gotify or any webhook.
 - **Your data stays yours**: export to JSON or CSV, and a one-file backup you can restore on a new server.
 - **Now playing**: a live badge when you are in game on Steam, PlayStation or Xbox.
@@ -116,7 +119,7 @@ journalctl -u playroom | grep -i "setup code"
 | **Steam** | [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey) | Any domain name works. Your profile and **Game details** must be public (Steam profile, privacy settings). The profile field accepts a SteamID64, a custom URL name or a profile link. |
 | **PlayStation** | Sign in on playstation.com, then open [ca.account.sony.com/api/v1/ssocookie](https://ca.account.sony.com/api/v1/ssocookie) | Copy the `npsso` value (64 characters). It expires after about two months. |
 | **Xbox** | [xbl.io](https://xbl.io) | Free OpenXBL key tied to your Microsoft account. Playtime costs one request per game, so it fills in over a few syncs. |
-| **IGDB** | [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) | Optional but recommended: covers, time to beat and online game detection. Use `http://localhost` as the OAuth redirect. |
+| **IGDB** | [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) | Optional but recommended: covers, time to beat, genres and themes, and online game detection. Use `http://localhost` as the OAuth redirect. |
 | **Nintendo** | No API | Add your games with **+ Add a game** on the Nintendo page. Playtime is shown on the console. |
 | **RomM** | Your RomM server ([how to create a token](https://docs.romm.app/4.9.2/developers/client-api-tokens/)) | Create a token with only `roms.read` and `platforms.read`, plus `roms.user.read` and `devices.read` for playtime (all read only; RomM ticks every permission by default: untick the others), then enter the server address and the token in **Settings**. The games land in an **Emulators** tab, filtered by source. Covers come from RomM. Playtime and the activity calendar come from RomM's play sessions (RomM 4.9 or later, only what your RomM apps report); without the last two permissions, games sync without playtime. You can also type the hours, the last session and "finished" by hand on a RomM game (rating form); they win over RomM's values. |
 | **Playnite** | Playnite on your PC | Install the [Library Exporter Advanced](https://github.com/darklinkpower/PlayniteExtensionsCollection) extension, export your library to CSV, then import the file in **Settings**. The games land in a **PC** tab, next to your Steam games, filtered by store (Steam, GOG, Epic Games, EA app, Ubisoft Connect, itch.io, other). Import it again whenever you want to refresh. |

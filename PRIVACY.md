@@ -27,7 +27,7 @@ Your server contacts these services only to fetch **your own** data, with the ke
 | Steam (Valve) | library, playtime, achievements, covers | `api.steampowered.com`, `store.steampowered.com`, `steamcommunity.com`, Steam CDNs |
 | PlayStation Network (Sony) | trophies and profile, through the NPSSO token | `ca.account.sony.com`, `m.np.playstation.com`, `us-prof.np.community.playstation.net` |
 | OpenXBL | Xbox history and achievements | `xbl.io` |
-| IGDB (Twitch) | covers and time to beat | `api.igdb.com`, `id.twitch.tv`, `images.igdb.com` |
+| IGDB (Twitch) | covers, time to beat, genres and themes | `api.igdb.com`, `id.twitch.tv`, `images.igdb.com` |
 | RomM (your own server) | your ROM list, covers and play sessions, only if you set it up | the address you enter |
 | Notification service | the messages you turned on (Discord, ntfy, Gotify or your own webhook), only if you set it up | the address you enter |
 | GitHub | once a day, check whether a newer Playroom release exists (no data about you or your collection is sent; turn it off with `UPDATE_CHECK=false`) | `api.github.com` |

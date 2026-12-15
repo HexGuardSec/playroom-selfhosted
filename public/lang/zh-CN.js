@@ -1,4 +1,8 @@
 export default {
+  'f.genre': '全部类型', 'f.theme': '全部主题',
+  'deck.verified': 'Deck 已验证', 'deck.playable': 'Deck 可玩', 'deck.unsupported': 'Deck 不支持',
+  'f.linux': '支持 Linux',
+  'nav.status': '状态', 'stview.intro': '你手动标记的游戏，与 100% 成就统计分开。', 'stview.emptyT': '没有此状态的游戏', 'stview.empty': '打开游戏页面，评价并选择状态。',
   'nav.home': '首页', 'nav.activity': '动态', 'nav.pile': '游戏库存', 'nav.notes': '我的评分', 'nav.online': '在线', 'nav.hidden': '已隐藏', 'nav.platforms': '平台',
   'lang': '语言', 'pct100': '100%',
   'status.todo': '待玩', 'status.playing': '在玩', 'status.done': '已通关', 'status.dropped': '已弃坑', 'status.ignored': '移出库存',

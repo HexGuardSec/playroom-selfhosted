@@ -1,5 +1,7 @@
 // Playroom front end: plain JavaScript, no framework
 import { t, LANGS, getLang, setLang, initLang } from './i18n.js';
+import { osLabels, runsOnLinux } from './os.js';
+import { valuesOf, byTag } from './tags.js';
 
 const PLATFORMS = {
   // Category of the top bar: PlayStation, Xbox and Nintendo in one tab
@@ -195,6 +197,7 @@ function tile(g, opts = {}) {
     ${caseArt(g, opts)}
     <div class="tile-name">${esc(g.title)}</div>
     <div class="tile-sub">${sub.join('')}</div>
+    ${g.os || g.deck ? `<div class="tile-os">${osLabels(g).map((o) => `<span>${o}</span>`).join('')}${g.deck ? `<span class="deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>` : ''}</div>` : ''}
   </button>`;
 }
 const SCORE_ICONS = {
@@ -1106,12 +1109,19 @@ const SORTS = {
   ttb: ['sort.ttb', (a, b) => (a.timeToBeat ?? 9999) - (b.timeToBeat ?? 9999)],
   title: ['sort.title', (a, b) => a.title.localeCompare(b.title, loc())],
 };
-const FILTERS = { all: 'f.all', solo: 'f.solo', online: 'f.online', coop: 'f.coop', played: 'f.played', completed: 'pct100', unplayed: 'f.unplayed' };
+const FILTERS = { all: 'f.all', solo: 'f.solo', online: 'f.online', coop: 'f.coop', played: 'f.played', completed: 'pct100', unplayed: 'f.unplayed', linux: 'f.linux' };
 
 const LIST_PAGES = {
   100: { title: 'list.doneTitle', color: 'var(--xp)', pick: (g) => g.completed, sort: 'recent' },
   'en-ligne': { title: 'list.onlineTitle', color: '#3ddc84', pick: (g) => isOnline(g), sort: 'hours', who: 'list.onlineWho' },
 };
+
+/** Genre or theme filter; absent when IGDB gave none for these games */
+function tagSelect(games, field, label) {
+  const values = valuesOf(games, field);
+  if (!values.length) return '';
+  return `<select class="select" data-tag="${field}" aria-label="${esc(t(label))}"><option value="">${esc(t(label))}</option>${values.map((v) => `<option value="${esc(v)}" ${state.view[field] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+}
 
 function renderList(key) {
   const page = LIST_PAGES[key];
@@ -1149,7 +1159,9 @@ function renderList(key) {
         <input class="search" id="q" type="search" placeholder="${esc(t('list.search'))}" value="${esc(state.view.q)}" aria-label="${esc(t('list.search'))}">
         <select class="select" id="sort" aria-label="${esc(t('list.sortBy'))}">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${state.view.sort === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
         ${(key === 'nintendo' || (key === 'console' && state.view.store === 'nintendo')) && isOwner() ? `<button class="btn add-btn" id="addNintendo">${t('list.add')}</button>` : ''}
-        ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
+        ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).filter(([k]) => k !== 'linux' || base.some((g) => g.os)).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
+        ${tagSelect(base, 'genres', 'f.genre')}
+        ${tagSelect(base, 'themes', 'f.theme')}
         <span class="count" id="count"></span>
       </div>
       ${GROUPS[key] ? storeChips(base, GROUPS[key]) : ''}
@@ -1167,17 +1179,20 @@ function renderList(key) {
     if (f === 'solo') list = list.filter(isSolo);
     if (f === 'online') list = list.filter(isOnline);
     if (f === 'coop') list = list.filter(isCoop);
+    if (f === 'linux') list = list.filter(runsOnLinux);
+    list = byTag(byTag(list, 'genres', state.view.genres), 'themes', state.view.themes);
     list.sort(SORTS[state.view.sort][1]);
     $('#count').textContent = t('list.count', { n: n(list.length) });
     $('#list').innerHTML = list.length
       ? `<div class="grid">${list.map((g) => tile(g, { store: Boolean(GROUPS[key]) })).join('')}</div>`
-      : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all' || Boolean(state.view.store))}</div>`;
+      : `<div class="empty">${emptyText(key, Boolean(q) || f !== 'all' || Boolean(state.view.store || state.view.genres || state.view.themes))}</div>`;
   };
   draw();
 
   let timer;
   $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.view.q = e.target.value; draw(); }, 120); });
   $('#sort').addEventListener('change', (e) => { state.view.sort = e.target.value; draw(); });
+  app.querySelectorAll('[data-tag]').forEach((s) => s.addEventListener('change', () => { state.view[s.dataset.tag] = s.value; draw(); }));
   $('#addNintendo')?.addEventListener('click', () => openNintendoForm(null));
   app.querySelectorAll('[data-store]').forEach((b) => b.addEventListener('click', () => {
     state.view.store = b.dataset.store || null;
@@ -1306,6 +1321,9 @@ function drawGame(g) {
   if (['emu', 'console'].includes(groupOf(g))) tags.unshift(`<span class="tag">${esc(PLATFORMS[groupOf(g)].label)}</span>`);
   // "PC (Windows)" says nothing more next to the store; an emulated system (Nintendo 64…) does
   if (g.system && g.system !== P.label && !(g.platform === 'pc' && /^PC\b/i.test(g.system))) tags.push(`<span class="tag">${esc(g.system)}</span>`);
+  for (const o of osLabels(g)) tags.push(`<span class="tag">${o}</span>`);
+  if (g.deck) tags.push(`<span class="tag deck-${esc(g.deck)}">${t(`deck.${g.deck}`)}</span>`);
+  for (const v of [...(g.genres || []), ...(g.themes || [])]) tags.push(`<span class="tag">${esc(v)}</span>`);
   if (live?.gameId === g.id) tags.push(`<span class="tag live"><span class="pulse"></span>${t('gp.playing')}</span>`);
   if (isOnline(g)) tags.push(`<span class="tag online">${GLOBE}${t('f.online')}</span>`);
   if (isCoop(g)) tags.push(`<span class="tag online">${t('f.coop')}</span>`);

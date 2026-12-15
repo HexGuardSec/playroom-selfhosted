@@ -1,4 +1,4 @@
-// IGDB (Twitch): covers, backgrounds and time to beat
+// IGDB (Twitch): covers, backgrounds, time to beat, genres and themes
 // Free sign-up: https://api-docs.igdb.com/#account-creation
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,7 +92,8 @@ export const isBacklogCandidate = (g) => g.hours === 0 || (g.hours !== null && g
 /**
  * Enriches games with IGDB:
  * - cover and background for PlayStation, Xbox and Nintendo (Steam has its own);
- * - time to beat (rushed, main story, 100%).
+ * - time to beat (rushed, main story, 100%);
+ * - genres and themes.
  * Results are cached in data/igdb-cache.json (one entry per title).
  */
 export async function enrichFromIgdb(games, igdb, dataDir, notes = {}) {
@@ -105,8 +106,9 @@ export async function enrichFromIgdb(games, igdb, dataDir, notes = {}) {
   // Old format, or a search made before the improved matching (v2): search again
   for (const [k, v] of Object.entries(cache)) if (v === null || typeof v !== 'object' || v.v !== 2) delete cache[k];
 
-  // Every game except online ones (they never "end"): covers outside Steam, time to beat for all
-  const targets = games.filter((g) => g.platform !== 'steam' || g.online !== true);
+  // Every game gets genres and themes. Online Steam games (they never "end") get no time to beat
+  const targets = games;
+  const endless = (g) => g.platform === 'steam' && g.online === true;
   const titles = new Map(targets.map((g) => [normTitle(g.title), g]));
   const toLookup = [...titles.keys()].filter((k) => !(k in cache));
   // IGDB game picked by hand ("Wrong cover?"): use its time to beat
@@ -157,6 +159,31 @@ export async function enrichFromIgdb(games, igdb, dataDir, notes = {}) {
         await sleep(260);
       }
     }
+
+    // Genres and themes, in batches of 100; also completes entries cached before they were stored
+    const needGenres = [...new Set(targets.map(entryFor).filter((c) => c?.id && c.genres === undefined))];
+    if (needGenres.length) {
+      const headers = { 'Client-ID': igdb.clientId, Authorization: `Bearer ${await getToken(igdb)}`, 'Content-Type': 'text/plain' };
+      for (let i = 0; i < needGenres.length; i += 100) {
+        const chunk = needGenres.slice(i, i + 100);
+        try {
+          const res = await fetchJson('https://api.igdb.com/v4/games', {
+            method: 'POST',
+            headers,
+            body: `fields genres.name,themes.name; where id = (${chunk.map((c) => c.id).join(',')}); limit 500;`,
+          });
+          const byId = new Map((res || []).map((r) => [r.id, r]));
+          const names = (list) => (list || []).map((x) => x.name).filter(Boolean);
+          for (const c of chunk) {
+            c.genres = names(byId.get(c.id)?.genres);
+            c.themes = names(byId.get(c.id)?.themes);
+          }
+        } catch (e) {
+          log('igdb', `Genres unavailable: ${e.message}`);
+        }
+        await sleep(260);
+      }
+    }
   } catch (e) {
     log('igdb', 'Cannot connect to IGDB:', e.message);
   }
@@ -166,8 +193,11 @@ export async function enrichFromIgdb(games, igdb, dataDir, notes = {}) {
   for (const g of games) {
     const found = entryFor(g);
     if (!found?.id) continue;
+    if (found.genres?.length) g.genres = found.genres;
+    else if (found.genres) g.genres = [];
+    if (found.themes) g.themes = found.themes;
     // A time entered by hand (nintendo.json) wins
-    if (!g.timeToBeat) {
+    if (!g.timeToBeat && !endless(g)) {
       if (found.ttb) g.timeToBeat = found.ttb;
       if (found.ttbDetail) g.timeToBeatDetail = found.ttbDetail;
     }

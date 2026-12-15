@@ -24,6 +24,9 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 - **Pile de la honte** : les jeux achetés jamais lancés, leur durée pour les finir, et une roue pour choisir quoi lancer ce soir.
 - **Notes** : tier list de S à D, note sur 10 et avis.
 - **Listes et collections** : tes jeux par statut (en cours, à faire, terminés, abandonnés), une wishlist avec les dates de sortie (à venir, sortis), et des collections que tu crées toi-même, comme un marathon Zelda rétro : jeux ordonnés, progression, prochain jeu à lancer, puis tu clôtures la collection une fois terminée.
+- **Windows, macOS, Linux** : les systèmes sur lesquels chaque jeu Steam tourne nativement, avec un filtre « Tourne sous Linux ».
+- **Steam Deck** : le verdict de Valve (vérifié, jouable, non pris en charge) sur chaque jeu Steam.
+- **Genres et thèmes** : filtre chaque liste par genre ou thème, d’après IGDB.
 - **Notifications** : nouveaux succès, platines, jeux à 100 % et échecs de synchronisation envoyés sur Discord, ntfy, Gotify ou n'importe quel webhook.
 - **Tes données restent à toi** : export JSON ou CSV, et une sauvegarde en un seul fichier à restaurer sur un nouveau serveur.
 - **En train de jouer** : un badge en direct quand tu joues sur Steam, PlayStation ou Xbox.

@@ -23,6 +23,10 @@ const RTL = ['ar'];
 const D = {};
 
 D.en = {
+  'f.genre': 'All genres', 'f.theme': 'All themes',
+  'deck.verified': 'Deck verified', 'deck.playable': 'Deck playable', 'deck.unsupported': 'Deck unsupported',
+  'f.linux': 'Runs on Linux',
+  'nav.status': 'Statuses', 'stview.intro': 'The games you marked yourself. This is separate from the 100 % achievements count.', 'stview.emptyT': 'No game with this status', 'stview.empty': 'Open a game, click “Rate this game” and pick a status.',
   'nav.home': 'Home', 'nav.activity': 'Activity', 'nav.pile': 'Pile of shame', 'nav.notes': 'My ratings', 'nav.online': 'Online', 'nav.hidden': 'Hidden', 'nav.platforms': 'Platforms',
   'lang': 'Language',
   'pct100': '100%',
@@ -220,6 +224,10 @@ D.en = {
 };
 
 D.fr = {
+  'f.genre': 'Tous les genres', 'f.theme': 'Tous les thèmes',
+  'deck.verified': 'Deck vérifié', 'deck.playable': 'Deck jouable', 'deck.unsupported': 'Deck non pris en charge',
+  'f.linux': 'Tourne sous Linux',
+  'nav.status': 'Statuts', 'stview.intro': 'Les jeux que tu as classés toi-même. C’est distinct du compteur des succès à 100 %.', 'stview.emptyT': 'Aucun jeu avec ce statut', 'stview.empty': 'Ouvre la fiche d’un jeu, clique sur « Noter ce jeu » et choisis un statut.',
   'nav.home': 'Accueil', 'nav.activity': 'Activité', 'nav.pile': 'Pile de la honte', 'nav.notes': 'Mes notes', 'nav.online': 'En ligne', 'nav.hidden': 'Masqués', 'nav.platforms': 'Plateformes',
   'lang': 'Langue', 'pct100': '100 %',
   'status.todo': 'À faire', 'status.playing': 'En cours', 'status.done': 'Terminé', 'status.dropped': 'Abandonné', 'status.ignored': 'Sorti de la pile',
