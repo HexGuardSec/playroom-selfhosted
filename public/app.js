@@ -68,7 +68,7 @@ const n1 = (x) => nf.format(Math.round((x || 0) * 10) / 10);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const H = () => t('u.h');
 const MIN = () => t('u.min');
-const hoursText = (h) => (h === null || h === undefined ? null : h === 0 ? t('neverLaunched') : h < 1 ? `${Math.round(h * 60)} ${MIN()}` : `${n(h)} ${H()}`);
+const hoursText = (h) => (h === null || h === undefined ? null : h === 0 ? t('neverLaunched') : h < 1 ? `${Math.round(h * 60)}\u00a0${MIN()}` : `${n(h)}\u00a0${H()}`);
 const durText = (h) => (h < 1 ? `${Math.round(h * 60)} ${MIN()}` : h < 10 ? `${n1(h)} ${H()}` : `${n(h)} ${H()}`);
 function ago(iso) {
   if (!iso) return null;

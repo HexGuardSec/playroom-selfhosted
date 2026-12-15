@@ -4,6 +4,9 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+### Fixed
+- **Game cards**: the hours ("15 h") and the trophies count no longer break onto two lines; when the card is narrow, whole items move to the next line instead (#26).
+
 ## [2.2.1] - 2026-12-15
 
 ### Changed
