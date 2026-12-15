@@ -148,7 +148,7 @@ export async function syncPlayStation({ npsso }) {
       id: stableId,
       altIds: match ? [`psn-${t.npCommunicationId}`] : [],
       platform: 'playstation',
-      system: (t.trophyTitlePlatform || '').split(',')[0] || 'PlayStation',
+      system: psSystem(t.trophyTitlePlatform, match?.raw?.category),
       title: t.trophyTitleName,
       cover: (match && pickCover(match.raw)) || t.trophyTitleIconUrl,
       coverFallback: t.trophyTitleIconUrl,
@@ -175,7 +175,7 @@ export async function syncPlayStation({ npsso }) {
     games.push({
       id: `psn-${m.raw.titleId}`,
       platform: 'playstation',
-      system: m.raw.category === 'ps5_native_game' ? 'PS5' : 'PS4',
+      system: psSystem('', m.raw.category),
       title: m.raw.name,
       cover: pickCover(m.raw),
       coverFallback: m.raw.imageUrl,
@@ -240,4 +240,13 @@ export async function psnPresence({ npsso }, games = []) {
   if (!t) return { online, playing: null };
   const match = games.find((g) => g.platform === 'playstation' && normTitle(g.title) === normTitle(t.titleName));
   return { online: true, playing: { gameId: match?.id ?? null, title: t.titleName, cover: t.conceptIconUrl || t.npTitleIconUrl || null } };
+}
+
+/** Console generation shown on the game: "PS4", "PS5" or "PS4, PS5" (never the bare "PlayStation" when PSN tells more) */
+export function psSystem(platforms, category) {
+  const list = [...new Set(String(platforms || '').split(',').map((s) => s.trim().toUpperCase()).filter((s) => /^PS[1-5]$|^PSVITA$|^PSP$/.test(s)))];
+  if (list.length) return list.sort().join(', ');
+  if (category === 'ps5_native_game') return 'PS5';
+  if (/^ps4/.test(category || '')) return 'PS4';
+  return 'PlayStation';
 }

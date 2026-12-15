@@ -1263,6 +1263,7 @@ function noteBlock(g) {
       <div class="progress-top"><b>${t('note.mine')}</b></div>
       <label class="field"><span>${t('note.tier')}</span>
         <div class="seg tiers" role="group" aria-label="${esc(t('note.tier'))}">${['', ...TIERS].map((x) => `<button type="button" data-tier="${x}" aria-pressed="${(v.tier || '') === x}" class="${x ? `t-${x}` : ''}">${x || t('note.none')}</button>`).join('')}</div></label>
+      <label class="field"><span>${t('note.title')}</span><input class="select" name="title" maxlength="150" value="${esc(noteOf(g)?.title || '')}" placeholder="${esc(g.originalTitle || g.title)}"></label>
       <div class="field-row">
         <label class="field"><span>${t('note.rating')}</span><input class="select" type="number" name="rating" min="0" max="10" step="0.5" value="${v.rating ?? ''}" placeholder="—"></label>
         <label class="field"><span>${t('note.status')}</span><select class="select" name="status"><option value="">${t('note.none')}</option>${STATUS_KEYS.map((k) => `<option value="${k}" ${v.status === k ? 'selected' : ''}>${statusLabel(k)}</option>`).join('')}</select></label>
@@ -1413,7 +1414,7 @@ function drawGame(g) {
       e.preventDefault();
       const fd = new FormData(form);
       const prev = noteOf(g) || {};
-      const body = { cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null,
+      const body = { title: fd.get('title') || null, cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null,
         manualHours: prev.manualHours ?? null, manualLastPlayed: prev.manualLastPlayed || null, manualCompleted: prev.manualCompleted ?? null };
       if (g.platform === 'romm') {
         body.manualHours = fd.get('manualHours') === '' ? null : Number(fd.get('manualHours'));

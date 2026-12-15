@@ -314,3 +314,22 @@ test('IGDB genres: old cache entries are completed, online Steam games included,
   assert.equal(games[0].timeToBeat, 5);
   assert.equal(games[1].timeToBeat, undefined);
 });
+
+test('title by hand: wins on any platform, original kept, empty restores', async () => {
+  const { withManual } = await import('../src/notes.js');
+  const g = { id: 'psn-1', platform: 'playstation', title: 'STAR WARS™ Battlefront™ II Trophies' };
+  const out = withManual(g, { 'psn-1': { title: 'Battlefront II' } });
+  assert.equal(out.title, 'Battlefront II');
+  assert.equal(out.originalTitle, g.title);
+  assert.equal(g.title, 'STAR WARS™ Battlefront™ II Trophies');
+  assert.equal(withManual(g, { 'psn-1': { title: null } }).title, g.title);
+});
+
+test('PlayStation generation: PS4, PS5 or both, bare label only as a last resort', async () => {
+  const { psSystem } = await import('../src/connectors/playstation.js');
+  assert.equal(psSystem('PS5', ''), 'PS5');
+  assert.equal(psSystem('PS5,PS4', ''), 'PS4, PS5');
+  assert.equal(psSystem('', 'ps5_native_game'), 'PS5');
+  assert.equal(psSystem('', 'ps4_game'), 'PS4');
+  assert.equal(psSystem('', ''), 'PlayStation');
+});
