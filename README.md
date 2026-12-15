@@ -18,6 +18,10 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 
 [![Tour of Playroom: home, category menu, PC, emulators, consoles, game page, activity, pile of shame, ratings](docs/screenshots/tour.gif)](https://hexguardsec.github.io/playroom-selfhosted/)
 
+**New in 2.2:** genre and theme filters, Windows / macOS / Linux badges, Steam Deck and ProtonDB, PS4 / PS5 labels.
+
+[![What is new in 2.2: Runs on Linux filter, genre and theme filters, PS4 and PS5 labels, Steam Deck and ProtonDB on the game page](docs/screenshots/whats-new-2.2.gif)](https://hexguardsec.github.io/playroom-selfhosted/)
+
 </div>
 
 > [!TIP]
