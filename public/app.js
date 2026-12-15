@@ -189,7 +189,10 @@ function tile(g, opts = {}) {
   const sub = [];
   if (opts.ttb && g.timeToBeat) sub.push(`<span>${t('ttb.short', { d: durText(g.timeToBeat) })}</span>`);
   else {
-    if (g.platform === 'pc' || opts.store) sub.push(`<span>${esc(GROUPS[groupOf(g)]?.labelOf(GROUPS[groupOf(g)].sourceOf(g)) || storeLabel(storeOfGame(g)))}</span>`);
+    // PlayStation games show their console generation (PS4, PS5) instead of the bare store name
+    const psGen = g.platform === 'playstation' && /^PS(?:[1-5]|P|\s?Vita)/i.test(g.system || '') ? g.system : null;
+    if (psGen) sub.push(`<span>${esc(psGen)}</span>`);
+    else if (g.platform === 'pc' || opts.store) sub.push(`<span>${esc(GROUPS[groupOf(g)]?.labelOf(GROUPS[groupOf(g)].sourceOf(g)) || storeLabel(storeOfGame(g)))}</span>`);
     const h = hoursText(g.hours);
     if (h) sub.push(`<span>${h}</span>`);
     if (g.achievements) sub.push(`<span>${n(g.achievements.unlocked)}${g.achievements.total ? `/${n(g.achievements.total)}` : ''} ${achWord(g)}</span>`);
