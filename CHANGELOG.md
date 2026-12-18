@@ -4,6 +4,9 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+### Fixed
+- **Outgoing connections** on servers without IPv6 or with a slow route no longer time out after 250 ms (Polls showed "nillume.com cannot be reached"; Steam, IGDB and update checks could fail the same way)
+
 ## [2.2.3] - 2026-12-18
 
 ### Added

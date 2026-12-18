@@ -3,7 +3,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import net from 'node:net';
 import { config, ROOT } from './src/config.js';
+
+// Node tries IPv6 first and gives each address only 250 ms. On a server without IPv6, or with a slower
+// route, every outgoing request (nillume.com, Steam, IGDB...) then failed with ETIMEDOUT.
+net.setDefaultAutoSelectFamilyAttemptTimeout(5000);
 import * as auth from './src/auth.js';
 import { loadSettings, updateSettings, publicSettings, newWidgetKey } from './src/settings.js';
 import { runSync, readLibrary, isSyncing, computeStats, refreshNintendo } from './src/sync.js';
