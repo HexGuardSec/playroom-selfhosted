@@ -4,6 +4,8 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-18
+
 ### Added
 - **Polls tab** (optional, off by default): answer yes or no on feature ideas chosen by Nillume, and suggest your own. One switch at setup and in Settings. While it is off, nothing is requested or sent. A vote sends a random id made on your server, the idea and yes or no, and nothing else. Suggesting an idea needs a free nillume.com account and a link key (Settings); suggestions are reviewed before they are public (#42)
 - **Subscription badge**: games you marked as "Subscription" (PS Plus, Game Pass…) show a badge on the poster, in every language (#30)
