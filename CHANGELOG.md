@@ -4,6 +4,9 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+### Added
+- **Subscription badge**: games you marked as "Subscription" (PS Plus, Game Pass…) show a badge on the poster, in every language (#30)
+
 ### Fixed
 - **Game cards**: the hours ("15 h") and the trophies count no longer break onto two lines; when the card is narrow, whole items move to the next line instead (#26).
 

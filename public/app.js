@@ -47,6 +47,7 @@ const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 const FORMAT_KEYS = ['physical', 'digital', 'subscription'];
 const formatLabel = (k) => t(`format.${k}`);
+const subShort = () => formatLabel('subscription').replace(/\s*[(（].*$/, '');
 const statusLabel = (k) => t(`status.${k}`);
 const EXTRA_PAGES = { activite: 'nav.activity', listes: 'nav.lists', pile: 'nav.pile', notes: 'nav.notes' };
 const GLOBE = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
@@ -162,6 +163,8 @@ function caseArt(g, { eager = false, ttb = false } = {}) {
   return `<div class="case">${poster(g)}${img(g.cover, [g.coverFallback], { eager })}${
     g.completed ? `<span class="complete">${ICON.check}${t('pct100')}</span>` : ''
   }${note?.tier ? `<span class="tier-badge t-${note.tier}">${note.tier}</span>` : ''}${
+    note?.format === 'subscription' && !ttb ? `<span class="sub-badge" title="${esc(formatLabel('subscription'))}">${esc(subShort())}</span>` : ''
+  }${
     isOnline(g) && !ttb ? `<span class="online-badge" title="${esc(t('onlineGame'))}">${GLOBE}</span>` : ''
   }${
     ttb && g.timeToBeat ? `<span class="ttb">≈ ${durText(g.timeToBeat)}</span>` : ''
