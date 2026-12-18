@@ -45,6 +45,13 @@ export const config = {
   demo: bool('DEMO', false),
   // Once a day, ask GitHub whether a newer Playroom release exists (shown to the owner only)
   updateCheck: bool('UPDATE_CHECK', true),
+  // Nillume polls: yes/no answers on feature ideas. Off until the owner turns it on; settings.json overrides this.
+  // The address can only be an https site (http on this machine, for tests).
+  polls: {
+    enabled: false,
+    key: '',
+    url: /^https:\/\/[a-z0-9.-]+(:\d{1,5})?$|^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/i.test(env('NILLUME_URL', '')) ? env('NILLUME_URL') : 'https://nillume.com',
+  },
 
   steam: {
     apiKey: env('STEAM_API_KEY'),

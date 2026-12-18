@@ -10,7 +10,8 @@ Everything lives in the `data/` folder on your server:
 - the API keys and tokens you enter in **Settings** (Steam, OpenXBL, PlayStation NPSSO, IGDB, RomM, webhook address);
 - your game library, playtime, achievements and trophies, ratings, notes, hidden games and manual Nintendo games;
 - the activity history built from each sync;
-- the games of your last Playnite import, if you made one.
+- the games of your last Playnite import, if you made one;
+- if you take part in Nillume polls: your yes/no answers (`polls.json`), a random id made on your server (in `settings.json`) and the link key you may paste in Settings.
 
 Nothing is sent anywhere else by Playroom itself. Back up and protect this folder: it contains secrets. The same goes for the backup file downloaded from **Settings › Your data**: it contains your API keys. The JSON and CSV exports do not.
 
@@ -31,6 +32,7 @@ Your server contacts these services only to fetch **your own** data, with the ke
 | IGDB (Twitch) | covers, time to beat, genres and themes | `api.igdb.com`, `id.twitch.tv`, `images.igdb.com` |
 | RomM (your own server) | your ROM list, covers and play sessions, only if you set it up | the address you enter |
 | Notification service | the messages you turned on (Discord, ntfy, Gotify or your own webhook), only if you set it up | the address you enter |
+| Nillume polls (nillume.com) | **optional, off by default** (a switch at setup and in Settings). The list of ideas is fetched, and each answer sends a random id made on your server (not linked to you, your games or your accounts), the idea and your yes or no. Suggesting an idea also sends the text you wrote and your link key. Nothing else, Votes are not stored with an IP address; like any request to a website, the request itself appears in the nillume.com server log, which [its privacy page](https://nillume.com/privacy) describes. While the switch is off, nothing is requested or sent | `nillume.com` |
 | GitHub | once a day, check whether a newer Playroom release exists (no data about you or your collection is sent; turn it off with `UPDATE_CHECK=false`) | `api.github.com` |
 
 Each of these services applies its own privacy policy to those requests. A notification contains game names, achievement counts and the name of a platform that failed to sync, never a key.
