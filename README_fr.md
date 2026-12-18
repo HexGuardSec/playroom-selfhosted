@@ -28,6 +28,7 @@ Steam, PlayStation, Xbox et Nintendo réunis : jaquettes, temps de jeu, succès,
 - **Steam Deck** : le verdict de Valve (vérifié, jouable, non pris en charge) sur chaque jeu Steam, et en option sa note ProtonDB (`STEAM_PROTONDB=true`).
 - **Genres et thèmes** : filtre chaque liste par genre ou thème, d’après IGDB.
 - **Tes propres titres** : renomme un jeu depuis son formulaire de note (les noms des boutiques sont parfois moches). Le titre d’origine est gardé et revient quand tu vides le champ.
+- **Sondages Nillume** (facultatif, désactivé par défaut) : réponds par oui ou non à des idées de fonctions et propose les tiennes depuis l’onglet **Sondage**. Un seul interrupteur à l’installation ou dans les réglages ; tant qu’il est désactivé, rien n’est demandé ni envoyé. Seuls un identifiant aléatoire, l’idée et ta réponse quittent ton serveur ([détails](PRIVACY.md)).
 - **Notifications** : nouveaux succès, platines, jeux à 100 % et échecs de synchronisation envoyés sur Discord, ntfy, Gotify ou n'importe quel webhook.
 - **Tes données restent à toi** : export JSON ou CSV, et une sauvegarde en un seul fichier à restaurer sur un nouveau serveur.
 - **En train de jouer** : un badge en direct quand tu joues sur Steam, PlayStation ou Xbox.

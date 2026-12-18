@@ -19,6 +19,7 @@ import { buildJsonExport, buildCsvExport, buildBackup, restoreBackup } from './s
 import { send as sendWebhook } from './src/notify.js';
 import { parsePlayniteFile, saveImport, readImport, removeImport, MAX_FILE as PLAYNITE_MAX } from './src/connectors/playnite.js';
 import { startUpdateCheck, updateInfo } from './src/updates.js';
+import * as polls from './src/polls.js';
 
 const APP_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -315,6 +316,21 @@ async function handle(req, res) {
       if (config.webhook.type === 'off' || !config.webhook.url) return fail(res, 400, 'webhookOff', 'Notifications are not set up');
       const r = await sendWebhook({ title: config.museumName, text: 'Test from Playroom: notifications work.' }, []);
       return r.ok ? json(res, 200, { ok: true }) : fail(res, 502, 'webhook', r.error);
+    }
+    // ----- Nillume polls (owner only; nothing is requested while the option is off) -----
+    if (pathname === '/api/polls' && m === 'GET') {
+      if (!requireOwner(req, res)) return;
+      return json(res, 200, await polls.listPolls({ force: url.searchParams.get('refresh') === '1' }));
+    }
+    if (m === 'POST' && (pathname === '/api/polls/vote' || pathname === '/api/polls/propose')) {
+      if (!requireOwner(req, res)) return;
+      const body = await readBody(req, 4000);
+      try {
+        return json(res, 200, pathname.endsWith('/vote') ? await polls.vote(body.idea, body.vote) : await polls.propose(body));
+      } catch (e) {
+        if (!(e instanceof polls.PollError)) throw e;
+        return fail(res, e.status, `polls.${e.code}`, 'Polls are unavailable right now');
+      }
     }
     if (m === 'POST' && pathname === '/api/settings/widget-key') {
       if (!requireOwner(req, res)) return;

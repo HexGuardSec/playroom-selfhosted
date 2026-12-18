@@ -1667,7 +1667,9 @@ document.addEventListener('click', (e) => {
 /** Translated API error: the server returns a stable code (auth, rate, exists…) */
 const ERR_KEYS = { auth: 'err.auth', login: 'err.login', setupCode: 'err.setupCode', username: 'err.username', password: 'err.password', origin: 'err.origin', private: 'err.auth', rate: 'err.rate', demo: 'err.demo', exists: 'err.exists', igdb: 'err.igdb', igdbOff: 'err.igdbOff', server: 'err.server', invalid: 'err.invalid',
   'backup.format': 'err.backup.format', 'backup.version': 'err.backup.version', 'backup.account': 'err.backup.account', 'backup.content': 'err.backup.content',
-  'playnite.format': 'err.pn.format', 'playnite.columns': 'err.pn.columns', 'playnite.empty': 'err.pn.empty', webhookOff: 'err.whOff', notFound: 'err.notFound' };
+  'playnite.format': 'err.pn.format', 'playnite.columns': 'err.pn.columns', 'playnite.empty': 'err.pn.empty', webhookOff: 'err.whOff', notFound: 'err.notFound',
+  'polls.unreachable': 'polls.err.unreachable', 'polls.badResponse': 'polls.err.unreachable', 'polls.rate': 'polls.err.rate', 'polls.key': 'polls.err.key',
+  'polls.verify': 'polls.err.verify', 'polls.noKey': 'polls.noKey', 'polls.refused': 'polls.err.generic', 'polls.invalid': 'polls.err.generic', 'polls.off': 'polls.err.generic' };
 function apiError(status, data) {
   const key = ERR_KEYS[data?.error];
   return new Error(key ? t(key) : t('err.http', { n: status }));
@@ -1710,6 +1712,7 @@ function chrome() {
     .concat([['100', t('pct100'), 'var(--xp)', lib.stats.completed]])
     .concat(lib.games.some(isOnline) ? [['en-ligne', t('nav.online'), '#3ddc84', lib.games.filter(isOnline).length]] : []);
   const extras = Object.entries(EXTRA_PAGES).map(([k, l]) => [k, t(l)]);
+  if (isOwner() && !lib.demo) extras.push(['sondage', t('polls.nav')]);
   const tabLink = ([href, label, c, count]) => `<a class="tab" href="#/${href}" ${route === href || route.startsWith(`${href}/`) && href ? 'aria-current="page"' : ''} ${c ? `style="--c:${c}"` : ''}>${c ? '<span class="dot"></span>' : ''}${label}${count !== null ? `<span class="n">${n(count)}</span>` : ''}</a>`;
   $('#tabs').innerHTML =
     tabs.map((tab) => (GROUPS[tab[0]] ? groupTab(tab, route) : tabLink(tab))).join('') +
@@ -1800,6 +1803,7 @@ function renderPage() {
   } else if (r === 'activite') renderActivity();
   else if (r === 'pile') renderPile();
   else if (r === 'notes') renderNotes();
+  else if (r === 'sondage') renderPolls();
   else if (r === 'masques') renderHidden();
   else if (r === 'settings') renderSettings();
   else renderHome();
@@ -1973,7 +1977,9 @@ function renderSetup() {
     body = `<p class="muted">${t('setup.skip')}</p>${keyFields(configured, st.invalid, v.keys || {})}<p class="muted">${t('set.nintendo')}</p>`;
   } else {
     body = `<label class="field"><span>${t('set.name')}</span><input class="select" name="museumName" maxlength="60" value="${esc(v.museumName ?? 'Playroom')}"></label>
-      ${visibilityField(v.visibility || 'public')}`;
+      ${visibilityField(v.visibility || 'public')}
+      <div class="field"><label class="check"><input type="checkbox" name="polls" ${v.polls ? 'checked' : ''}> ${t('polls.enable')}</label>
+        <small class="muted">${t('polls.offText')}</small></div>`;
   }
   app.innerHTML = `<section class="auth-page"><div class="auth-card wide">
     <h1>${t('setup.title')}</h1><p class="muted">${t('setup.intro')}</p>
@@ -1990,7 +1996,7 @@ function renderSetup() {
   const keep = () => {
     if (st.step === 1) for (const k of ['code', 'username', 'password', 'password2']) v[k] = form.elements[k].value;
     if (st.step === 2) v.keys = readKeyFields(form, { includeEmptyText: false });
-    if (st.step === 3) Object.assign(v, { museumName: form.elements.museumName.value, visibility: form.elements.visibility.value });
+    if (st.step === 3) Object.assign(v, { museumName: form.elements.museumName.value, visibility: form.elements.visibility.value, polls: form.elements.polls.checked });
   };
   $('#setupBack')?.addEventListener('click', () => {
     keep();
@@ -2017,7 +2023,7 @@ function renderSetup() {
     try {
       await api('POST', 'api/setup', {
         code: v.code, username: v.username, password: v.password,
-        settings: { ...(v.keys || {}), museumName: v.museumName || 'Playroom', visibility: v.visibility },
+        settings: { ...(v.keys || {}), museumName: v.museumName || 'Playroom', visibility: v.visibility, pollsEnabled: v.polls ? 'on' : 'off' },
       });
       state.setup = null;
       load();
@@ -2036,6 +2042,87 @@ function visibilityField(current) {
   return `<fieldset class="field radio-group"><legend>${t('set.visibility')}</legend>
     <label><input type="radio" name="visibility" value="public" ${current === 'public' ? 'checked' : ''}> ${t('set.public')}</label>
     <label><input type="radio" name="visibility" value="private" ${current === 'private' ? 'checked' : ''}> ${t('set.private')}</label></fieldset>`;
+}
+
+// ---------- Nillume polls (off until the owner turns them on; see src/polls.js) ----------
+async function renderPolls() {
+  if (!isOwner()) {
+    app.innerHTML = '';
+    return openLogin();
+  }
+  app.innerHTML = `<div class="wrap polls"><h1>${t('polls.title')}</h1><p class="muted">${t('polls.intro')}</p><div id="pollBody"></div></div>`;
+  const body = $('#pollBody');
+  const setEnabled = async (on) => {
+    await api('PUT', 'api/settings', { pollsEnabled: on ? 'on' : 'off' });
+    draw(true);
+  };
+  const draw = async (force = false) => {
+    let d;
+    try {
+      d = await api('GET', `api/polls${force ? '?refresh=1' : ''}`);
+    } catch (ex) {
+      body.innerHTML = `<p class="form-error">${esc(ex.message)}</p>`;
+      return;
+    }
+    if (!d.enabled) {
+      body.innerHTML = `<section class="panel set-block"><h2>${t('polls.offTitle')}</h2><p class="muted">${t('polls.offText')}</p>
+        <p class="muted">${t('polls.privacy')}</p>
+        <div class="reel-actions start"><button class="btn" type="button" id="pollOn">${t('polls.enable')}</button></div></section>`;
+      $('#pollOn').addEventListener('click', () => setEnabled(true).catch((ex) => (body.innerHTML = `<p class="form-error">${esc(ex.message)}</p>`)));
+      return;
+    }
+    const errKey = { unreachable: 'polls.err.unreachable', badResponse: 'polls.err.unreachable', rate: 'polls.err.rate' }[d.error] || 'polls.err.generic';
+    body.innerHTML = `
+      ${d.error ? `<p class="form-error">${t(errKey)}</p>` : ''}
+      <p class="form-error" id="pollMsg" hidden></p>
+      ${d.ideas.length ? `<ul class="poll-list">${d.ideas.map((i) => `<li class="panel poll-card" data-id="${i.id}">
+        <div class="poll-text"><h3>${esc(i.title)}</h3>${i.status !== 'new' ? `<span class="tag">${t('polls.st.' + i.status)}</span>` : ''}${i.body ? `<p class="muted">${esc(i.body)}</p>` : ''}</div>
+        ${['done', 'declined'].includes(i.status) ? '' : `<div class="poll-actions">
+          <button class="btn ${i.answer === 'yes' ? '' : 'ghost'}" type="button" data-vote="yes" aria-pressed="${i.answer === 'yes'}">${t('polls.yes')}</button>
+          <button class="btn ${i.answer === 'no' ? '' : 'ghost'}" type="button" data-vote="no" aria-pressed="${i.answer === 'no'}">${t('polls.no')}</button>
+          ${i.answer ? `<button class="linklike" type="button" data-vote="none">${t('polls.undo')}</button>` : ''}</div>`}</li>`).join('')}</ul>` : (d.error ? '' : `<div class="empty"><strong>${t('polls.empty')}</strong></div>`)}
+      <form class="panel set-block" id="pollForm">
+        <h2>${t('polls.proposeTitle')}</h2>
+        ${d.hasKey ? `<p class="muted">${t('polls.proposeText')}</p>
+        <label class="field"><span>${t('polls.ideaTitle')}</span><input class="select" name="title" minlength="5" maxlength="100" required></label>
+        <label class="field"><span>${t('polls.ideaBody')}</span><textarea class="select" name="body" maxlength="1000" rows="3"></textarea></label>
+        <p class="form-error" hidden></p><p class="form-ok" hidden></p>
+        <div class="reel-actions start"><button class="btn" type="submit">${t('polls.send')}</button></div>` : `<p class="muted">${t('polls.noKey')}</p>`}
+      </form>
+      <p class="muted small">${t('polls.privacy')}</p>
+      <div class="reel-actions start"><button class="btn ghost" type="button" id="pollOff">${t('polls.disable')}</button></div>`;
+    const msg = $('#pollMsg');
+    body.querySelectorAll('[data-vote]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        msg.hidden = true;
+        try {
+          await api('POST', 'api/polls/vote', { idea: Number(b.closest('[data-id]').dataset.id), vote: b.dataset.vote });
+          draw();
+        } catch (ex) {
+          msg.textContent = ex.message;
+          msg.hidden = false;
+        }
+      }),
+    );
+    $('#pollForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget;
+      const err = f.querySelector('.form-error');
+      const ok = f.querySelector('.form-ok');
+      err.hidden = ok.hidden = true;
+      try {
+        await api('POST', 'api/polls/propose', { title: f.elements.title.value, body: f.elements.body.value });
+        f.reset();
+        ok.textContent = t('polls.sent');
+        ok.hidden = false;
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+      }
+    });
+    $('#pollOff').addEventListener('click', () => setEnabled(false));
+  };
+  draw();
 }
 
 async function renderSettings() {
@@ -2097,6 +2184,19 @@ async function renderSettings() {
         <p class="form-error" hidden></p><p class="form-ok" hidden></p>
         <div class="reel-actions start"><button class="btn" type="submit">${t('set.save')}</button>
           <button class="btn ghost" type="button" id="whTest">${t('wh.test')}</button></div>
+      </form>
+      <form class="panel set-block" id="pollsForm">
+        <h2>${t('polls.nav')}</h2>
+        <label class="check"><input type="checkbox" name="pollsEnabled" ${cur.pollsEnabled === 'on' ? 'checked' : ''}> ${t('polls.enable')}</label>
+        <p class="muted">${t('polls.offText')}</p>
+        <p class="muted">${t('polls.privacy')}</p>
+        <label class="field"><span>${t('polls.keyLabel')}</span>
+          <div class="key-row"><input class="select" name="pollsKey" type="password" autocomplete="off" spellcheck="false"
+            placeholder="${esc(cur.pollsKey.set ? `${t('set.configured', { hint: cur.pollsKey.hint }).trim()} · ${t('set.keep')}` : 'nlm_…')}">
+          ${cur.pollsKey.set ? `<label class="key-clear"><input type="checkbox" name="clear-pollsKey"> ${t('set.remove')}</label>` : ''}</div>
+          <small class="muted">${t('polls.keyHint')}</small></label>
+        <p class="form-error" hidden></p><p class="form-ok" hidden></p>
+        <div class="reel-actions start"><button class="btn" type="submit">${t('set.save')}</button></div>
       </form>
       <section class="panel set-block" id="dataBlock">
         <h2>${t('data.title')}</h2>
@@ -2213,6 +2313,28 @@ async function renderSettings() {
       nfMsg('ok', t('wh.testOk'));
     } catch (ex) {
       nfMsg('err', ex.data?.error === 'webhook' ? t('wh.testFail', { d: ex.data.message }) : ex.message);
+    }
+  });
+
+  // Nillume polls
+  const pollForm = $('#pollsForm');
+  pollForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = pollForm.querySelector('.form-error');
+    const ok = pollForm.querySelector('.form-ok');
+    err.hidden = ok.hidden = true;
+    const body = { pollsEnabled: pollForm.elements.pollsEnabled.checked ? 'on' : 'off' };
+    const key = pollForm.elements.pollsKey.value.trim();
+    if (pollForm.elements['clear-pollsKey']?.checked) body.pollsKey = '';
+    else if (key) body.pollsKey = key;
+    try {
+      await api('PUT', 'api/settings', body);
+      pollForm.elements.pollsKey.value = '';
+      ok.textContent = t('set.saved');
+      ok.hidden = false;
+    } catch (ex) {
+      err.textContent = ex.data?.error === 'fields' ? t('polls.badKey') : ex.message;
+      err.hidden = false;
     }
   });
 

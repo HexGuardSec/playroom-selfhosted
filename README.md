@@ -40,6 +40,7 @@ Steam, PlayStation, Xbox and Nintendo in one place: covers, playtime, achievemen
 - **Steam Deck**: Valve's verdict (verified, playable, unsupported) on each Steam game, and optionally its ProtonDB rating (`STEAM_PROTONDB=true`).
 - **Genres and themes**: filter any list by genre or theme, taken from IGDB.
 - **Your own titles**: rename any game from its rating form (store names can be ugly). The original is kept and comes back when you empty the field.
+- **Nillume polls** (optional, off by default): answer yes or no on feature ideas and suggest your own from the **Polls** tab. Turned on with one switch at setup or in Settings; nothing is requested or sent while it is off. Only a random id, the idea and your answer leave your server ([details](PRIVACY.md)).
 - **Notifications**: new achievements, platinum trophies, 100% completions and sync failures sent to Discord, ntfy, Gotify or any webhook.
 - **Your data stays yours**: export to JSON or CSV, and a one-file backup you can restore on a new server.
 - **Now playing**: a live badge when you are in game on Steam, PlayStation or Xbox.
