@@ -2059,7 +2059,7 @@ async function renderPolls() {
   const draw = async (force = false) => {
     let d;
     try {
-      d = await api('GET', `api/polls${force ? '?refresh=1' : ''}`);
+      d = await api('GET', `api/polls?lang=${encodeURIComponent(getLang())}${force ? '&refresh=1' : ''}`);
     } catch (ex) {
       body.innerHTML = `<p class="form-error">${esc(ex.message)}</p>`;
       return;

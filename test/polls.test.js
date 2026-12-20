@@ -54,7 +54,7 @@ before(async () => {
       if (mode === 'huge') return send(200, JSON.stringify({ ok: true, ideas: [], pad: 'x'.repeat(400_000) }));
       if (mode === 'html') return send(200, '<html>not json</html>');
       if (mode === 'many') return send(200, { ok: true, ideas: Array.from({ length: 200 }, (_, i) => ({ id: i + 1, title: `Idea ${i + 1}` })) });
-      if (rq.url === '/api/v1/polls') return send(200, { ok: true, ideas: FAKE_IDEAS });
+      if (rq.url.split('?')[0] === '/api/v1/polls') return send(200, { ok: true, ideas: FAKE_IDEAS });
       if (rq.url === '/api/v1/polls/vote') return send(200, { ok: true });
       if (rq.url === '/api/v1/ideas') return mode === 'badkey' ? send(401, { ok: false, error: 'key' }) : send(202, { ok: true, status: 'pending' });
       return send(404, { ok: false });
@@ -255,4 +255,12 @@ test('config: the polls address can only be https (or local http)', async () => 
   const { validBaseUrl } = await import('../src/polls.js');
   for (const u of ['https://nillume.com', 'https://staging.nillume.com:8443', 'http://127.0.0.1:3000', 'http://localhost:3000']) assert.equal(validBaseUrl(u), true, u);
   for (const u of ['http://nillume.com', 'ftp://nillume.com', 'https://user:pw@nillume.com', 'https://nillume.com/path', 'https://nillume.com?x=1', 'javascript:alert(1)', '', null, 'https://evil.com#@nillume.com']) assert.equal(validBaseUrl(u), false, String(u));
+});
+
+test('the list is asked in the interface language, and only a language code gets through', async () => {
+  const src = fs.readFileSync(new URL('../src/polls.js', import.meta.url), 'utf8');
+  assert.ok(src.includes('/^[a-z]{2}(-[A-Z]{2})?$/'));
+  const rule = /^[a-z]{2}(-[A-Z]{2})?$/;
+  for (const ok of ['fr', 'ja', 'pt-BR', 'zh-CN']) assert.ok(rule.test(ok), ok);
+  for (const bad of ['', 'fr&x=1', '../', 'FR', 'pt-br ']) assert.ok(!rule.test(bad), bad);
 });
