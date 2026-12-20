@@ -4,8 +4,10 @@ All notable changes to Playroom are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+## [2.2.4] - 2026-12-20
+
 ### Changed
-- **Polls** show each idea in the language of your interface when a translation exists. Your language code is sent with the request for the list, only while polls are on
+- **Polls** are shown in French if your interface is in French, in English otherwise. Your language code is sent with the request for the list, only while polls are on
 
 ### Fixed
 - **Outgoing connections** on servers without IPv6 or with a slow route no longer time out after 250 ms (Polls showed "nillume.com cannot be reached"; Steam, IGDB and update checks could fail the same way)
