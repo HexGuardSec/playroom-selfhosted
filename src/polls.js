@@ -146,14 +146,16 @@ let cache = { at: 0, ideas: null };
 export const resetCache = () => (cache = { at: 0, ideas: null });
 
 /** Ideas with the owner's own answers. Disabled = no request at all. */
-export async function listPolls({ force = false } = {}) {
+export async function listPolls({ force = false, lang } = {}) {
   if (!config.polls.enabled) return { enabled: false };
   const hasKey = Boolean(config.polls.key);
   const answers = readAnswers();
   let error = null;
-  if (force || !cache.ideas || Date.now() - cache.at > CACHE_MS) {
+  // Only a language code is ever added to the address, nothing typed freely
+  const code = typeof lang === 'string' && /^[a-z]{2}(-[A-Z]{2})?$/.test(lang) ? lang : '';
+  if (force || !cache.ideas || cache.lang !== code || Date.now() - cache.at > CACHE_MS) {
     try {
-      cache = { at: Date.now(), ideas: parseIdeas(await call('/api/v1/polls')) };
+      cache = { at: Date.now(), lang: code, ideas: parseIdeas(await call(`/api/v1/polls${code ? `?lang=${code}` : ''}`)) };
     } catch (e) {
       error = e instanceof PollError ? e.code : 'unreachable';
     }

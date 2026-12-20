@@ -325,7 +325,7 @@ async function handle(req, res) {
     // ----- Nillume polls (owner only; nothing is requested while the option is off) -----
     if (pathname === '/api/polls' && m === 'GET') {
       if (!requireOwner(req, res)) return;
-      return json(res, 200, await polls.listPolls({ force: url.searchParams.get('refresh') === '1' }));
+      return json(res, 200, await polls.listPolls({ force: url.searchParams.get('refresh') === '1', lang: url.searchParams.get('lang') }));
     }
     if (m === 'POST' && (pathname === '/api/polls/vote' || pathname === '/api/polls/propose')) {
       if (!requireOwner(req, res)) return;
