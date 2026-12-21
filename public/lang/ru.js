@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Ключ привязки (для предложения идей)',
   'polls.keyHint': 'Создаётся в вашем аккаунте на nillume.com. Используется только для предложения идей.',
   'polls.badKey': 'Этот ключ недействителен.',
-  'format.label': 'Формат', 'format.physical': 'Физическая копия', 'format.digital': 'Цифровая', 'format.subscription': 'Подписка (PS Plus, Game Pass…)', 'wish.price': 'Цена', 'wish.url': 'Ссылка на магазин или страницу с ценами', 'wish.link': 'Открыть страницу с ценами',
+  'format.service': 'Сервис по подписке', 'format.label': 'Формат', 'format.physical': 'Физическая копия', 'format.digital': 'Цифровая', 'format.subscription': 'Подписка (PS Plus, Game Pass…)', 'wish.price': 'Цена', 'wish.url': 'Ссылка на магазин или страницу с ценами', 'wish.link': 'Открыть страницу с ценами',
   'romm.hours': 'Часы игры (вручную)', 'romm.last': 'Последняя сессия (вручную)', 'romm.done': 'Пройдено', 'romm.followRomm': 'Как в RomM', 'romm.yes': 'Да, пройдено', 'romm.no': 'Нет, не пройдено', 'romm.hint': 'Эти значения важнее данных RomM при каждой синхронизации. Оставьте пустыми, чтобы следовать RomM.',
 };

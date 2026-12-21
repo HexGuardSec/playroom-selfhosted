@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
+import { SERVICE_KEYS } from './services.js';
 
 // Reserved JavaScript names are rejected as ids (prototype pollution protection)
 const RESERVED = new Set(['__proto__', 'constructor', 'prototype']);
@@ -38,6 +39,8 @@ export function saveNote(gameId, input) {
   const review = typeof input?.review === 'string' ? input.review.trim().slice(0, 2000) : '';
   // Game type set by hand (otherwise detected automatically)
   const format = FORMATS.includes(input?.format) ? input.format : null;
+  // Which subscription, only for a game marked as coming from one
+  const service = format === 'subscription' && SERVICE_KEYS.includes(input?.service) ? input.service : null;
   // Corrections by hand for games whose source does not know (RomM): hours, last session, finished
   const manualHours = input?.manualHours === null || input?.manualHours === undefined || input?.manualHours === ''
     ? null
@@ -59,7 +62,7 @@ export function saveNote(gameId, input) {
 
   const notes = readNotes();
   if (!tier && rating === null && !status && !review && !mode && !format && manualHours === null && !day && manualCompleted === null && !cover && !hidden && !title) delete notes[gameId];
-  else notes[gameId] = { tier, rating, status, review, mode, format, manualHours, manualLastPlayed: day, manualCompleted, title: title || null, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
+  else notes[gameId] = { tier, rating, status, review, mode, format, service, manualHours, manualLastPlayed: day, manualCompleted, title: title || null, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
 
   const tmp = `${file()}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));

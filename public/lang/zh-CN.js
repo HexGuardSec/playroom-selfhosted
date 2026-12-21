@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': '关联密钥（用于提出想法）',
   'polls.keyHint': '在你的 nillume.com 账户中创建，仅可用于提出想法。',
   'polls.badKey': '此密钥无效。',
-  'format.label': '形式', 'format.physical': '实体版', 'format.digital': '数字版', 'format.subscription': '订阅（PS Plus、Game Pass 等）', 'wish.price': '价格', 'wish.url': '商店或价格页面链接', 'wish.link': '查看价格页面',
+  'format.service': '订阅服务', 'format.label': '形式', 'format.physical': '实体版', 'format.digital': '数字版', 'format.subscription': '订阅（PS Plus、Game Pass 等）', 'wish.price': '价格', 'wish.url': '商店或价格页面链接', 'wish.link': '查看价格页面',
   'romm.hours': '游戏时长（手动）', 'romm.last': '最近一次游玩（手动）', 'romm.done': '已通关', 'romm.followRomm': '以 RomM 为准', 'romm.yes': '是，已通关', 'romm.no': '否，未通关', 'romm.hint': '每次同步时，这些值优先于 RomM 的数据。留空则以 RomM 为准。',
 };

@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': '연결 키(아이디어 제안용)',
   'polls.keyHint': 'nillume.com 계정에서 만듭니다. 아이디어 제안에만 사용됩니다.',
   'polls.badKey': '이 키는 올바르지 않습니다.',
-  'format.label': '형태', 'format.physical': '패키지', 'format.digital': '디지털', 'format.subscription': '구독(PS Plus, Game Pass 등)', 'wish.price': '가격', 'wish.url': '스토어 또는 가격 페이지 링크', 'wish.link': '가격 페이지 보기',
+  'format.service': '구독 서비스', 'format.label': '형태', 'format.physical': '패키지', 'format.digital': '디지털', 'format.subscription': '구독(PS Plus, Game Pass 등)', 'wish.price': '가격', 'wish.url': '스토어 또는 가격 페이지 링크', 'wish.link': '가격 페이지 보기',
   'romm.hours': '플레이 시간(직접 입력)', 'romm.last': '마지막 세션(직접 입력)', 'romm.done': '완료', 'romm.followRomm': 'RomM 기준', 'romm.yes': '예, 완료', 'romm.no': '아니요, 미완료', 'romm.hint': '동기화할 때마다 이 값이 RomM 값보다 우선합니다. RomM을 따르려면 비워 두세요.',
 };

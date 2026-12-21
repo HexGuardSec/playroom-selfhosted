@@ -2,6 +2,7 @@
 // (Library Exporter Advanced extension) or JSON. Playroom stays independent from Playnite:
 // the file is read once, its games are kept in data/playnite.json.
 import fs from 'node:fs';
+import { serviceOfSource } from '../services.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { round1 } from '../util.js';
@@ -178,10 +179,17 @@ export const storeOf = (source) => STORE_PLATFORM[norm(source)] || 'other';
 const SOURCE_PLATFORM = { steam: 'steam', playstation: 'playstation', psn: 'playstation', xbox: 'xbox', microsoftstore: 'xbox', xboxgamepass: 'xbox' };
 export const duplicateOf = (g) => SOURCE_PLATFORM[norm(g.source)] || null;
 
+/** Subscription behind a game, from where Playnite got it (Game Pass, PS Plus...) */
+export const serviceOf = (g) => serviceOfSource(g.source) || serviceOfSource(g.system);
+
 /** Saves an import. skipPlatforms: platforms already synced (their games are left out). */
 export function saveImport(dataDir, fileName, games, skipPlatforms = []) {
   const kept = games.filter((g) => !skipPlatforms.includes(duplicateOf(g)));
-  const data = { importedAt: new Date().toISOString(), fileName: String(fileName || '').slice(0, 120), games: kept };
+  // Games left out because their platform is synced anyway: their subscription is kept to tag the synced copy
+  const subscriptions = games
+    .filter((g) => skipPlatforms.includes(duplicateOf(g)) && serviceOf(g))
+    .map((g) => ({ platform: duplicateOf(g), title: String(g.title || '').slice(0, 150), service: serviceOf(g) }));
+  const data = { importedAt: new Date().toISOString(), fileName: String(fileName || '').slice(0, 120), games: kept, subscriptions };
   const file = playniteFile(dataDir);
   fs.writeFileSync(`${file}.tmp`, JSON.stringify(data));
   fs.renameSync(`${file}.tmp`, file);
@@ -205,5 +213,5 @@ export function removeImport(dataDir) {
 export function syncPlaynite(dataDir) {
   const data = readImport(dataDir);
   // Imports made before stores had their own tab are sorted again here
-  return { games: (data?.games ?? []).map((g) => ({ ...g, platform: 'pc', store: storeOf(g.source) })), profile: { name: 'Playnite', importedAt: data?.importedAt ?? null } };
+  return { games: (data?.games ?? []).map((g) => ({ ...g, platform: 'pc', store: storeOf(g.source), ...(serviceOf(g) ? { service: serviceOf(g) } : {}) })), profile: { name: 'Playnite', importedAt: data?.importedAt ?? null } };
 }

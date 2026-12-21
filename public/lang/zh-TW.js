@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': '連結金鑰（用於提出想法）',
   'polls.keyHint': '在你的 nillume.com 帳號中建立，僅能用於提出想法。',
   'polls.badKey': '此金鑰無效。',
-  'format.label': '形式', 'format.physical': '實體版', 'format.digital': '數位版', 'format.subscription': '訂閱（PS Plus、Game Pass 等）', 'wish.price': '價格', 'wish.url': '商店或價格頁面連結', 'wish.link': '查看價格頁面',
+  'format.service': '訂閱服務', 'format.label': '形式', 'format.physical': '實體版', 'format.digital': '數位版', 'format.subscription': '訂閱（PS Plus、Game Pass 等）', 'wish.price': '價格', 'wish.url': '商店或價格頁面連結', 'wish.link': '查看價格頁面',
   'romm.hours': '遊戲時數（手動）', 'romm.last': '最近一次遊玩（手動）', 'romm.done': '已通關', 'romm.followRomm': '以 RomM 為準', 'romm.yes': '是，已通關', 'romm.no': '否，未通關', 'romm.hint': '每次同步時，這些值優先於 RomM 的資料。留空則以 RomM 為準。',
 };

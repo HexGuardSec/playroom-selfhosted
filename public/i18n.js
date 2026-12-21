@@ -251,7 +251,7 @@ D.en = {
   'polls.keyLabel': 'Link key (to suggest ideas)',
   'polls.keyHint': 'Made in your account on nillume.com. It can only be used to suggest ideas.',
   'polls.badKey': 'This key is not valid.',
-  'format.label': 'Format', 'format.physical': 'Physical copy', 'format.digital': 'Digital', 'format.subscription': 'Subscription (PS Plus, Game Pass…)', 'wish.price': 'Price', 'wish.url': 'Link to the store or a price page', 'wish.link': 'See the price page',
+  'format.service': 'Subscription service', 'format.label': 'Format', 'format.physical': 'Physical copy', 'format.digital': 'Digital', 'format.subscription': 'Subscription (PS Plus, Game Pass…)', 'wish.price': 'Price', 'wish.url': 'Link to the store or a price page', 'wish.link': 'See the price page',
   'romm.hours': 'Hours played (by hand)', 'romm.last': 'Last session (by hand)', 'romm.done': 'Finished', 'romm.followRomm': 'As RomM says', 'romm.yes': 'Yes, finished', 'romm.no': 'No, not finished', 'romm.hint': 'These values win over RomM at every sync. Leave them empty to follow RomM.',
 };
 
@@ -483,7 +483,7 @@ D.fr = {
   'polls.keyLabel': 'Clé de liaison (pour proposer des idées)',
   'polls.keyHint': 'Créée dans ton compte nillume.com. Elle sert uniquement à proposer des idées.',
   'polls.badKey': 'Cette clé n’est pas valide.',
-  'format.label': 'Format', 'format.physical': 'Boîte', 'format.digital': 'Dématérialisé', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prix', 'wish.url': 'Lien vers la boutique ou une page de prix', 'wish.link': 'Voir la page de prix',
+  'format.service': 'Service d’abonnement', 'format.label': 'Format', 'format.physical': 'Boîte', 'format.digital': 'Dématérialisé', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prix', 'wish.url': 'Lien vers la boutique ou une page de prix', 'wish.link': 'Voir la page de prix',
   'romm.hours': 'Heures de jeu (à la main)', 'romm.last': 'Dernière session (à la main)', 'romm.done': 'Terminé', 'romm.followRomm': 'Comme RomM', 'romm.yes': 'Oui, terminé', 'romm.no': 'Non, pas terminé', 'romm.hint': 'Ces valeurs passent avant celles de RomM à chaque synchro. Laisse vide pour suivre RomM.',
 };
 

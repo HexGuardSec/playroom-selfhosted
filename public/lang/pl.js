@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Klucz połączenia (do proponowania pomysłów)',
   'polls.keyHint': 'Utworzony na twoim koncie w nillume.com. Służy tylko do proponowania pomysłów.',
   'polls.badKey': 'Ten klucz jest nieprawidłowy.',
-  'format.label': 'Format', 'format.physical': 'Wersja pudełkowa', 'format.digital': 'Cyfrowa', 'format.subscription': 'Abonament (PS Plus, Game Pass…)', 'wish.price': 'Cena', 'wish.url': 'Link do sklepu lub strony z cenami', 'wish.link': 'Zobacz stronę z cenami',
+  'format.service': 'Usługa abonamentowa', 'format.label': 'Format', 'format.physical': 'Wersja pudełkowa', 'format.digital': 'Cyfrowa', 'format.subscription': 'Abonament (PS Plus, Game Pass…)', 'wish.price': 'Cena', 'wish.url': 'Link do sklepu lub strony z cenami', 'wish.link': 'Zobacz stronę z cenami',
   'romm.hours': 'Godziny gry (ręcznie)', 'romm.last': 'Ostatnia sesja (ręcznie)', 'romm.done': 'Ukończona', 'romm.followRomm': 'Jak w RomM', 'romm.yes': 'Tak, ukończona', 'romm.no': 'Nie, nieukończona', 'romm.hint': 'Te wartości mają pierwszeństwo przed RomM przy każdej synchronizacji. Zostaw puste, aby śledzić RomM.',
 };

@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Bağlantı anahtarı (fikir önermek için)',
   'polls.keyHint': 'nillume.com hesabında oluşturulur. Yalnızca fikir önermek için kullanılır.',
   'polls.badKey': 'Bu anahtar geçersiz.',
-  'format.label': 'Biçim', 'format.physical': 'Fiziksel kopya', 'format.digital': 'Dijital', 'format.subscription': 'Abonelik (PS Plus, Game Pass…)', 'wish.price': 'Fiyat', 'wish.url': 'Mağazaya veya fiyat sayfasına bağlantı', 'wish.link': 'Fiyat sayfasına bak',
+  'format.service': 'Abonelik hizmeti', 'format.label': 'Biçim', 'format.physical': 'Fiziksel kopya', 'format.digital': 'Dijital', 'format.subscription': 'Abonelik (PS Plus, Game Pass…)', 'wish.price': 'Fiyat', 'wish.url': 'Mağazaya veya fiyat sayfasına bağlantı', 'wish.link': 'Fiyat sayfasına bak',
   'romm.hours': 'Oynama saati (elle)', 'romm.last': 'Son oturum (elle)', 'romm.done': 'Bitti', 'romm.followRomm': 'RomM’un dediği gibi', 'romm.yes': 'Evet, bitti', 'romm.no': 'Hayır, bitmedi', 'romm.hint': 'Bu değerler her eşitlemede RomM’unkilerin önüne geçer. RomM’u izlemek için boş bırak.',
 };
