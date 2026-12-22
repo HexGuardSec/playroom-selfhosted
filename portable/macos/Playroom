@@ -1,0 +1,4 @@
+#!/bin/sh
+# Main program of Playroom.app: starts Playroom on this Mac only and opens the browser.
+RES="$(cd "$(dirname "$0")/../Resources" && pwd)"
+nohup "$RES/runtime/node" "$RES/app/portable/launcher.js" >/dev/null 2>&1 &

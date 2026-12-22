@@ -16,6 +16,7 @@ const FIRST_PORT = 8080;
 export function dataDirFor(platform = process.platform, env = process.env, home = os.homedir()) {
   if (env.PLAYROOM_DATA) return env.PLAYROOM_DATA;
   if (platform === 'win32') return path.join(env.LOCALAPPDATA || path.join(home, 'AppData', 'Local'), 'Playroom');
+  if (platform === 'darwin') return path.join(home, 'Library', 'Application Support', 'Playroom');
   return path.join(env.XDG_DATA_HOME || path.join(home, '.local', 'share'), 'playroom');
 }
 

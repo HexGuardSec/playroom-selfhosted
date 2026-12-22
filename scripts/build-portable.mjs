@@ -1,6 +1,6 @@
 // Builds the portable archives: official Node.js (checked against its SHA-256) + Playroom.
 //   node scripts/build-portable.mjs [windows] [linux] [--out <folder>]
-// The Linux archive must be built on Linux, to keep the executable bits.
+// The Linux and macOS archives must be built on Linux or macOS, to keep the executable bits.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +12,8 @@ export const NODE_VERSION = '24.23.0';
 const PINNED = {
   'node-v24.23.0-win-x64.zip': '7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772',
   'node-v24.23.0-linux-x64.tar.gz': '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a',
+  'node-v24.23.0-darwin-arm64.tar.gz': 'fceeebf57c1f4f18aa6aa92114e60e3a55fa8a31210fffac52a2886b24a957c6',
+  'node-v24.23.0-darwin-x64.tar.gz': 'fea7684ed898b204119a840a8283e7062eb61c5a185c1965996d2ebfc36ef666',
 };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = `https://nodejs.org/dist/v${NODE_VERSION}`;
@@ -20,8 +22,11 @@ const WIN = process.platform === 'win32';
 const TAR = WIN ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
 
 const TARGETS = {
-  windows: { node: `node-v${NODE_VERSION}-win-x64`, archive: 'zip', binary: 'node.exe', runtime: 'node.exe' },
-  linux: { node: `node-v${NODE_VERSION}-linux-x64`, archive: 'tar.gz', binary: 'bin/node', runtime: 'node' },
+  windows: { node: `node-v${NODE_VERSION}-win-x64`, nodeArchive: 'zip', archive: 'zip', binary: 'node.exe', runtime: 'node.exe', label: 'windows-x64' },
+  linux: { node: `node-v${NODE_VERSION}-linux-x64`, nodeArchive: 'tar.gz', archive: 'tar.gz', binary: 'bin/node', runtime: 'node', label: 'linux-x64' },
+  // Playroom.app: the whole program lives inside it (Contents/Resources), so one drag moves everything
+  'macos-arm64': { node: `node-v${NODE_VERSION}-darwin-arm64`, nodeArchive: 'tar.gz', archive: 'zip', binary: 'bin/node', runtime: 'node', label: 'macos-arm64', mac: true },
+  'macos-x64': { node: `node-v${NODE_VERSION}-darwin-x64`, nodeArchive: 'tar.gz', archive: 'zip', binary: 'bin/node', runtime: 'node', label: 'macos-x64', mac: true },
 };
 
 /** Windows batch files need CRLF line ends, whatever the checkout used */
@@ -62,10 +67,20 @@ function compileWindows(dir) {
   fs.rmSync(info);
 }
 
+/** Playroom.app skeleton: Info.plist, the program that starts Playroom, and the stop script */
+function addMacApp(dir) {
+  const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const contents = path.join(dir, 'Playroom.app', 'Contents');
+  fs.mkdirSync(path.join(contents, 'MacOS'), { recursive: true });
+  fs.writeFileSync(path.join(contents, 'Info.plist'), fs.readFileSync(path.join(ROOT, 'portable/macos/Info.plist'), 'utf8').replaceAll('__VERSION__', version));
+  fs.copyFileSync(path.join(ROOT, 'portable/macos/Playroom'), path.join(contents, 'MacOS', 'Playroom'));
+  fs.copyFileSync(path.join(ROOT, 'portable/macos/Stop Playroom.command'), path.join(dir, 'Stop Playroom.command'));
+}
+
 async function build(name, out, version, shasums) {
   const target = TARGETS[name];
-  if (name === 'linux' && WIN) throw new Error('Build the Linux archive on Linux');
-  const file = `${target.node}.${target.archive}`;
+  if ((name === 'linux' || target.mac) && WIN) throw new Error(`Build the ${name} archive on Linux or macOS`);
+  const file = `${target.node}.${target.nodeArchive}`;
   console.log(`Downloading ${file}`);
   const data = await download(`${DIST}/${file}`);
   const pinned = PINNED[file];
@@ -77,29 +92,33 @@ async function build(name, out, version, shasums) {
   const downloaded = path.join(work, file);
   fs.writeFileSync(downloaded, data);
   const wanted = [`${target.node}/${target.binary}`, `${target.node}/LICENSE`];
-  if (target.archive === 'zip' && !WIN) execFileSync('unzip', ['-q', downloaded, ...wanted, '-d', work]);
+  if (target.nodeArchive === 'zip' && !WIN) execFileSync('unzip', ['-q', downloaded, ...wanted, '-d', work]);
   else execFileSync(TAR, ['-xf', downloaded, '-C', work, ...wanted]);
 
-  const folder = `Playroom-${version}-${name}-x64`;
+  const folder = `Playroom-${version}-${target.label}`;
   const dir = path.join(out, folder);
   fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(path.join(dir, 'runtime'), { recursive: true });
-  fs.copyFileSync(path.join(work, wanted[0]), path.join(dir, 'runtime', target.runtime));
-  fs.copyFileSync(path.join(work, wanted[1]), path.join(dir, 'runtime', 'LICENSE'));
-  for (const f of ['server.js', 'package.json', 'LICENSE', 'src', 'public']) copy(f, path.join(dir, 'app', f));
-  copy('portable/launcher.js', path.join(dir, 'app', 'portable', 'launcher.js'));
-  copy('portable/update.js', path.join(dir, 'app', 'portable', 'update.js'));
-  if (fs.existsSync(path.join(ROOT, 'portable/update-key.pem'))) copy('portable/update-key.pem', path.join(dir, 'app', 'portable', 'update-key.pem'));
+  // macOS: everything inside Playroom.app; elsewhere: next to the launcher
+  const base = target.mac ? path.join(dir, 'Playroom.app', 'Contents', 'Resources') : dir;
+  fs.mkdirSync(path.join(base, 'runtime'), { recursive: true });
+  fs.copyFileSync(path.join(work, wanted[0]), path.join(base, 'runtime', target.runtime));
+  fs.copyFileSync(path.join(work, wanted[1]), path.join(base, 'runtime', 'LICENSE'));
+  for (const f of ['server.js', 'package.json', 'LICENSE', 'src', 'public']) copy(f, path.join(base, 'app', f));
+  copy('portable/launcher.js', path.join(base, 'app', 'portable', 'launcher.js'));
+  copy('portable/update.js', path.join(base, 'app', 'portable', 'update.js'));
+  if (fs.existsSync(path.join(ROOT, 'portable/update-key.pem'))) copy('portable/update-key.pem', path.join(base, 'app', 'portable', 'update-key.pem'));
   for (const f of ['GUIDE.md', 'GUIDE_fr.md']) copy(`portable/${f}`, path.join(dir, f));
   if (name === 'linux') copy('portable/linux', dir);
+  else if (target.mac) addMacApp(dir);
   else compileWindows(dir);
   if (name === 'linux') for (const f of ['playroom.sh', 'runtime/node']) fs.chmodSync(path.join(dir, f), 0o755);
+  if (target.mac) for (const f of ['Playroom.app/Contents/MacOS/Playroom', 'Playroom.app/Contents/Resources/runtime/node', 'Stop Playroom.command']) fs.chmodSync(path.join(dir, f), 0o755);
 
   const archive = path.join(out, `${folder}.${target.archive}`);
   fs.rmSync(archive, { force: true });
   if (target.archive === 'tar.gz') execFileSync(TAR, ['-czf', archive, '-C', out, folder]);
   else if (WIN) execFileSync(TAR, ['-a', '-cf', archive, '-C', out, folder]);
-  else execFileSync('zip', ['-qr', archive, folder], { cwd: out });
+  else execFileSync('zip', ['-qry', archive, folder], { cwd: out });
   fs.rmSync(work, { recursive: true, force: true });
   console.log(`Built ${archive}`);
 }
