@@ -12,6 +12,7 @@ export const TIERS = ['S', 'A', 'B', 'C', 'D'];
 // ignored = taken out of the pile of shame
 // How the owner has the game: box, digital, or free with a subscription (PS Plus Essential, Game Pass...)
 export const FORMATS = ['physical', 'digital', 'subscription'];
+export const CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'CAD', 'AUD', 'JPY', 'CNY', 'KRW', 'BRL', 'PLN', 'TRY'];
 export const STATUSES = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 
 const file = () => path.join(config.dataDir, 'notes.json');
@@ -56,6 +57,8 @@ export function saveNote(gameId, input) {
   let finishedOn = field('finishedOn', isoDay);
   const pricePaid = field('pricePaid', price);
   const priceSold = field('priceSold', price);
+  // Kept only next to a price
+  const currency = pricePaid === null && priceSold === null ? null : field('currency', (v) => (CURRENCIES.includes(v) ? v : null));
   // Dates filled in when the status changes, never for a status already there
   const today = new Date().toLocaleDateString('sv-SE');
   if (status === 'playing' && prev.status !== 'playing' && !startedOn) startedOn = today;
@@ -79,7 +82,7 @@ export function saveNote(gameId, input) {
 
   const notes = readNotes();
   if (!tier && rating === null && !status && !review && !mode && !format && manualHours === null && !day && manualCompleted === null && !cover && !hidden && !title && !owned && !boughtOn && !startedOn && !finishedOn && pricePaid === null && priceSold === null) delete notes[gameId];
-  else notes[gameId] = { tier, rating, status, review, mode, format, service, owned, boughtOn, startedOn, finishedOn, pricePaid, priceSold, manualHours, manualLastPlayed: day, manualCompleted, title: title || null, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
+  else notes[gameId] = { tier, rating, status, review, mode, format, service, owned, boughtOn, startedOn, finishedOn, pricePaid, priceSold, currency, manualHours, manualLastPlayed: day, manualCompleted, title: title || null, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
 
   const tmp = `${file()}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));

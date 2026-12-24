@@ -212,6 +212,8 @@ function tile(g, opts = {}) {
     else if (g.platform === 'pc' || opts.store) sub.push(`<span>${esc(GROUPS[groupOf(g)]?.labelOf(GROUPS[groupOf(g)].sourceOf(g)) || storeLabel(storeOfGame(g)))}</span>`);
     const h = hoursText(g.hours);
     if (h) sub.push(`<span>${h}</span>`);
+    const nt = opts.sold ? noteOf(g) : null;
+    if (typeof nt?.priceSold === 'number') sub.push(`<span>${t('own.soldFor')} : ${esc(money(nt.priceSold, nt.currency))}</span>`);
     if (g.achievements) sub.push(`<span>${n(g.achievements.unlocked)}${g.achievements.total ? `/${n(g.achievements.total)}` : ''} ${achWord(g)}</span>`);
   }
   return `<button class="tile" data-id="${esc(g.id)}" style="--c:${PLATFORMS[g.platform].color}">
@@ -664,7 +666,7 @@ function renderSold() {
     <section class="page-head wrap"><h1>${t('sold.title')}</h1>
       <p>${t('sold.intro')}</p></section>
     <div class="wrap">
-      ${list.length ? `<div class="grid">${list.map((g) => tile(g)).join('')}</div>`
+      ${list.length ? `<div class="grid">${list.map((g) => tile(g, { sold: true })).join('')}</div>`
         : `<div class="empty"><strong>${t('sold.title')}</strong>${t('sold.empty')}</div>`}
     </div>`;
 }
@@ -1319,6 +1321,7 @@ function noteBlock(g) {
         <label class="field"><span>${t('own.bought')}</span><input class="select" type="date" name="boughtOn" value="${esc(v.boughtOn || '')}"></label>
         <label class="field"><span>${t('own.paid')}</span><input class="select" type="number" name="pricePaid" min="0" max="100000" step="0.01" value="${v.pricePaid ?? ''}"></label>
         <label class="field" id="soldField" ${v.owned === 'sold' ? '' : 'hidden'}><span>${t('own.soldFor')}</span><input class="select" type="number" name="priceSold" min="0" max="100000" step="0.01" value="${v.priceSold ?? ''}"></label>
+        <label class="field"><span>${t('own.currency')}</span><select class="select" name="currency">${CURRENCIES.map((c) => `<option ${(v.currency || lastCurrency()) === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
       </div>
       <div class="field-row">
         <label class="field"><span>${t('own.started')}</span><input class="select" type="date" name="startedOn" value="${esc(v.startedOn || '')}"></label>
@@ -1466,7 +1469,7 @@ function drawGame(g) {
       const prev = noteOf(g) || {};
       const body = { title: fd.get('title') || null, cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null, service: fd.get('service') || null,
         owned: fd.get('owned') || null, boughtOn: fd.get('boughtOn') || null, startedOn: fd.get('startedOn') || null, finishedOn: fd.get('finishedOn') || null,
-        pricePaid: fd.get('pricePaid'), priceSold: fd.get('priceSold'),
+        pricePaid: fd.get('pricePaid'), priceSold: fd.get('priceSold'), currency: fd.get('currency'),
         manualHours: prev.manualHours ?? null, manualLastPlayed: prev.manualLastPlayed || null, manualCompleted: prev.manualCompleted ?? null };
       if (g.platform === 'romm') {
         body.manualHours = fd.get('manualHours') === '' ? null : Number(fd.get('manualHours'));
@@ -1476,6 +1479,7 @@ function drawGame(g) {
       const err = $('#noteError');
       try {
         await storeNote(g, body);
+        if (body.pricePaid || body.priceSold) localStorage.setItem('currency', body.currency);
         state.editing = false;
         // The hours and the finished mark come from the server: reload, then reopen the game
         if (g.platform === 'romm') {
@@ -1494,14 +1498,23 @@ function drawGame(g) {
 }
 
 const dayText = (d) => date(`${d}T12:00:00`);
+// Same list as src/notes.js
+const CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'CAD', 'AUD', 'JPY', 'CNY', 'KRW', 'BRL', 'PLN', 'TRY'];
+/** Currency proposed for a new price: the one used last on this device */
+const lastCurrency = () => {
+  const c = localStorage.getItem('currency');
+  return CURRENCIES.includes(c) ? c : 'EUR';
+};
+const money = (x, currency) =>
+  CURRENCIES.includes(currency) ? new Intl.NumberFormat(nf.resolvedOptions().locale, { style: 'currency', currency }).format(x) : n2(x);
 /** Ownership facts shown as tags on the game page */
 function ownershipTags(nt) {
   if (!nt) return [];
   const out = [];
   if (nt.owned === 'sold') out.push(t('own.sold'));
   for (const [k, label] of [['boughtOn', 'own.bought'], ['startedOn', 'own.started'], ['finishedOn', 'own.finished']]) if (nt[k]) out.push(`${t(label)} : ${esc(dayText(nt[k]))}`);
-  if (typeof nt.pricePaid === 'number') out.push(`${t('own.paid')} : ${esc(n2(nt.pricePaid))}`);
-  if (nt.owned === 'sold' && typeof nt.priceSold === 'number') out.push(`${t('own.soldFor')} : ${esc(n2(nt.priceSold))}`);
+  if (typeof nt.pricePaid === 'number') out.push(`${t('own.paid')} : ${esc(money(nt.pricePaid, nt.currency))}`);
+  if (nt.owned === 'sold' && typeof nt.priceSold === 'number') out.push(`${t('own.soldFor')} : ${esc(money(nt.priceSold, nt.currency))}`);
   return out;
 }
 

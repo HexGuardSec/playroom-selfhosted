@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'リンクキー（アイデアの提案用）',
   'polls.keyHint': 'nillume.com のアカウントで作成します。アイデアの提案にのみ使えます。',
   'polls.badKey': 'このキーは無効です。',
-  'format.service': 'サブスクのサービス', 'manual.platform': 'プラットフォーム', 'own.label': '所有状況', 'own.owned': '所有中', 'own.sold': '売却済み', 'own.bought': '購入日', 'own.started': '開始日', 'own.finished': 'クリア日', 'own.paid': '購入価格', 'own.soldFor': '売却価格', 'sold.title': '売却したゲーム', 'sold.intro': '手放したゲームです。プレイ時間とクリア数は合計に含まれます。', 'sold.empty': '売却済みのゲームはありません。', 'format.label': '形式', 'format.physical': 'パッケージ版', 'format.digital': 'ダウンロード版', 'format.subscription': 'サブスクリプション（PS Plus、Game Passなど）', 'wish.price': '価格', 'wish.url': 'ストアまたは価格ページへのリンク', 'wish.link': '価格ページを見る',
+  'format.service': 'サブスクのサービス', 'manual.platform': 'プラットフォーム', 'own.currency': '通貨', 'own.label': '所有状況', 'own.owned': '所有中', 'own.sold': '売却済み', 'own.bought': '購入日', 'own.started': '開始日', 'own.finished': 'クリア日', 'own.paid': '購入価格', 'own.soldFor': '売却価格', 'sold.title': '売却したゲーム', 'sold.intro': '手放したゲームです。プレイ時間とクリア数は合計に含まれます。', 'sold.empty': '売却済みのゲームはありません。', 'format.label': '形式', 'format.physical': 'パッケージ版', 'format.digital': 'ダウンロード版', 'format.subscription': 'サブスクリプション（PS Plus、Game Passなど）', 'wish.price': '価格', 'wish.url': 'ストアまたは価格ページへのリンク', 'wish.link': '価格ページを見る',
   'romm.hours': 'プレイ時間（手入力）', 'romm.last': '最後のセッション（手入力）', 'romm.done': 'クリア済み', 'romm.followRomm': 'RomMに従う', 'romm.yes': 'はい、クリア済み', 'romm.no': 'いいえ、未クリア', 'romm.hint': '同期のたびに、これらの値がRomMの値より優先されます。RomMに従う場合は空のままにしてください。',
 };

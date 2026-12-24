@@ -375,6 +375,8 @@ test('ownership: dates filled on status change, fields kept when absent, bad val
   assert.equal(n.pricePaid, 59.99);
   assert.equal(n.priceSold, null);
   assert.equal(n.boughtOn, null);
+  assert.equal(notes.saveNote(id, { status: 'done', currency: 'JPY' }).currency, 'JPY');
+  assert.equal(notes.saveNote(id, { status: 'done', currency: 'XXX' }).currency, null);
   // Another screen saves the note without these fields: they stay
   n = notes.saveNote(id, { status: 'done', finishedOn: null, hidden: true });
   assert.equal(n.owned, 'sold');
