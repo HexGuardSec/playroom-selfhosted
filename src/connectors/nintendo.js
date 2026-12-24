@@ -34,6 +34,17 @@ export function ensureNintendoFile(dataDir) {
 
 export const nintendoId = (title) => `nintendo-${normTitle(title).replace(/ /g, '-')}`;
 
+// The same hand-kept list also holds games of other platforms (boxes, games never launched)
+export const MANUAL_SYSTEMS = {
+  playstation: ['PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP'],
+  xbox: ['Xbox Series X|S', 'Xbox One', 'Xbox 360', 'Xbox'],
+  pc: ['PC'],
+};
+const platformOf = (g) => (Object.hasOwn(MANUAL_SYSTEMS, g?.platform) ? g.platform : 'nintendo');
+/** Id of an entry: Nintendo ids are unchanged, other platforms have their own prefix */
+export const entryId = (g) =>
+  platformOf(g) === 'nintendo' ? nintendoId(g.title) : `manual-${platformOf(g)}-${normTitle(g.title).replace(/ /g, '-').slice(0, 130)}`;
+
 function readData(dataDir) {
   const file = ensureNintendoFile(dataDir);
   try {
@@ -56,14 +67,19 @@ export const NINTENDO_SYSTEMS = ['Switch 2', 'Switch', 'Wii U', 'Wii', '3DS', 'D
 export function upsertNintendo(dataDir, input, oldId = null) {
   const title = String(input?.title || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 150);
   if (!normTitle(title)) throw new Error('A title is required');
-  if (!NINTENDO_SYSTEMS.includes(input?.system || 'Switch')) throw new Error('Unknown console');
+  const platform = input?.platform || 'nintendo';
+  if (platform !== 'nintendo' && !Object.hasOwn(MANUAL_SYSTEMS, platform)) throw new Error('Unknown platform');
+  const systems = platform === 'nintendo' ? NINTENDO_SYSTEMS : MANUAL_SYSTEMS[platform];
+  const system = input?.system || (platform === 'nintendo' ? 'Switch' : systems[0]);
+  if (!systems.includes(system)) throw new Error('Unknown console');
   const https = (v) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]{4,500}$/.test(v) ? v : undefined);
   const hours = input?.hours === '' || input?.hours === null || input?.hours === undefined ? undefined : Number(input.hours);
   if (hours !== undefined && (!Number.isFinite(hours) || hours < 0 || hours > 100000)) throw new Error('Invalid playtime');
   const lastPlayed = /^\d{4}-\d{2}-\d{2}$/.test(input?.lastPlayed || '') ? input.lastPlayed : undefined;
   const entry = {
     title,
-    system: input?.system || 'Switch',
+    platform: platform === 'nintendo' ? undefined : platform,
+    system,
     hours: hours === undefined ? undefined : Math.round(hours * 10) / 10,
     lastPlayed,
     completed: input?.completed === true || undefined,
@@ -77,10 +93,10 @@ export function upsertNintendo(dataDir, input, oldId = null) {
 
   const data = readData(dataDir);
   if (!oldId && data.games.length >= 2000) throw new Error('Too many games in nintendo.json');
-  const newId = nintendoId(title);
-  const idx = oldId ? data.games.findIndex((g) => g?.title && nintendoId(g.title) === oldId) : -1;
+  const newId = entryId({ title, platform });
+  const idx = oldId ? data.games.findIndex((g) => g?.title && entryId(g) === oldId) : -1;
   if (oldId && idx === -1) throw new Error('This game is no longer in nintendo.json');
-  const clash = data.games.findIndex((g) => g?.title && nintendoId(g.title) === newId);
+  const clash = data.games.findIndex((g) => g?.title && entryId(g) === newId);
   if (clash !== -1 && clash !== idx) throw new Error('A game with this title already exists');
   // Keep the fields the form does not handle (completedAt, timeToBeat…)
   if (idx >= 0) data.games[idx] = { ...data.games[idx], ...entry, ...Object.fromEntries(['completed', 'online', 'cover', 'banner', 'igdbId', 'note', 'hours', 'lastPlayed'].filter((k) => !(k in entry)).map((k) => [k, undefined])) };
@@ -93,7 +109,7 @@ export function upsertNintendo(dataDir, input, oldId = null) {
 export function removeNintendo(dataDir, id) {
   const data = readData(dataDir);
   const before = data.games.length;
-  data.games = data.games.filter((g) => !(g?.title && nintendoId(g.title) === id));
+  data.games = data.games.filter((g) => !(g?.title && entryId(g) === id));
   if (data.games.length === before) throw new Error('Game not found in nintendo.json');
   writeData(dataDir, data);
 }
@@ -104,11 +120,14 @@ export function syncNintendo(dataDir) {
   const games = list
     .filter((g) => g && g.title)
     .map((g) => ({
-      id: nintendoId(g.title),
+      id: entryId(g),
+      // Typed by hand: editable on the game page
+      manual: true,
+      ...(platformOf(g) === 'pc' ? { store: 'other' } : {}),
       igdbId: Number.isInteger(g.igdbId) ? g.igdbId : null,
       // Raw values as entered, for the edit form
       raw: { system: g.system || 'Switch', hours: g.hours ?? '', lastPlayed: g.lastPlayed || '', completed: Boolean(g.completed), online: g.online === true, cover: g.cover || '', banner: g.banner || '', igdbId: g.igdbId ?? null, note: g.note || '' },
-      platform: 'nintendo',
+      platform: platformOf(g),
       system: g.system || 'Switch',
       title: g.title,
       cover: g.cover || null,

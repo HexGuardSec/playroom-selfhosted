@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': 'Kapat',
   'pick.title': 'Kapağı seç', 'pick.query': 'Aranacak başlık', 'pick.searching': 'IGDB’de aranıyor…', 'pick.none': 'Sonuç yok: daha kısa ya da İngilizce bir başlık dene.',
   'pick.reset': 'Otomatik kapağa dön', 'err.http': 'Hata {n}',
-  'nin.new': 'Yeni oyun', 'nin.editT': 'Oyunu düzenle', 'nin.addT': 'Nintendo oyunu ekle', 'nin.chosen': 'Kapak seçildi', 'nin.coverHint': 'Kapağı başlıkla ara',
+  'nin.new': 'Yeni oyun', 'nin.editT': 'Oyunu düzenle', 'nin.addT': 'Oyun ekle', 'nin.chosen': 'Kapak seçildi', 'nin.coverHint': 'Kapağı başlıkla ara',
   'nin.title': 'Oyun adı', 'nin.titlePh': 'Örn. Super Mario Odyssey', 'nin.search': 'Kapak ara', 'nin.console': 'Konsol', 'nin.hours': 'Oynama süresi (saat)', 'nin.hoursPh': 'Örn. 42',
   'nin.last': 'Son oturum', 'nin.done': '%100 tamamlandı', 'nin.online': 'Çevrim içi oyun', 'nin.note': 'Kısa not (isteğe bağlı)', 'nin.notePh': 'Örn. Tüm tapınaklar bitti',
   'nin.hint': 'Oynama süresi konsolda görünür: HOME menüsü, ardından profil simgen.', 'nin.add': 'Oyunu ekle', 'nin.delete': 'Bu oyunu sil',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Bağlantı anahtarı (fikir önermek için)',
   'polls.keyHint': 'nillume.com hesabında oluşturulur. Yalnızca fikir önermek için kullanılır.',
   'polls.badKey': 'Bu anahtar geçersiz.',
-  'format.service': 'Abonelik hizmeti', 'format.label': 'Biçim', 'format.physical': 'Fiziksel kopya', 'format.digital': 'Dijital', 'format.subscription': 'Abonelik (PS Plus, Game Pass…)', 'wish.price': 'Fiyat', 'wish.url': 'Mağazaya veya fiyat sayfasına bağlantı', 'wish.link': 'Fiyat sayfasına bak',
+  'format.service': 'Abonelik hizmeti', 'manual.platform': 'Platform', 'own.currency': 'Para birimi', 'own.label': 'Sahiplik', 'own.owned': 'Bende', 'own.sold': 'Satıldı', 'own.bought': 'Satın alma tarihi', 'own.started': 'Başlama tarihi', 'own.finished': 'Bitirme tarihi', 'own.paid': 'Alış fiyatı', 'own.soldFor': 'Satış fiyatı', 'sold.title': 'Satılan oyunlar', 'sold.intro': 'Artık sahip olmadığın oyunlar. Süreleri ve bitirilen oyunlar toplamlarda sayılmaya devam eder.', 'sold.empty': 'Satıldı olarak işaretlenen oyun yok.', 'format.label': 'Biçim', 'format.physical': 'Fiziksel kopya', 'format.digital': 'Dijital', 'format.subscription': 'Abonelik (PS Plus, Game Pass…)', 'wish.price': 'Fiyat', 'wish.url': 'Mağazaya veya fiyat sayfasına bağlantı', 'wish.link': 'Fiyat sayfasına bak',
   'romm.hours': 'Oynama saati (elle)', 'romm.last': 'Son oturum (elle)', 'romm.done': 'Bitti', 'romm.followRomm': 'RomM’un dediği gibi', 'romm.yes': 'Evet, bitti', 'romm.no': 'Hayır, bitmedi', 'romm.hint': 'Bu değerler her eşitlemede RomM’unkilerin önüne geçer. RomM’u izlemek için boş bırak.',
 };

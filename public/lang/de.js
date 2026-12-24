@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': 'Schließen',
   'pick.title': 'Cover wählen', 'pick.query': 'Gesuchter Titel', 'pick.searching': 'Suche auf IGDB…', 'pick.none': 'Keine Treffer: versuch einen kürzeren oder den englischen Titel.',
   'pick.reset': 'Zurück zum automatischen Cover', 'err.http': 'Fehler {n}',
-  'nin.new': 'Neues Spiel', 'nin.editT': 'Spiel bearbeiten', 'nin.addT': 'Nintendo-Spiel hinzufügen', 'nin.chosen': 'Cover gewählt', 'nin.coverHint': 'Such das Cover über den Titel',
+  'nin.new': 'Neues Spiel', 'nin.editT': 'Spiel bearbeiten', 'nin.addT': 'Spiel hinzufügen', 'nin.chosen': 'Cover gewählt', 'nin.coverHint': 'Such das Cover über den Titel',
   'nin.title': 'Spieltitel', 'nin.titlePh': 'z. B. Super Mario Odyssey', 'nin.search': 'Cover suchen', 'nin.console': 'Konsole', 'nin.hours': 'Spielzeit (Stunden)', 'nin.hoursPh': 'z. B. 42',
   'nin.last': 'Letzte Sitzung', 'nin.done': 'Zu 100 % abgeschlossen', 'nin.online': 'Onlinespiel', 'nin.note': 'Kurze Notiz (optional)', 'nin.notePh': 'z. B. Alle Schreine erledigt',
   'nin.hint': 'Die Spielzeit steht auf der Konsole: HOME-Menü, dann dein Profilsymbol.', 'nin.add': 'Spiel hinzufügen', 'nin.delete': 'Spiel löschen',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Verknüpfungsschlüssel (für Ideenvorschläge)',
   'polls.keyHint': 'In deinem Konto auf nillume.com erstellt. Er dient nur dazu, Ideen vorzuschlagen.',
   'polls.badKey': 'Dieser Schlüssel ist ungültig.',
-  'format.service': 'Abo-Dienst', 'format.label': 'Format', 'format.physical': 'Physische Kopie', 'format.digital': 'Digital', 'format.subscription': 'Abo (PS Plus, Game Pass…)', 'wish.price': 'Preis', 'wish.url': 'Link zum Shop oder zu einer Preisseite', 'wish.link': 'Preisseite ansehen',
+  'format.service': 'Abo-Dienst', 'manual.platform': 'Plattform', 'own.currency': 'Währung', 'own.label': 'Besitz', 'own.owned': 'Im Besitz', 'own.sold': 'Verkauft', 'own.bought': 'Gekauft am', 'own.started': 'Begonnen am', 'own.finished': 'Beendet am', 'own.paid': 'Kaufpreis', 'own.soldFor': 'Verkaufspreis', 'sold.title': 'Verkaufte Spiele', 'sold.intro': 'Spiele, die du nicht mehr hast. Spielzeit und beendete Spiele zählen weiter in deinen Summen.', 'sold.empty': 'Kein Spiel als verkauft markiert.', 'format.label': 'Format', 'format.physical': 'Physische Kopie', 'format.digital': 'Digital', 'format.subscription': 'Abo (PS Plus, Game Pass…)', 'wish.price': 'Preis', 'wish.url': 'Link zum Shop oder zu einer Preisseite', 'wish.link': 'Preisseite ansehen',
   'romm.hours': 'Spielstunden (von Hand)', 'romm.last': 'Letzte Sitzung (von Hand)', 'romm.done': 'Beendet', 'romm.followRomm': 'Wie in RomM', 'romm.yes': 'Ja, beendet', 'romm.no': 'Nein, nicht beendet', 'romm.hint': 'Diese Werte haben bei jeder Synchronisierung Vorrang vor RomM. Leer lassen, um RomM zu folgen.',
 };

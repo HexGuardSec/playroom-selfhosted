@@ -364,3 +364,41 @@ test('subscription service: source names, list kept in step with the page', asyn
   const m = app.match(/const SERVICES = (\{.*?\});/);
   assert.deepEqual(Object.fromEntries([...m[1].matchAll(/(\w+): '([^']+)'/g)].map((x) => [x[1], x[2]])), SERVICES);
 });
+
+test('ownership: dates filled on status change, fields kept when absent, bad values dropped', () => {
+  const id = 'steam-own1';
+  let n = notes.saveNote(id, { status: 'playing' });
+  assert.match(n.startedOn, /^\d{4}-\d{2}-\d{2}$/);
+  n = notes.saveNote(id, { status: 'done', startedOn: '2026-01-05', owned: 'sold', pricePaid: '59.99', priceSold: -3, boughtOn: '2026-02-30' });
+  assert.equal(n.startedOn, '2026-01-05');
+  assert.match(n.finishedOn, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(n.pricePaid, 59.99);
+  assert.equal(n.priceSold, null);
+  assert.equal(n.boughtOn, null);
+  assert.equal(notes.saveNote(id, { status: 'done', currency: 'JPY' }).currency, 'JPY');
+  assert.equal(notes.saveNote(id, { status: 'done', currency: 'XXX' }).currency, null);
+  // Another screen saves the note without these fields: they stay
+  n = notes.saveNote(id, { status: 'done', finishedOn: null, hidden: true });
+  assert.equal(n.owned, 'sold');
+  assert.equal(n.finishedOn, null);
+  assert.equal(n.pricePaid, 59.99);
+  notes.moveNote(id, 'steam-own2');
+  assert.equal(notes.readNotes()['steam-own2'].owned, 'sold');
+  assert.equal(notes.readNotes()[id], undefined);
+});
+
+test('games typed by hand on any platform', async () => {
+  const m = await import('../src/connectors/nintendo.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'playroom-manual-'));
+  const a = m.upsertNintendo(dir, { title: 'Bloodborne', platform: 'playstation', system: 'PS4' });
+  const b = m.upsertNintendo(dir, { title: 'Bloodborne', system: 'Switch' });
+  assert.notEqual(a, b);
+  assert.equal(b, m.nintendoId('Bloodborne'));
+  const games = m.syncNintendo(dir).games.filter((g) => g.title === 'Bloodborne');
+  assert.deepEqual(games.map((g) => g.platform).sort(), ['nintendo', 'playstation']);
+  assert.ok(games.every((g) => g.manual));
+  assert.throws(() => m.upsertNintendo(dir, { title: 'X', platform: 'playstation', system: 'Switch' }));
+  assert.throws(() => m.upsertNintendo(dir, { title: 'X', platform: '__proto__' }));
+  m.removeNintendo(dir, a);
+  assert.equal(m.syncNintendo(dir).games.filter((g) => g.title === 'Bloodborne').length, 1);
+});

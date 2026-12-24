@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': 'إغلاق',
   'pick.title': 'اختر الغلاف', 'pick.query': 'العنوان المطلوب', 'pick.searching': 'جارٍ البحث في IGDB…', 'pick.none': 'لا نتائج: جرّب عنوانًا أقصر أو بالإنجليزية.',
   'pick.reset': 'العودة إلى الغلاف التلقائي', 'err.http': 'خطأ {n}',
-  'nin.new': 'لعبة جديدة', 'nin.editT': 'تعديل اللعبة', 'nin.addT': 'إضافة لعبة Nintendo', 'nin.chosen': 'تم اختيار الغلاف', 'nin.coverHint': 'ابحث عن الغلاف بالعنوان',
+  'nin.new': 'لعبة جديدة', 'nin.editT': 'تعديل اللعبة', 'nin.addT': 'إضافة لعبة', 'nin.chosen': 'تم اختيار الغلاف', 'nin.coverHint': 'ابحث عن الغلاف بالعنوان',
   'nin.title': 'عنوان اللعبة', 'nin.titlePh': 'مثال: Super Mario Odyssey', 'nin.search': 'ابحث عن الغلاف', 'nin.console': 'الجهاز', 'nin.hours': 'وقت اللعب (بالساعات)', 'nin.hoursPh': 'مثال: 42',
   'nin.last': 'آخر جلسة', 'nin.done': 'مكتملة 100%', 'nin.online': 'لعبة عبر الإنترنت', 'nin.note': 'ملاحظة قصيرة (اختياري)', 'nin.notePh': 'مثال: أنهيت كل الأضرحة',
   'nin.hint': 'يظهر وقت اللعب على الجهاز: قائمة HOME ثم أيقونة ملفك الشخصي.', 'nin.add': 'إضافة اللعبة', 'nin.delete': 'حذف هذه اللعبة',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'مفتاح الربط (لاقتراح الأفكار)',
   'polls.keyHint': 'يُنشأ في حسابك على nillume.com. يُستخدم فقط لاقتراح الأفكار.',
   'polls.badKey': 'هذا المفتاح غير صالح.',
-  'format.service': 'خدمة الاشتراك', 'format.label': 'الصيغة', 'format.physical': 'نسخة فعلية', 'format.digital': 'رقمية', 'format.subscription': 'اشتراك (PS Plus، Game Pass…)', 'wish.price': 'السعر', 'wish.url': 'رابط المتجر أو صفحة الأسعار', 'wish.link': 'عرض صفحة الأسعار',
+  'format.service': 'خدمة الاشتراك', 'manual.platform': 'المنصة', 'own.currency': 'العملة', 'own.label': 'الملكية', 'own.owned': 'أملكها', 'own.sold': 'مباعة', 'own.bought': 'تاريخ الشراء', 'own.started': 'تاريخ البدء', 'own.finished': 'تاريخ الإنهاء', 'own.paid': 'سعر الشراء', 'own.soldFor': 'سعر البيع', 'sold.title': 'الألعاب المباعة', 'sold.intro': 'ألعاب لم تعد تملكها. ساعاتها والألعاب المنتهية لا تزال محسوبة في مجموعك.', 'sold.empty': 'لا توجد لعبة مسجلة كمباعة.', 'format.label': 'الصيغة', 'format.physical': 'نسخة فعلية', 'format.digital': 'رقمية', 'format.subscription': 'اشتراك (PS Plus، Game Pass…)', 'wish.price': 'السعر', 'wish.url': 'رابط المتجر أو صفحة الأسعار', 'wish.link': 'عرض صفحة الأسعار',
   'romm.hours': 'ساعات اللعب (يدويًا)', 'romm.last': 'آخر جلسة (يدويًا)', 'romm.done': 'منتهية', 'romm.followRomm': 'كما في RomM', 'romm.yes': 'نعم، منتهية', 'romm.no': 'لا، غير منتهية', 'romm.hint': 'تتقدم هذه القيم على قيم RomM عند كل مزامنة. اتركها فارغة لاتباع RomM.',
 };

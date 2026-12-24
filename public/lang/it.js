@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': 'Chiudi',
   'pick.title': 'Scegli la copertina', 'pick.query': 'Titolo da cercare', 'pick.searching': 'Ricerca su IGDB…', 'pick.none': 'Nessun risultato: prova un titolo più breve o in inglese.',
   'pick.reset': 'Torna alla copertina automatica', 'err.http': 'Errore {n}',
-  'nin.new': 'Nuovo gioco', 'nin.editT': 'Modifica il gioco', 'nin.addT': 'Aggiungi un gioco Nintendo', 'nin.chosen': 'Copertina scelta', 'nin.coverHint': 'Cerca la copertina con il titolo',
+  'nin.new': 'Nuovo gioco', 'nin.editT': 'Modifica il gioco', 'nin.addT': 'Aggiungi un gioco', 'nin.chosen': 'Copertina scelta', 'nin.coverHint': 'Cerca la copertina con il titolo',
   'nin.title': 'Titolo del gioco', 'nin.titlePh': 'Es. Super Mario Odyssey', 'nin.search': 'Cerca la copertina', 'nin.console': 'Console', 'nin.hours': 'Tempo di gioco (ore)', 'nin.hoursPh': 'Es. 42',
   'nin.last': 'Ultima sessione', 'nin.done': 'Completato al 100%', 'nin.online': 'Gioco online', 'nin.note': 'Breve nota (facoltativa)', 'nin.notePh': 'Es. Tutti i sacrari completati',
   'nin.hint': 'Il tempo di gioco si legge sulla console: menu HOME, poi l’icona del tuo profilo.', 'nin.add': 'Aggiungi il gioco', 'nin.delete': 'Elimina questo gioco',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Chiave di collegamento (per suggerire idee)',
   'polls.keyHint': 'Creata nel tuo account su nillume.com. Serve solo per suggerire idee.',
   'polls.badKey': 'Questa chiave non è valida.',
-  'format.service': 'Servizio in abbonamento', 'format.label': 'Formato', 'format.physical': 'Copia fisica', 'format.digital': 'Digitale', 'format.subscription': 'Abbonamento (PS Plus, Game Pass…)', 'wish.price': 'Prezzo', 'wish.url': 'Link al negozio o a una pagina dei prezzi', 'wish.link': 'Vedi la pagina dei prezzi',
+  'format.service': 'Servizio in abbonamento', 'manual.platform': 'Piattaforma', 'own.currency': 'Valuta', 'own.label': 'Possesso', 'own.owned': 'Posseduto', 'own.sold': 'Venduto', 'own.bought': 'Acquistato il', 'own.started': 'Iniziato il', 'own.finished': 'Finito il', 'own.paid': 'Prezzo pagato', 'own.soldFor': 'Prezzo di vendita', 'sold.title': 'Giochi venduti', 'sold.intro': 'Giochi che non hai più. Le ore e i giochi finiti contano ancora nei totali.', 'sold.empty': 'Nessun gioco segnato come venduto.', 'format.label': 'Formato', 'format.physical': 'Copia fisica', 'format.digital': 'Digitale', 'format.subscription': 'Abbonamento (PS Plus, Game Pass…)', 'wish.price': 'Prezzo', 'wish.url': 'Link al negozio o a una pagina dei prezzi', 'wish.link': 'Vedi la pagina dei prezzi',
   'romm.hours': 'Ore di gioco (a mano)', 'romm.last': 'Ultima sessione (a mano)', 'romm.done': 'Finito', 'romm.followRomm': 'Come dice RomM', 'romm.yes': 'Sì, finito', 'romm.no': 'No, non finito', 'romm.hint': 'Questi valori hanno la precedenza su RomM a ogni sincronizzazione. Lasciali vuoti per seguire RomM.',
 };

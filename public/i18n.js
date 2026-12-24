@@ -90,7 +90,7 @@ D.en = {
   'gp.closeLabel': 'Close',
   'pick.title': 'Choose the cover', 'pick.query': 'Title to search', 'pick.searching': 'Searching IGDB…', 'pick.none': 'No results: try a shorter title, or the English one.',
   'pick.reset': 'Back to the automatic cover', 'err.http': 'Error {n}',
-  'nin.new': 'New game', 'nin.editT': 'Edit game', 'nin.addT': 'Add a Nintendo game', 'nin.chosen': 'Cover selected', 'nin.coverHint': 'Search the cover with the title',
+  'nin.new': 'New game', 'nin.editT': 'Edit game', 'nin.addT': 'Add a game', 'nin.chosen': 'Cover selected', 'nin.coverHint': 'Search the cover with the title',
   'nin.title': 'Game title', 'nin.titlePh': 'e.g. Super Mario Odyssey', 'nin.search': 'Search cover', 'nin.console': 'Console', 'nin.hours': 'Playtime (hours)', 'nin.hoursPh': 'e.g. 42',
   'nin.last': 'Last session', 'nin.done': '100% completed', 'nin.online': 'Online game', 'nin.note': 'Short note (optional)', 'nin.notePh': 'e.g. All shrines done',
   'nin.hint': 'Playtime is shown on the console: home screen, then your profile icon.', 'nin.add': 'Add game', 'nin.delete': 'Delete this game',
@@ -251,7 +251,7 @@ D.en = {
   'polls.keyLabel': 'Link key (to suggest ideas)',
   'polls.keyHint': 'Made in your account on nillume.com. It can only be used to suggest ideas.',
   'polls.badKey': 'This key is not valid.',
-  'format.service': 'Subscription service', 'format.label': 'Format', 'format.physical': 'Physical copy', 'format.digital': 'Digital', 'format.subscription': 'Subscription (PS Plus, Game Pass…)', 'wish.price': 'Price', 'wish.url': 'Link to the store or a price page', 'wish.link': 'See the price page',
+  'format.service': 'Subscription service', 'manual.platform': 'Platform', 'own.currency': 'Currency', 'own.label': 'Ownership', 'own.owned': 'Owned', 'own.sold': 'Sold', 'own.bought': 'Bought on', 'own.started': 'Started on', 'own.finished': 'Finished on', 'own.paid': 'Price paid', 'own.soldFor': 'Sold for', 'sold.title': 'Games sold', 'sold.intro': 'Games you no longer own. Their hours and finished games still count in your totals.', 'sold.empty': 'No game marked as sold.', 'format.label': 'Format', 'format.physical': 'Physical copy', 'format.digital': 'Digital', 'format.subscription': 'Subscription (PS Plus, Game Pass…)', 'wish.price': 'Price', 'wish.url': 'Link to the store or a price page', 'wish.link': 'See the price page',
   'romm.hours': 'Hours played (by hand)', 'romm.last': 'Last session (by hand)', 'romm.done': 'Finished', 'romm.followRomm': 'As RomM says', 'romm.yes': 'Yes, finished', 'romm.no': 'No, not finished', 'romm.hint': 'These values win over RomM at every sync. Leave them empty to follow RomM.',
 };
 
@@ -322,7 +322,7 @@ D.fr = {
   'gp.closeLabel': 'Fermer la fiche',
   'pick.title': 'Choisir la jaquette', 'pick.query': 'Titre à chercher', 'pick.searching': 'Recherche sur IGDB…', 'pick.none': 'Aucun résultat : essaie un titre plus court ou en anglais.',
   'pick.reset': 'Revenir à la jaquette automatique', 'err.http': 'Erreur {n}',
-  'nin.new': 'Nouveau jeu', 'nin.editT': 'Modifier le jeu', 'nin.addT': 'Ajouter un jeu Nintendo', 'nin.chosen': 'Jaquette choisie', 'nin.coverHint': 'Cherche la jaquette avec le titre',
+  'nin.new': 'Nouveau jeu', 'nin.editT': 'Modifier le jeu', 'nin.addT': 'Ajouter un jeu', 'nin.chosen': 'Jaquette choisie', 'nin.coverHint': 'Cherche la jaquette avec le titre',
   'nin.title': 'Titre du jeu', 'nin.titlePh': 'Ex. Super Mario Odyssey', 'nin.search': 'Chercher la jaquette', 'nin.console': 'Console', 'nin.hours': 'Temps de jeu (heures)', 'nin.hoursPh': 'Ex. 42',
   'nin.last': 'Dernière session', 'nin.done': 'Terminé à 100 %', 'nin.online': 'Jeu en ligne', 'nin.note': 'Petite note (facultatif)', 'nin.notePh': 'Ex. Tous les sanctuaires faits',
   'nin.hint': 'Le temps de jeu se lit sur la console : écran d’accueil, puis ton icône de profil.', 'nin.add': 'Ajouter le jeu', 'nin.delete': 'Supprimer ce jeu',
@@ -483,7 +483,7 @@ D.fr = {
   'polls.keyLabel': 'Clé de liaison (pour proposer des idées)',
   'polls.keyHint': 'Créée dans ton compte nillume.com. Elle sert uniquement à proposer des idées.',
   'polls.badKey': 'Cette clé n’est pas valide.',
-  'format.service': 'Service d’abonnement', 'format.label': 'Format', 'format.physical': 'Boîte', 'format.digital': 'Dématérialisé', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prix', 'wish.url': 'Lien vers la boutique ou une page de prix', 'wish.link': 'Voir la page de prix',
+  'format.service': 'Service d’abonnement', 'manual.platform': 'Plateforme', 'own.currency': 'Monnaie', 'own.label': 'Possession', 'own.owned': 'Possédé', 'own.sold': 'Vendu', 'own.bought': 'Acheté le', 'own.started': 'Commencé le', 'own.finished': 'Terminé le', 'own.paid': 'Prix payé', 'own.soldFor': 'Prix de vente', 'sold.title': 'Jeux vendus', 'sold.intro': 'Les jeux que tu n’as plus. Leurs heures et les jeux terminés comptent toujours dans tes totaux.', 'sold.empty': 'Aucun jeu marqué comme vendu.', 'format.label': 'Format', 'format.physical': 'Boîte', 'format.digital': 'Dématérialisé', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prix', 'wish.url': 'Lien vers la boutique ou une page de prix', 'wish.link': 'Voir la page de prix',
   'romm.hours': 'Heures de jeu (à la main)', 'romm.last': 'Dernière session (à la main)', 'romm.done': 'Terminé', 'romm.followRomm': 'Comme RomM', 'romm.yes': 'Oui, terminé', 'romm.no': 'Non, pas terminé', 'romm.hint': 'Ces valeurs passent avant celles de RomM à chaque synchro. Laisse vide pour suivre RomM.',
 };
 

@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': '閉じる',
   'pick.title': 'ジャケットを選ぶ', 'pick.query': '検索するタイトル', 'pick.searching': 'IGDBで検索中…', 'pick.none': '見つかりませんでした。短いタイトルか英語のタイトルで試してください。',
   'pick.reset': '自動のジャケットに戻す', 'err.http': 'エラー {n}',
-  'nin.new': '新しいゲーム', 'nin.editT': 'ゲームを編集', 'nin.addT': 'Nintendoのゲームを追加', 'nin.chosen': 'ジャケット選択済み', 'nin.coverHint': 'タイトルでジャケットを検索',
+  'nin.new': '新しいゲーム', 'nin.editT': 'ゲームを編集', 'nin.addT': 'ゲームを追加', 'nin.chosen': 'ジャケット選択済み', 'nin.coverHint': 'タイトルでジャケットを検索',
   'nin.title': 'ゲームタイトル', 'nin.titlePh': '例：スーパーマリオ オデッセイ', 'nin.search': 'ジャケットを検索', 'nin.console': 'ゲーム機', 'nin.hours': 'プレイ時間（時間）', 'nin.hoursPh': '例：42',
   'nin.last': '最終プレイ日', 'nin.done': '100%達成', 'nin.online': 'オンラインゲーム', 'nin.note': 'ひとことメモ（任意）', 'nin.notePh': '例：祠を全部クリア',
   'nin.hint': 'プレイ時間は本体で確認できます：HOMEメニュー → ユーザーアイコン。', 'nin.add': 'ゲームを追加', 'nin.delete': 'このゲームを削除',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'リンクキー（アイデアの提案用）',
   'polls.keyHint': 'nillume.com のアカウントで作成します。アイデアの提案にのみ使えます。',
   'polls.badKey': 'このキーは無効です。',
-  'format.service': 'サブスクのサービス', 'format.label': '形式', 'format.physical': 'パッケージ版', 'format.digital': 'ダウンロード版', 'format.subscription': 'サブスクリプション（PS Plus、Game Passなど）', 'wish.price': '価格', 'wish.url': 'ストアまたは価格ページへのリンク', 'wish.link': '価格ページを見る',
+  'format.service': 'サブスクのサービス', 'manual.platform': 'プラットフォーム', 'own.currency': '通貨', 'own.label': '所有状況', 'own.owned': '所有中', 'own.sold': '売却済み', 'own.bought': '購入日', 'own.started': '開始日', 'own.finished': 'クリア日', 'own.paid': '購入価格', 'own.soldFor': '売却価格', 'sold.title': '売却したゲーム', 'sold.intro': '手放したゲームです。プレイ時間とクリア数は合計に含まれます。', 'sold.empty': '売却済みのゲームはありません。', 'format.label': '形式', 'format.physical': 'パッケージ版', 'format.digital': 'ダウンロード版', 'format.subscription': 'サブスクリプション（PS Plus、Game Passなど）', 'wish.price': '価格', 'wish.url': 'ストアまたは価格ページへのリンク', 'wish.link': '価格ページを見る',
   'romm.hours': 'プレイ時間（手入力）', 'romm.last': '最後のセッション（手入力）', 'romm.done': 'クリア済み', 'romm.followRomm': 'RomMに従う', 'romm.yes': 'はい、クリア済み', 'romm.no': 'いいえ、未クリア', 'romm.hint': '同期のたびに、これらの値がRomMの値より優先されます。RomMに従う場合は空のままにしてください。',
 };

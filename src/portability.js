@@ -56,6 +56,13 @@ export function exportRecords(games, notes = readNotes()) {
       tier: note.tier || '',
       rating: note.rating ?? null,
       review: note.review || '',
+      owned: note.owned || '',
+      boughtOn: note.boughtOn || '',
+      startedOn: note.startedOn || '',
+      finishedOn: note.finishedOn || '',
+      pricePaid: note.pricePaid ?? null,
+      priceSold: note.priceSold ?? null,
+      currency: note.currency || '',
       hidden: Boolean(note.hidden),
     };
   });
@@ -92,7 +99,7 @@ function csvCell(v) {
 export function buildCsvExport(lib) {
   const records = exportRecords(lib?.games ?? []);
   const cols = ['title', 'platform', 'system', 'hours', 'lastPlayed', 'achievementsUnlocked', 'achievementsTotal', 'completed', 'completedAt',
-    'platinum', 'gamerscore', 'timeToBeat', 'status', 'format', 'tier', 'rating', 'review', 'hidden', 'id'];
+    'platinum', 'gamerscore', 'timeToBeat', 'status', 'format', 'tier', 'rating', 'review', 'owned', 'boughtOn', 'startedOn', 'finishedOn', 'pricePaid', 'priceSold', 'currency', 'hidden', 'id'];
   const lines = [cols.join(',')];
   for (const r of records) lines.push(cols.map((c) => csvCell(r[c])).join(','));
   // BOM: Excel then reads accents correctly
