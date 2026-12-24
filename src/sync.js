@@ -78,7 +78,9 @@ async function doSync() {
   }
 
   const previous = readLibrary();
-  const prevGames = (platform) => (previous?.games ?? []).filter((g) => g.platform === platform);
+  // Hand-typed games (any platform) come back with the 'nintendo' task only
+  const prevGames = (platform) =>
+    (previous?.games ?? []).filter((g) => (platform === 'nintendo' ? g.manual || g.platform === 'nintendo' : g.platform === platform && !g.manual));
 
   const tasks = {
     steam: config.steam.apiKey && config.steam.steamId ? () => syncSteam(config.steam) : null,
@@ -162,7 +164,7 @@ export async function refreshNintendo() {
   } catch (e) {
     log('history', e.message);
   }
-  lib.games = lib.games.filter((g) => g.platform !== 'nintendo').concat(res.games);
+  lib.games = lib.games.filter((g) => !g.manual && g.platform !== 'nintendo').concat(res.games);
   lib.platforms = { ...lib.platforms, nintendo: { enabled: true, ok: true, profile: res.profile, syncedAt: new Date().toISOString() } };
   lib.stats = computeStats(lib.games);
   writeAtomic(libraryFile(), lib);

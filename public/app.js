@@ -75,6 +75,7 @@ function refreshFormats() {
 }
 const n = (x) => nf.format(Math.round(x || 0));
 const n1 = (x) => nf.format(Math.round((x || 0) * 10) / 10);
+const n2 = (x) => nf.format(Math.round((x || 0) * 100) / 100);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const H = () => t('u.h');
 const MIN = () => t('u.min');
@@ -115,7 +116,11 @@ const isSolo = (g) => {
 const isCoop = (g) => noteOf(g)?.mode === 'coop';
 /** Cover and background picked by hand (in the notes) win over the automatic ones */
 function applyOverrides() {
-  for (const g of state.lib.games) {
+  // Sold games leave the collection shown; the server totals still count them
+  const all = [...state.lib.games, ...(state.lib.sold || [])];
+  state.lib.games = all.filter((g) => noteOf(g)?.owned !== 'sold');
+  state.lib.sold = all.filter((g) => noteOf(g)?.owned === 'sold');
+  for (const g of all) {
     g._auto ??= { cover: g.cover, hero: g.hero, coverFallback: g.coverFallback };
     const nt = noteOf(g);
     g.cover = nt?.cover || g._auto.cover;
@@ -125,7 +130,7 @@ function applyOverrides() {
 }
 /** The owner is signed in: editing buttons are shown */
 const isOwner = () => Boolean(state.me?.user);
-const gameById = (id) => state.lib.games.find((g) => g.id === id || g.altIds?.includes(id));
+const gameById = (id) => [...state.lib.games, ...(state.lib.sold || [])].find((g) => g.id === id || g.altIds?.includes(id));
 
 // ---------- Images with fallbacks ----------
 // data-alt: fallback URLs separated by |. When all fail: data-fail=remove|title
@@ -653,6 +658,17 @@ function renderNotes() {
     </div>`;
 }
 
+function renderSold() {
+  const list = state.lib.sold || [];
+  app.innerHTML = `
+    <section class="page-head wrap"><h1>${t('sold.title')}</h1>
+      <p>${t('sold.intro')}</p></section>
+    <div class="wrap">
+      ${list.length ? `<div class="grid">${list.map((g) => tile(g)).join('')}</div>`
+        : `<div class="empty"><strong>${t('sold.title')}</strong>${t('sold.empty')}</div>`}
+    </div>`;
+}
+
 function renderHidden() {
   const list = state.lib.hiddenGames || [];
   app.innerHTML = `
@@ -1174,7 +1190,7 @@ function renderList(key) {
       <div class="toolbar">
         <input class="search" id="q" type="search" placeholder="${esc(t('list.search'))}" value="${esc(state.view.q)}" aria-label="${esc(t('list.search'))}">
         <select class="select" id="sort" aria-label="${esc(t('list.sortBy'))}">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${state.view.sort === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
-        ${(key === 'nintendo' || (key === 'console' && state.view.store === 'nintendo')) && isOwner() ? `<button class="btn add-btn" id="addNintendo">${t('list.add')}</button>` : ''}
+        ${['console', 'pc', ...CONSOLE_SOURCES].includes(key) && isOwner() ? `<button class="btn add-btn" id="addNintendo">${t('list.add')}</button>` : ''}
         ${isDone ? '' : `<div class="seg" role="group" aria-label="${esc(t('list.filter'))}">${Object.entries(FILTERS).filter(([k]) => k !== 'linux' || base.some((g) => g.os)).map(([k, l]) => `<button data-filter="${k}" aria-pressed="${state.view.filter === k}">${t(l)}</button>`).join('')}</div>`}
         ${tagSelect(base, 'genres', 'f.genre')}
         ${tagSelect(base, 'themes', 'f.theme')}
@@ -1209,7 +1225,10 @@ function renderList(key) {
   $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.view.q = e.target.value; draw(); }, 120); });
   $('#sort').addEventListener('change', (e) => { state.view.sort = e.target.value; draw(); });
   app.querySelectorAll('[data-tag]').forEach((s) => s.addEventListener('change', () => { state.view[s.dataset.tag] = s.value; draw(); }));
-  $('#addNintendo')?.addEventListener('click', () => openNintendoForm(null));
+  $('#addNintendo')?.addEventListener('click', () => {
+    const wanted = key === 'console' ? state.view.store : key;
+    openNintendoForm(null, MANUAL_SYSTEMS[wanted] ? wanted : 'nintendo');
+  });
   app.querySelectorAll('[data-store]').forEach((b) => b.addEventListener('click', () => {
     state.view.store = b.dataset.store || null;
     app.querySelectorAll('[data-store]').forEach((x) => x.setAttribute('aria-pressed', x === b));
@@ -1295,6 +1314,16 @@ function noteBlock(g) {
       <p class="muted">${t('romm.hint')}</p>` : ''}
       <label class="field"><span>${t('format.label')}</span><select class="select" name="format"><option value="">${t('note.none')}</option>${FORMAT_KEYS.map((k) => `<option value="${k}" ${v.format === k ? 'selected' : ''}>${formatLabel(k)}</option>`).join('')}</select></label>
       <label class="field" id="serviceField" ${v.format === 'subscription' ? '' : 'hidden'}><span>${t('format.service')}</span><select class="select" name="service"><option value="">${t('note.none')}</option>${Object.entries(SERVICES).map(([k, name]) => `<option value="${k}" ${(v.service || g.service) === k ? 'selected' : ''}>${name}</option>`).join('')}</select></label>
+      <label class="field"><span>${t('own.label')}</span><select class="select" name="owned"><option value="">${t('own.owned')}</option><option value="sold" ${v.owned === 'sold' ? 'selected' : ''}>${t('own.sold')}</option></select></label>
+      <div class="field-row">
+        <label class="field"><span>${t('own.bought')}</span><input class="select" type="date" name="boughtOn" value="${esc(v.boughtOn || '')}"></label>
+        <label class="field"><span>${t('own.paid')}</span><input class="select" type="number" name="pricePaid" min="0" max="100000" step="0.01" value="${v.pricePaid ?? ''}"></label>
+        <label class="field" id="soldField" ${v.owned === 'sold' ? '' : 'hidden'}><span>${t('own.soldFor')}</span><input class="select" type="number" name="priceSold" min="0" max="100000" step="0.01" value="${v.priceSold ?? ''}"></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>${t('own.started')}</span><input class="select" type="date" name="startedOn" value="${esc(v.startedOn || '')}"></label>
+        <label class="field"><span>${t('own.finished')}</span><input class="select" type="date" name="finishedOn" value="${esc(v.finishedOn || '')}"></label>
+      </div>
       <label class="field"><span>${t('note.mine')}</span><textarea class="select" name="review" rows="4" maxlength="2000" placeholder="${esc(t('note.ph'))}">${esc(v.review || '')}</textarea></label>
       <p class="form-error" id="noteError" hidden></p>
       <div class="reel-actions"><button class="btn" type="submit">${t('btn.save')}</button><button class="btn ghost" type="button" id="noteCancel">${t('btn.cancel')}</button></div>
@@ -1349,6 +1378,7 @@ function drawGame(g) {
   if (g.completed) tags.push(`<span class="tag gold">${esc(g.completedAt ? t('gp.doneOn', { date: date(g.completedAt) }) : t('gp.done'))}</span>`);
   if (tr?.platinum) tags.push(`<span class="tag gold">${t('gp.plat')}</span>`);
   if (noteOf(g)?.format) tags.push(`<span class="tag">${formatLabel(noteOf(g).format)}</span>`);
+  for (const x of ownershipTags(noteOf(g))) tags.push(`<span class="tag">${x}</span>`);
   for (const c of collectionsOf(g)) tags.push(`<a class="tag col-tag" href="#/listes/collection/${esc(c.id)}">${esc(c.name)}</a>`);
 
   $('#gpBody').innerHTML = `
@@ -1380,7 +1410,7 @@ function drawGame(g) {
         ${noteBlock(g)}
         <div class="gp-actions">
           ${g.url ? `<a class="btn ghost" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(t('gp.openOn', { p: P.label }))}</a>` : ''}
-          ${g.platform === 'nintendo' && isOwner() ? `<button class="btn ghost" id="editNintendo">${t('gp.editGame')}</button>` : ''}
+          ${(g.manual || g.platform === 'nintendo') && isOwner() ? `<button class="btn ghost" id="editNintendo">${t('gp.editGame')}</button>` : ''}
           ${isOwner() && !state.colPicking ? `<button class="btn ghost" id="colPick">${t('col.addTo')}</button>` : ''}
           ${isOwner() ? `<button class="btn ghost danger" id="hideGame" title="${esc(t('gp.hideHint'))}">${t('gp.hide')}</button>` : ''}
         </div>
@@ -1428,12 +1458,15 @@ function drawGame(g) {
       tier = b.dataset.tier;
       form.querySelectorAll('[data-tier]').forEach((x) => x.setAttribute('aria-pressed', x === b));
     }));
+    form.querySelector('[name=owned]')?.addEventListener('change', (e) => { $('#soldField').hidden = e.target.value !== 'sold'; });
     form.querySelector('[name=format]')?.addEventListener('change', (e) => { $('#serviceField').hidden = e.target.value !== 'subscription'; });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
       const prev = noteOf(g) || {};
       const body = { title: fd.get('title') || null, cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null, service: fd.get('service') || null,
+        owned: fd.get('owned') || null, boughtOn: fd.get('boughtOn') || null, startedOn: fd.get('startedOn') || null, finishedOn: fd.get('finishedOn') || null,
+        pricePaid: fd.get('pricePaid'), priceSold: fd.get('priceSold'),
         manualHours: prev.manualHours ?? null, manualLastPlayed: prev.manualLastPlayed || null, manualCompleted: prev.manualCompleted ?? null };
       if (g.platform === 'romm') {
         body.manualHours = fd.get('manualHours') === '' ? null : Number(fd.get('manualHours'));
@@ -1458,6 +1491,18 @@ function drawGame(g) {
       }
     });
   }
+}
+
+const dayText = (d) => date(`${d}T12:00:00`);
+/** Ownership facts shown as tags on the game page */
+function ownershipTags(nt) {
+  if (!nt) return [];
+  const out = [];
+  if (nt.owned === 'sold') out.push(t('own.sold'));
+  for (const [k, label] of [['boughtOn', 'own.bought'], ['startedOn', 'own.started'], ['finishedOn', 'own.finished']]) if (nt[k]) out.push(`${t(label)} : ${esc(dayText(nt[k]))}`);
+  if (typeof nt.pricePaid === 'number') out.push(`${t('own.paid')} : ${esc(n2(nt.pricePaid))}`);
+  if (nt.owned === 'sold' && typeof nt.priceSold === 'number') out.push(`${t('own.soldFor')} : ${esc(n2(nt.priceSold))}`);
+  return out;
 }
 
 /** Saves a game's note (under its current id) and refreshes the view */
@@ -1498,13 +1543,17 @@ async function searchCovers(g) {
 
 const NIN_SYSTEMS = ['Switch 2', 'Switch', 'Wii U', 'Wii', '3DS', 'DS', 'GameCube', 'Nintendo 64', 'Game Boy Advance', 'Game Boy', 'Super Nintendo', 'NES'];
 
-/** Form to add or edit a Nintendo game (g = null for a new game) */
-function openNintendoForm(g) {
+// Same lists as src/connectors/nintendo.js
+const MANUAL_SYSTEMS = { nintendo: NIN_SYSTEMS, playstation: ['PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'PS Vita', 'PSP'], xbox: ['Xbox Series X|S', 'Xbox One', 'Xbox 360', 'Xbox'], pc: ['PC'] };
+
+/** Form to add or edit a hand-typed game (g = null for a new game) */
+function openNintendoForm(g, platform = 'nintendo') {
   const raw = g?.raw || {};
   state.nin = {
     editing: g ? g.id : null,
     title: g?.title || '',
-    system: raw.system || 'Switch 2',
+    platform: g?.platform || platform,
+    system: raw.system || MANUAL_SYSTEMS[g?.platform || platform][0],
     hours: raw.hours ?? '',
     lastPlayed: raw.lastPlayed ? String(raw.lastPlayed).slice(0, 10) : '',
     completed: Boolean(raw.completed),
@@ -1525,8 +1574,8 @@ function openNintendoForm(g) {
 
 function drawNintendoForm() {
   const f = state.nin;
-  const preview = { title: f.title || t('nin.new'), system: f.system, platform: 'nintendo', cover: f.cover || null };
-  $('#gpBody').innerHTML = `<form class="nin-form" id="ninForm" style="--c:var(--nintendo)">
+  const preview = { title: f.title || t('nin.new'), system: f.system, platform: f.platform, cover: f.cover || null };
+  $('#gpBody').innerHTML = `<form class="nin-form" id="ninForm" style="--c:var(--${f.platform})">
     <h2 id="gpTitle">${t(f.editing ? 'nin.editT' : 'nin.addT')}</h2>
     <div class="nin-grid">
       <div class="nin-cover">${caseArt(preview, { eager: true })}
@@ -1540,7 +1589,8 @@ function drawNintendoForm() {
             <div class="case">${img(r.thumb || r.cover, [], { eager: true })}</div><span>${esc(r.name)}</span><em>${r.year || ''}</em></button>`).join('')}</div>` : ''}
         ${f.results && !f.results.length && !f.searching && !f.error ? `<p class="muted">${t('pick.none')}</p>` : ''}
         <div class="field-row">
-          <label class="field"><span>${t('nin.console')}</span><select class="select" name="system">${NIN_SYSTEMS.map((x) => `<option ${x === f.system ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('manual.platform')}</span><select class="select" name="platform" ${f.editing ? 'disabled' : ''}>${Object.keys(MANUAL_SYSTEMS).map((x) => `<option value="${x}" ${x === f.platform ? 'selected' : ''}>${PLATFORMS[x].label}</option>`).join('')}</select></label>
+          <label class="field"><span>${t('nin.console')}</span><select class="select" name="system">${MANUAL_SYSTEMS[f.platform].map((x) => `<option ${x === f.system ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
           <label class="field"><span>${t('nin.hours')}</span><input class="select" type="number" name="hours" min="0" step="0.5" value="${esc(f.hours)}" placeholder="${esc(t('nin.hoursPh'))}"></label>
         </div>
         <div class="field-row">
@@ -1566,8 +1616,13 @@ function drawNintendoForm() {
   // keep what was typed when the form re-renders
   const keep = () => {
     const fd = new FormData(form);
-    Object.assign(f, { title: fd.get('title'), system: fd.get('system'), hours: fd.get('hours'), lastPlayed: fd.get('lastPlayed'), completed: fd.get('completed') === 'on', online: fd.get('online') === 'on', note: fd.get('note') });
+    Object.assign(f, { title: fd.get('title'), platform: fd.get('platform') || f.platform, system: fd.get('system'), hours: fd.get('hours'), lastPlayed: fd.get('lastPlayed'), completed: fd.get('completed') === 'on', online: fd.get('online') === 'on', note: fd.get('note') });
   };
+  form.querySelector('[name=platform]').addEventListener('change', () => {
+    keep();
+    f.system = MANUAL_SYSTEMS[f.platform][0];
+    drawNintendoForm();
+  });
   $('#ninSearch').addEventListener('click', async () => {
     keep();
     if (!f.title.trim()) return;
@@ -1609,7 +1664,7 @@ function drawNintendoForm() {
     e.preventDefault();
     keep();
     const body = {
-      title: f.title, system: f.system, hours: f.hours === '' ? null : Number(f.hours), lastPlayed: f.lastPlayed || null,
+      title: f.title, platform: f.platform, system: f.system, hours: f.hours === '' ? null : Number(f.hours), lastPlayed: f.lastPlayed || null,
       completed: f.completed, online: f.online, note: f.note, cover: f.cover || null, banner: f.banner || null, igdbId: f.igdbId,
     };
     try {
@@ -1816,6 +1871,7 @@ function renderPage() {
   else if (r === 'notes') renderNotes();
   else if (r === 'sondage') renderPolls();
   else if (r === 'masques') renderHidden();
+  else if (r === 'vendus') renderSold();
   else if (r === 'settings') renderSettings();
   else renderHome();
   // On small screens the calendar scrolls: show the most recent weeks first
@@ -2152,6 +2208,7 @@ async function renderSettings() {
   app.innerHTML = `
     <div class="wrap settings">
       <h1>${t('set.title')}</h1>
+      <p><a class="link-btn" href="#/vendus">${t('sold.title')} (${n((state.lib.sold || []).length)})</a></p>
       <form class="panel set-block" id="setForm">
         <h2>${t('set.collection')}</h2>
         <label class="field"><span>${t('set.name')}</span><input class="select" name="museumName" maxlength="60" required value="${esc(cur.museumName)}"></label>

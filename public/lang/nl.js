@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': 'Sluiten',
   'pick.title': 'Kies de cover', 'pick.query': 'Titel om te zoeken', 'pick.searching': 'Zoeken op IGDB…', 'pick.none': 'Geen resultaten: probeer een kortere of de Engelse titel.',
   'pick.reset': 'Terug naar de automatische cover', 'err.http': 'Fout {n}',
-  'nin.new': 'Nieuwe game', 'nin.editT': 'Game bewerken', 'nin.addT': 'Nintendo-game toevoegen', 'nin.chosen': 'Cover gekozen', 'nin.coverHint': 'Zoek de cover via de titel',
+  'nin.new': 'Nieuwe game', 'nin.editT': 'Game bewerken', 'nin.addT': 'Game toevoegen', 'nin.chosen': 'Cover gekozen', 'nin.coverHint': 'Zoek de cover via de titel',
   'nin.title': 'Titel van de game', 'nin.titlePh': 'Bijv. Super Mario Odyssey', 'nin.search': 'Cover zoeken', 'nin.console': 'Console', 'nin.hours': 'Speeltijd (uren)', 'nin.hoursPh': 'Bijv. 42',
   'nin.last': 'Laatste sessie', 'nin.done': '100% voltooid', 'nin.online': 'Onlinegame', 'nin.note': 'Korte notitie (optioneel)', 'nin.notePh': 'Bijv. Alle heiligdommen gedaan',
   'nin.hint': 'De speeltijd staat op de console: HOME-menu, daarna je profielicoon.', 'nin.add': 'Game toevoegen', 'nin.delete': 'Deze game verwijderen',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Koppelsleutel (om ideeën voor te stellen)',
   'polls.keyHint': 'Gemaakt in je account op nillume.com. Hij dient alleen om ideeën voor te stellen.',
   'polls.badKey': 'Deze sleutel is ongeldig.',
-  'format.service': 'Abonnementsdienst', 'format.label': 'Formaat', 'format.physical': 'Fysieke versie', 'format.digital': 'Digitaal', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prijs', 'wish.url': 'Link naar de winkel of een prijspagina', 'wish.link': 'Prijspagina bekijken',
+  'format.service': 'Abonnementsdienst', 'manual.platform': 'Platform', 'own.label': 'Bezit', 'own.owned': 'In bezit', 'own.sold': 'Verkocht', 'own.bought': 'Gekocht op', 'own.started': 'Begonnen op', 'own.finished': 'Uitgespeeld op', 'own.paid': 'Aankoopprijs', 'own.soldFor': 'Verkoopprijs', 'sold.title': 'Verkochte games', 'sold.intro': 'Games die je niet meer hebt. Speeluren en uitgespeelde games tellen nog mee in je totalen.', 'sold.empty': 'Geen game als verkocht gemarkeerd.', 'format.label': 'Formaat', 'format.physical': 'Fysieke versie', 'format.digital': 'Digitaal', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prijs', 'wish.url': 'Link naar de winkel of een prijspagina', 'wish.link': 'Prijspagina bekijken',
   'romm.hours': 'Speeluren (met de hand)', 'romm.last': 'Laatste sessie (met de hand)', 'romm.done': 'Uitgespeeld', 'romm.followRomm': 'Zoals RomM zegt', 'romm.yes': 'Ja, uitgespeeld', 'romm.no': 'Nee, niet uitgespeeld', 'romm.hint': 'Deze waarden gaan bij elke synchronisatie voor op die van RomM. Laat leeg om RomM te volgen.',
 };

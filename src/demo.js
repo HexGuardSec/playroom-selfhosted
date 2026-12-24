@@ -191,7 +191,7 @@ export const demoNotes = () => ({
   'psn-demo-3': { tier: 'A', rating: 9, status: 'done', review: 'Gorgeous. The photo mode alone is worth it.', updatedAt: daysAgo(100) },
   'steam-1086940': { tier: 'A', rating: 9, status: 'playing', format: 'digital', review: 'Second run as the Dark Urge, still full of surprises.', updatedAt: daysAgo(3) },
   'nintendo-demo-0': { tier: 'S', rating: 10, status: 'done', format: 'physical', review: '', updatedAt: daysAgo(90) },
-  'steam-1091500': { tier: 'B', rating: 7.5, status: 'done', review: 'Much better since 2.0.', updatedAt: daysAgo(150) },
+  'steam-1091500': { tier: 'B', rating: 7.5, status: 'done', review: 'Much better since 2.0.', owned: 'sold', boughtOn: '2025-12-10', finishedOn: '2026-07-14', pricePaid: 59.99, priceSold: 25, updatedAt: daysAgo(150) },
   'psn-demo-1': { tier: null, rating: null, status: null, format: 'subscription', service: 'psplus_extra', review: '', updatedAt: daysAgo(20) },
   'xbox-demo-3': { tier: 'C', rating: 6, status: 'dropped', review: 'Fun with friends, too repetitive alone.', mode: 'coop', updatedAt: daysAgo(200) },
   'xbox-demo-1': { tier: 'A', rating: 8.5, status: 'playing', format: 'subscription', service: 'gamepass', review: 'Campaigns replayed in co-op, then ranked matches online.', mode: 'both', updatedAt: daysAgo(20) },

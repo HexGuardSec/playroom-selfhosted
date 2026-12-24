@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': 'Закрыть',
   'pick.title': 'Выбор обложки', 'pick.query': 'Название для поиска', 'pick.searching': 'Поиск в IGDB…', 'pick.none': 'Ничего не найдено: попробуйте название короче или на английском.',
   'pick.reset': 'Вернуть автоматическую обложку', 'err.http': 'Ошибка {n}',
-  'nin.new': 'Новая игра', 'nin.editT': 'Изменить игру', 'nin.addT': 'Добавить игру Nintendo', 'nin.chosen': 'Обложка выбрана', 'nin.coverHint': 'Найдите обложку по названию',
+  'nin.new': 'Новая игра', 'nin.editT': 'Изменить игру', 'nin.addT': 'Добавить игру', 'nin.chosen': 'Обложка выбрана', 'nin.coverHint': 'Найдите обложку по названию',
   'nin.title': 'Название игры', 'nin.titlePh': 'Напр. Super Mario Odyssey', 'nin.search': 'Найти обложку', 'nin.console': 'Консоль', 'nin.hours': 'Время в игре (часы)', 'nin.hoursPh': 'Напр. 42',
   'nin.last': 'Последняя сессия', 'nin.done': 'Пройдено на 100%', 'nin.online': 'Онлайн-игра', 'nin.note': 'Короткая заметка (необязательно)', 'nin.notePh': 'Напр. Все святилища пройдены',
   'nin.hint': 'Время в игре видно на консоли: меню HOME, затем значок профиля.', 'nin.add': 'Добавить игру', 'nin.delete': 'Удалить игру',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Ключ привязки (для предложения идей)',
   'polls.keyHint': 'Создаётся в вашем аккаунте на nillume.com. Используется только для предложения идей.',
   'polls.badKey': 'Этот ключ недействителен.',
-  'format.service': 'Сервис по подписке', 'format.label': 'Формат', 'format.physical': 'Физическая копия', 'format.digital': 'Цифровая', 'format.subscription': 'Подписка (PS Plus, Game Pass…)', 'wish.price': 'Цена', 'wish.url': 'Ссылка на магазин или страницу с ценами', 'wish.link': 'Открыть страницу с ценами',
+  'format.service': 'Сервис по подписке', 'manual.platform': 'Платформа', 'own.label': 'Владение', 'own.owned': 'Есть', 'own.sold': 'Продана', 'own.bought': 'Дата покупки', 'own.started': 'Дата начала', 'own.finished': 'Дата прохождения', 'own.paid': 'Цена покупки', 'own.soldFor': 'Цена продажи', 'sold.title': 'Проданные игры', 'sold.intro': 'Игры, которых у тебя больше нет. Их часы и пройденные игры по-прежнему учитываются в итогах.', 'sold.empty': 'Нет игр, отмеченных как проданные.', 'format.label': 'Формат', 'format.physical': 'Физическая копия', 'format.digital': 'Цифровая', 'format.subscription': 'Подписка (PS Plus, Game Pass…)', 'wish.price': 'Цена', 'wish.url': 'Ссылка на магазин или страницу с ценами', 'wish.link': 'Открыть страницу с ценами',
   'romm.hours': 'Часы игры (вручную)', 'romm.last': 'Последняя сессия (вручную)', 'romm.done': 'Пройдено', 'romm.followRomm': 'Как в RomM', 'romm.yes': 'Да, пройдено', 'romm.no': 'Нет, не пройдено', 'romm.hint': 'Эти значения важнее данных RomM при каждой синхронизации. Оставьте пустыми, чтобы следовать RomM.',
 };

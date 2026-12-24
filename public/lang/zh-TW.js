@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': '關閉',
   'pick.title': '選擇封面', 'pick.query': '要搜尋的標題', 'pick.searching': '正在 IGDB 中搜尋…', 'pick.none': '沒有結果：試試更短的標題或英文標題。',
   'pick.reset': '恢復自動封面', 'err.http': '錯誤 {n}',
-  'nin.new': '新遊戲', 'nin.editT': '編輯遊戲', 'nin.addT': '新增任天堂遊戲', 'nin.chosen': '已選擇封面', 'nin.coverHint': '用標題搜尋封面',
+  'nin.new': '新遊戲', 'nin.editT': '編輯遊戲', 'nin.addT': '新增遊戲', 'nin.chosen': '已選擇封面', 'nin.coverHint': '用標題搜尋封面',
   'nin.title': '遊戲標題', 'nin.titlePh': '例如：超級瑪利歐 奧德賽', 'nin.search': '搜尋封面', 'nin.console': '主機', 'nin.hours': '遊玩時數（小時）', 'nin.hoursPh': '例如：42',
   'nin.last': '最近遊玩', 'nin.done': '100% 完成', 'nin.online': '線上遊戲', 'nin.note': '簡短備註（選填）', 'nin.notePh': '例如：神廟全部完成',
   'nin.hint': '遊玩時數可在主機上查看：HOME 選單 → 使用者圖示。', 'nin.add': '新增遊戲', 'nin.delete': '刪除這款遊戲',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': '連結金鑰（用於提出想法）',
   'polls.keyHint': '在你的 nillume.com 帳號中建立，僅能用於提出想法。',
   'polls.badKey': '此金鑰無效。',
-  'format.service': '訂閱服務', 'format.label': '形式', 'format.physical': '實體版', 'format.digital': '數位版', 'format.subscription': '訂閱（PS Plus、Game Pass 等）', 'wish.price': '價格', 'wish.url': '商店或價格頁面連結', 'wish.link': '查看價格頁面',
+  'format.service': '訂閱服務', 'manual.platform': '平台', 'own.label': '持有狀態', 'own.owned': '持有', 'own.sold': '已售出', 'own.bought': '購買日期', 'own.started': '開始日期', 'own.finished': '破關日期', 'own.paid': '購入價格', 'own.soldFor': '售出價格', 'sold.title': '已售出的遊戲', 'sold.intro': '你已不再擁有的遊戲。遊玩時數和破關數仍計入總計。', 'sold.empty': '沒有標記為已售出的遊戲。', 'format.label': '形式', 'format.physical': '實體版', 'format.digital': '數位版', 'format.subscription': '訂閱（PS Plus、Game Pass 等）', 'wish.price': '價格', 'wish.url': '商店或價格頁面連結', 'wish.link': '查看價格頁面',
   'romm.hours': '遊戲時數（手動）', 'romm.last': '最近一次遊玩（手動）', 'romm.done': '已通關', 'romm.followRomm': '以 RomM 為準', 'romm.yes': '是，已通關', 'romm.no': '否，未通關', 'romm.hint': '每次同步時，這些值優先於 RomM 的資料。留空則以 RomM 為準。',
 };

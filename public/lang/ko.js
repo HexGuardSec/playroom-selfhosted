@@ -64,7 +64,7 @@ export default {
   'gp.closeLabel': '닫기',
   'pick.title': '표지 선택', 'pick.query': '검색할 제목', 'pick.searching': 'IGDB에서 검색 중…', 'pick.none': '결과가 없습니다. 더 짧거나 영어 제목으로 시도해 보세요.',
   'pick.reset': '자동 표지로 되돌리기', 'err.http': '오류 {n}',
-  'nin.new': '새 게임', 'nin.editT': '게임 수정', 'nin.addT': 'Nintendo 게임 추가', 'nin.chosen': '표지 선택됨', 'nin.coverHint': '제목으로 표지를 검색하세요',
+  'nin.new': '새 게임', 'nin.editT': '게임 수정', 'nin.addT': '게임 추가', 'nin.chosen': '표지 선택됨', 'nin.coverHint': '제목으로 표지를 검색하세요',
   'nin.title': '게임 제목', 'nin.titlePh': '예: 슈퍼 마리오 오디세이', 'nin.search': '표지 검색', 'nin.console': '콘솔', 'nin.hours': '플레이 시간(시간)', 'nin.hoursPh': '예: 42',
   'nin.last': '마지막 플레이', 'nin.done': '100% 완료', 'nin.online': '온라인 게임', 'nin.note': '짧은 메모(선택)', 'nin.notePh': '예: 사당 전부 클리어',
   'nin.hint': '플레이 시간은 본체의 HOME 메뉴에서 프로필 아이콘을 누르면 볼 수 있습니다.', 'nin.add': '게임 추가', 'nin.delete': '이 게임 삭제',
@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': '연결 키(아이디어 제안용)',
   'polls.keyHint': 'nillume.com 계정에서 만듭니다. 아이디어 제안에만 사용됩니다.',
   'polls.badKey': '이 키는 올바르지 않습니다.',
-  'format.service': '구독 서비스', 'format.label': '형태', 'format.physical': '패키지', 'format.digital': '디지털', 'format.subscription': '구독(PS Plus, Game Pass 등)', 'wish.price': '가격', 'wish.url': '스토어 또는 가격 페이지 링크', 'wish.link': '가격 페이지 보기',
+  'format.service': '구독 서비스', 'manual.platform': '플랫폼', 'own.label': '보유 상태', 'own.owned': '보유 중', 'own.sold': '판매함', 'own.bought': '구매일', 'own.started': '시작일', 'own.finished': '완료일', 'own.paid': '구매 가격', 'own.soldFor': '판매 가격', 'sold.title': '판매한 게임', 'sold.intro': '더 이상 보유하지 않는 게임입니다. 플레이 시간과 완료한 게임은 합계에 계속 포함됩니다.', 'sold.empty': '판매한 것으로 표시한 게임이 없습니다.', 'format.label': '형태', 'format.physical': '패키지', 'format.digital': '디지털', 'format.subscription': '구독(PS Plus, Game Pass 등)', 'wish.price': '가격', 'wish.url': '스토어 또는 가격 페이지 링크', 'wish.link': '가격 페이지 보기',
   'romm.hours': '플레이 시간(직접 입력)', 'romm.last': '마지막 세션(직접 입력)', 'romm.done': '완료', 'romm.followRomm': 'RomM 기준', 'romm.yes': '예, 완료', 'romm.no': '아니요, 미완료', 'romm.hint': '동기화할 때마다 이 값이 RomM 값보다 우선합니다. RomM을 따르려면 비워 두세요.',
 };

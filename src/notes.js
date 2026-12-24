@@ -26,6 +26,9 @@ export function readNotes() {
   }
 }
 
+/** A real calendar day (YYYY-MM-DD), or null */
+const isoDay = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v ? v : null);
+
 /** Validates and saves a game's note. An empty note deletes the entry. */
 export function saveNote(gameId, input) {
   if (!validGameId(gameId)) throw new Error('Invalid game id');
@@ -42,12 +45,26 @@ export function saveNote(gameId, input) {
   // Which subscription, only for a game marked as coming from one
   const service = format === 'subscription' && SERVICE_KEYS.includes(input?.service) ? input.service : null;
   // Corrections by hand for games whose source does not know (RomM): hours, last session, finished
+  // Ownership: a field missing from the request keeps its value (other screens save the note without it)
+  const prev = readNotes()[gameId] || {};
+  const has = (k) => input !== null && typeof input === 'object' && k in input;
+  const field = (k, parse) => (has(k) ? parse(input[k]) : prev[k] ?? null);
+  const price = (v) => (v === '' || v === null || v === undefined || !Number.isFinite(Number(v)) || Number(v) < 0 || Number(v) > 100000 ? null : Math.round(Number(v) * 100) / 100);
+  const owned = field('owned', (v) => (v === 'sold' ? 'sold' : null));
+  const boughtOn = field('boughtOn', isoDay);
+  let startedOn = field('startedOn', isoDay);
+  let finishedOn = field('finishedOn', isoDay);
+  const pricePaid = field('pricePaid', price);
+  const priceSold = field('priceSold', price);
+  // Dates filled in when the status changes, never for a status already there
+  const today = new Date().toLocaleDateString('sv-SE');
+  if (status === 'playing' && prev.status !== 'playing' && !startedOn) startedOn = today;
+  if (status === 'done' && prev.status !== 'done' && !finishedOn) finishedOn = today;
   const manualHours = input?.manualHours === null || input?.manualHours === undefined || input?.manualHours === ''
     ? null
     : Math.max(0, Math.min(100000, Math.round(Number(input.manualHours) * 10) / 10));
   if (manualHours !== null && Number.isNaN(manualHours)) throw new Error('Invalid hours');
-  const day = typeof input?.manualLastPlayed === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.manualLastPlayed) && !Number.isNaN(Date.parse(input.manualLastPlayed))
-    && new Date(input.manualLastPlayed).toISOString().slice(0, 10) === input.manualLastPlayed ? input.manualLastPlayed : null;
+  const day = isoDay(input?.manualLastPlayed);
   const manualCompleted = typeof input?.manualCompleted === 'boolean' ? input.manualCompleted : null;
   const mode = ['solo', 'online', 'both', 'coop'].includes(input?.mode) ? input.mode : null;
   // Cover and background picked by hand
@@ -61,8 +78,8 @@ export function saveNote(gameId, input) {
   const igdbId = Number.isInteger(input?.igdbId) && input.igdbId > 0 ? input.igdbId : null;
 
   const notes = readNotes();
-  if (!tier && rating === null && !status && !review && !mode && !format && manualHours === null && !day && manualCompleted === null && !cover && !hidden && !title) delete notes[gameId];
-  else notes[gameId] = { tier, rating, status, review, mode, format, service, manualHours, manualLastPlayed: day, manualCompleted, title: title || null, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
+  if (!tier && rating === null && !status && !review && !mode && !format && manualHours === null && !day && manualCompleted === null && !cover && !hidden && !title && !owned && !boughtOn && !startedOn && !finishedOn && pricePaid === null && priceSold === null) delete notes[gameId];
+  else notes[gameId] = { tier, rating, status, review, mode, format, service, owned, boughtOn, startedOn, finishedOn, pricePaid, priceSold, manualHours, manualLastPlayed: day, manualCompleted, title: title || null, cover, hero, igdbId: cover ? igdbId : null, hidden, updatedAt: new Date().toISOString() };
 
   const tmp = `${file()}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));
