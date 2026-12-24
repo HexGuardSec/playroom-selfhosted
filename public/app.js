@@ -1654,7 +1654,7 @@ function drawNintendoForm() {
   form.querySelectorAll('[data-ninpick]').forEach((b) => b.addEventListener('click', () => {
     keep();
     const r = f.results[Number(b.dataset.ninpick)];
-    Object.assign(f, { cover: r.cover || '', banner: r.hero || '', igdbId: r.id });
+    Object.assign(f, { title: r.name || f.title, cover: r.cover || '', banner: r.hero || '', igdbId: r.id });
     drawNintendoForm();
   }));
   $('#ninCancel').addEventListener('click', () => {

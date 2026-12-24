@@ -382,6 +382,9 @@ test('ownership: dates filled on status change, fields kept when absent, bad val
   assert.equal(n.owned, 'sold');
   assert.equal(n.finishedOn, null);
   assert.equal(n.pricePaid, 59.99);
+  notes.moveNote(id, 'steam-own2');
+  assert.equal(notes.readNotes()['steam-own2'].owned, 'sold');
+  assert.equal(notes.readNotes()[id], undefined);
 });
 
 test('games typed by hand on any platform', async () => {

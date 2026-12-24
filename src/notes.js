@@ -90,6 +90,18 @@ export function saveNote(gameId, input) {
   return notes[gameId] ?? null;
 }
 
+/** A renamed hand-typed game gets a new id: its note (dates, prices, rating...) follows it */
+export function moveNote(oldId, newId) {
+  if (oldId === newId || !validGameId(oldId) || !validGameId(newId)) return;
+  const notes = readNotes();
+  if (!notes[oldId]) return;
+  notes[newId] = notes[oldId];
+  delete notes[oldId];
+  const tmp = `${file()}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));
+  fs.renameSync(tmp, file());
+}
+
 /** Splits visible games from games hidden by hand */
 export function splitHidden(games, notes = readNotes()) {
   const isHidden = (g) => [g.id, ...(g.altIds || [])].some((id) => notes[id]?.hidden);

@@ -16,7 +16,7 @@ import { upsertNintendo, removeNintendo, ensureNintendoFile } from './src/connec
 import { log, scrub } from './src/util.js';
 import { searchIgdb } from './src/connectors/igdb.js';
 import { readHistory, activityPayload } from './src/history.js';
-import { readNotes, saveNote, splitHidden, validGameId, withManual } from './src/notes.js';
+import { readNotes, saveNote, moveNote, splitHidden, validGameId, withManual } from './src/notes.js';
 import * as lists from './src/lists.js';
 import { getPresence, pollPresence, setPresence } from './src/presence.js';
 import { demoNotes, demoPresence, demoCollections, demoWishlist } from './src/demo.js';
@@ -520,6 +520,7 @@ async function handle(req, res) {
         let id = null;
         if (m === 'DELETE') removeNintendo(config.dataDir, oldId);
         else id = upsertNintendo(config.dataDir, await readBody(req), oldId);
+        if (oldId && id) moveNote(oldId, id);
         await refreshNintendo();
         return json(res, 200, { id });
       } catch (e) {
