@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
-import { log, round1, scrub } from './util.js';
+import { log, round1, scrub, normTitle } from './util.js';
 import { syncSteam } from './connectors/steam.js';
 import { syncPlayStation } from './connectors/playstation.js';
 import { syncXbox } from './connectors/xbox.js';
@@ -117,6 +117,10 @@ async function doSync() {
       games.push(...prevGames(name));
     }
   }
+
+  // Subscription noticed while importing from Playnite: tag the matching synced games (same platform, same title)
+  const subs = new Map((readImport(config.dataDir)?.subscriptions ?? []).map((s) => [`${s.platform}|${normTitle(s.title)}`, s.service]));
+  if (subs.size) for (const g of games) if (!g.service && subs.has(`${g.platform}|${normTitle(g.title)}`)) g.service = subs.get(`${g.platform}|${normTitle(g.title)}`);
 
   // IGDB covers and time to beat (cached, so fast after the first run)
   await enrichFromIgdb(games, config.igdb, config.dataDir, readNotes()).catch((e) => log('igdb', e.message));

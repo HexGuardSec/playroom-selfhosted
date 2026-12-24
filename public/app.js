@@ -46,6 +46,15 @@ const groupOf = (g) => Object.keys(GROUPS).find((k) => GROUPS[k].members.include
 const TIERS = ['S', 'A', 'B', 'C', 'D'];
 const STATUS_KEYS = ['todo', 'playing', 'done', 'dropped', 'ignored'];
 const FORMAT_KEYS = ['physical', 'digital', 'subscription'];
+// Brand names, not translated. Keep in step with src/services.js (a test compares them).
+const SERVICES = { gamepass: 'Game Pass', psplus: 'PS Plus', psplus_essential: 'PS Plus Essential', psplus_extra: 'PS Plus Extra', psplus_premium: 'PS Plus Premium', ubisoftplus: 'Ubisoft+', eaplay: 'EA Play', switchonline: 'Nintendo Switch Online', applearcade: 'Apple Arcade' };
+// The service chosen by hand wins over the one noticed when importing; a game marked physical or digital shows none
+const serviceOfGame = (g) => {
+  const n = noteOf(g);
+  if (n?.format && n.format !== 'subscription') return null;
+  return SERVICES[n?.service] ? n.service : SERVICES[g.service] ? g.service : null;
+};
+const isSubscription = (g) => noteOf(g)?.format === 'subscription' || (!noteOf(g)?.format && Boolean(serviceOfGame(g)));
 const formatLabel = (k) => t(`format.${k}`);
 const subShort = () => formatLabel('subscription').replace(/\s*[(（].*$/, '');
 const statusLabel = (k) => t(`status.${k}`);
@@ -163,7 +172,7 @@ function caseArt(g, { eager = false, ttb = false } = {}) {
   return `<div class="case">${poster(g)}${img(g.cover, [g.coverFallback], { eager })}${
     g.completed ? `<span class="complete">${ICON.check}${t('pct100')}</span>` : ''
   }${note?.tier ? `<span class="tier-badge t-${note.tier}">${note.tier}</span>` : ''}${
-    note?.format === 'subscription' && !ttb ? `<span class="sub-badge" title="${esc(formatLabel('subscription'))}">${esc(subShort())}</span>` : ''
+    isSubscription(g) && !ttb ? `<span class="sub-badge" title="${esc(formatLabel('subscription'))}">${esc(SERVICES[serviceOfGame(g)] || subShort())}</span>` : ''
   }${
     isOnline(g) && !ttb ? `<span class="online-badge" title="${esc(t('onlineGame'))}">${GLOBE}</span>` : ''
   }${
@@ -1285,6 +1294,7 @@ function noteBlock(g) {
       <label class="field"><span>${t('romm.done')}</span><select class="select" name="manualCompleted"><option value="">${t('romm.followRomm')}</option><option value="true" ${v.manualCompleted === true ? 'selected' : ''}>${t('romm.yes')}</option><option value="false" ${v.manualCompleted === false ? 'selected' : ''}>${t('romm.no')}</option></select></label>
       <p class="muted">${t('romm.hint')}</p>` : ''}
       <label class="field"><span>${t('format.label')}</span><select class="select" name="format"><option value="">${t('note.none')}</option>${FORMAT_KEYS.map((k) => `<option value="${k}" ${v.format === k ? 'selected' : ''}>${formatLabel(k)}</option>`).join('')}</select></label>
+      <label class="field" id="serviceField" ${v.format === 'subscription' ? '' : 'hidden'}><span>${t('format.service')}</span><select class="select" name="service"><option value="">${t('note.none')}</option>${Object.entries(SERVICES).map(([k, name]) => `<option value="${k}" ${(v.service || g.service) === k ? 'selected' : ''}>${name}</option>`).join('')}</select></label>
       <label class="field"><span>${t('note.mine')}</span><textarea class="select" name="review" rows="4" maxlength="2000" placeholder="${esc(t('note.ph'))}">${esc(v.review || '')}</textarea></label>
       <p class="form-error" id="noteError" hidden></p>
       <div class="reel-actions"><button class="btn" type="submit">${t('btn.save')}</button><button class="btn ghost" type="button" id="noteCancel">${t('btn.cancel')}</button></div>
@@ -1298,7 +1308,7 @@ function noteBlock(g) {
       ${nt.rating !== null ? `<span class="rating">${n1(nt.rating)}<small>/10</small></span>` : ''}
       ${nt.status ? `<span class="tag">${statusLabel(nt.status)}</span>` : ''}
       ${MODE_TAG[nt.mode] ? `<span class="tag">${t(MODE_TAG[nt.mode])}</span>` : ''}
-      ${nt.format ? `<span class="tag">${formatLabel(nt.format)}</span>` : ''}
+      ${nt.format ? `<span class="tag">${formatLabel(nt.format)}${nt.format === 'subscription' && SERVICES[serviceOfGame(g)] ? ` · ${SERVICES[serviceOfGame(g)]}` : ''}</span>` : ''}
     </div>
     ${nt.review ? `<p class="note">${esc(nt.review)}</p>` : ''}
   </div>`;
@@ -1418,11 +1428,12 @@ function drawGame(g) {
       tier = b.dataset.tier;
       form.querySelectorAll('[data-tier]').forEach((x) => x.setAttribute('aria-pressed', x === b));
     }));
+    form.querySelector('[name=format]')?.addEventListener('change', (e) => { $('#serviceField').hidden = e.target.value !== 'subscription'; });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
       const prev = noteOf(g) || {};
-      const body = { title: fd.get('title') || null, cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null,
+      const body = { title: fd.get('title') || null, cover: prev.cover || null, hero: prev.hero || null, igdbId: prev.igdbId ?? null, hidden: prev.hidden === true, tier: tier || null, rating: fd.get('rating') === '' ? null : Number(fd.get('rating')), status: fd.get('status') || null, review: fd.get('review'), mode: fd.get('mode') || null, format: fd.get('format') || null, service: fd.get('service') || null,
         manualHours: prev.manualHours ?? null, manualLastPlayed: prev.manualLastPlayed || null, manualCompleted: prev.manualCompleted ?? null };
       if (g.platform === 'romm') {
         body.manualHours = fd.get('manualHours') === '' ? null : Number(fd.get('manualHours'));

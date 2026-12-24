@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Koppelsleutel (om ideeën voor te stellen)',
   'polls.keyHint': 'Gemaakt in je account op nillume.com. Hij dient alleen om ideeën voor te stellen.',
   'polls.badKey': 'Deze sleutel is ongeldig.',
-  'format.label': 'Formaat', 'format.physical': 'Fysieke versie', 'format.digital': 'Digitaal', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prijs', 'wish.url': 'Link naar de winkel of een prijspagina', 'wish.link': 'Prijspagina bekijken',
+  'format.service': 'Abonnementsdienst', 'format.label': 'Formaat', 'format.physical': 'Fysieke versie', 'format.digital': 'Digitaal', 'format.subscription': 'Abonnement (PS Plus, Game Pass…)', 'wish.price': 'Prijs', 'wish.url': 'Link naar de winkel of een prijspagina', 'wish.link': 'Prijspagina bekijken',
   'romm.hours': 'Speeluren (met de hand)', 'romm.last': 'Laatste sessie (met de hand)', 'romm.done': 'Uitgespeeld', 'romm.followRomm': 'Zoals RomM zegt', 'romm.yes': 'Ja, uitgespeeld', 'romm.no': 'Nee, niet uitgespeeld', 'romm.hint': 'Deze waarden gaan bij elke synchronisatie voor op die van RomM. Laat leeg om RomM te volgen.',
 };

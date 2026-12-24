@@ -352,3 +352,15 @@ test('ProtonDB: only known tiers are kept, answers are cached, a failure never t
     assert.deepEqual([...(await protonRatings([30], 3000))], [[30, null]]);
   } finally { globalThis.fetch = real; }
 });
+
+test('subscription service: source names, list kept in step with the page', async () => {
+  const { SERVICES, serviceOfSource } = await import('../src/services.js');
+  assert.equal(serviceOfSource('Xbox Game Pass'), 'gamepass');
+  assert.equal(serviceOfSource('PlayStation Plus'), 'psplus');
+  assert.equal(serviceOfSource('Ubisoft+'), 'ubisoftplus');
+  assert.equal(serviceOfSource('Steam'), null);
+  assert.equal(serviceOfSource(''), null);
+  const app = fs.readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  const m = app.match(/const SERVICES = (\{.*?\});/);
+  assert.deepEqual(Object.fromEntries([...m[1].matchAll(/(\w+): '([^']+)'/g)].map((x) => [x[1], x[2]])), SERVICES);
+});

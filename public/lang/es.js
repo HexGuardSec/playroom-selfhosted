@@ -257,6 +257,6 @@ export default {
   'polls.keyLabel': 'Clave de vinculación (para proponer ideas)',
   'polls.keyHint': 'Creada en tu cuenta de nillume.com. Solo sirve para proponer ideas.',
   'polls.badKey': 'Esta clave no es válida.',
-  'format.label': 'Formato', 'format.physical': 'Copia física', 'format.digital': 'Digital', 'format.subscription': 'Suscripción (PS Plus, Game Pass…)', 'wish.price': 'Precio', 'wish.url': 'Enlace a la tienda o a una página de precios', 'wish.link': 'Ver la página de precios',
+  'format.service': 'Servicio de suscripción', 'format.label': 'Formato', 'format.physical': 'Copia física', 'format.digital': 'Digital', 'format.subscription': 'Suscripción (PS Plus, Game Pass…)', 'wish.price': 'Precio', 'wish.url': 'Enlace a la tienda o a una página de precios', 'wish.link': 'Ver la página de precios',
   'romm.hours': 'Horas jugadas (a mano)', 'romm.last': 'Última sesión (a mano)', 'romm.done': 'Terminado', 'romm.followRomm': 'Según RomM', 'romm.yes': 'Sí, terminado', 'romm.no': 'No, sin terminar', 'romm.hint': 'Estos valores prevalecen sobre los de RomM en cada sincronización. Déjalos vacíos para seguir a RomM.',
 };
