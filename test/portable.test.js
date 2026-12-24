@@ -126,3 +126,14 @@ test('server on this computer only: a foreign Host name is refused (DNS rebindin
     child.kill();
   }
 });
+
+test('macOS: data folder in Application Support, targets and checksums pinned', async () => {
+  const { dataDirFor } = await import('../portable/launcher.js');
+  assert.equal(dataDirFor('darwin', {}, '/Users/x'), path.join('/Users/x', 'Library', 'Application Support', 'Playroom'));
+  const src = fs.readFileSync(new URL('../scripts/build-portable.mjs', import.meta.url), 'utf8');
+  for (const f of ['node-v24.23.0-darwin-arm64.tar.gz', 'node-v24.23.0-darwin-x64.tar.gz']) assert.match(src, new RegExp(`'${f}': '[0-9a-f]{64}'`));
+  assert.match(src, /'macos-arm64':/);
+  assert.match(src, /'macos-x64':/);
+  const plist = fs.readFileSync(new URL('../portable/macos/Info.plist', import.meta.url), 'utf8');
+  assert.match(plist, /__VERSION__/);
+});
